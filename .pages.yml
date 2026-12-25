@@ -1,0 +1,194 @@
+# Formulario de edición (app.pagescms.org)
+media:
+  - name: images
+    label: Imágenes
+    input: public/uploads
+    output: /uploads
+    extensions: [jpg, jpeg, png, webp, avif, gif]
+    rename: safe
+  - name: files
+    label: Archivos
+    input: public/files
+    output: /files
+    extensions: [ini, txt, zip, 7z, rar, pdf]
+    rename: safe
+    maxsize: 20MB
+
+content:
+  - name: games
+    label: Juegos
+    type: collection
+    path: content/games
+    format: json
+    filename: "{primary}.json"
+    view:
+      primary: title
+      fields: [title, version, order]
+      sort: [title, order]
+    fields:
+      - { name: title, label: Título, type: string, required: true }
+      - name: series
+        label: Saga
+        type: reference
+        required: true
+        options: { collection: series, value: "{basename}", label: "{fields.name}", search: fields.name }
+      - { name: order, label: Orden en la fila, type: number, description: "1 aparece primero" }
+      - { name: version, label: Versión recomendada, type: string, description: "Ejemplo: Steam, HD Remaster" }
+      - { name: intro, label: Descripción, type: text }
+      - { name: steam, label: Número de Steam, type: string, description: "El número en la dirección de la tienda: store.steampowered.com/app/**304240**. Con esto se bajan solos la imagen ancha, el logo y los colores" }
+      - name: essentials
+        label: Essentials
+        description: "Arrastra para cambiar el orden"
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: "{name}" }
+        fields:
+          - { name: name, label: Nombre, type: string, required: true }
+          - { name: url, label: Enlace de descarga, type: string, description: "La página del mod, empezando con https://" }
+          - { name: text, label: Descripción, type: text, description: "Una o dos líneas cortas" }
+          - name: category
+            label: Categoría
+            description: "Opcional. Separa un grupo con su propio título"
+            type: reference
+            options: { collection: categories, value: "{basename}", label: "{fields.name}", search: fields.name }
+          - { name: image, label: Imagen propia, type: image, description: "Opcional. Vacía: se busca sola en la página del mod" }
+          - { name: file, label: Archivo propio, type: file, options: { media: files }, description: "Opcional. Para compartir un archivo tuyo, como un preset. Solo se usa si no hay enlace" }
+      - name: optional
+        label: Optional
+        description: "Se agrupan por categoría"
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: "{name}" }
+        fields:
+          - { name: name, label: Nombre, type: string, required: true }
+          - { name: url, label: Enlace de descarga, type: string, description: "La página del mod, empezando con https://" }
+          - { name: text, label: Descripción, type: text, description: "Una o dos líneas cortas" }
+          - name: category
+            label: Categoría
+            description: "Título del grupo donde aparece"
+            type: reference
+            options: { collection: categories, value: "{basename}", label: "{fields.name}", search: fields.name }
+          - { name: image, label: Imagen propia, type: image, description: "Opcional. Vacía: se busca sola en la página del mod" }
+          - { name: file, label: Archivo propio, type: file, options: { media: files }, description: "Opcional. Para compartir un archivo tuyo, como un preset. Solo se usa si no hay enlace" }
+      - name: notes
+        label: Extra information
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: "{title}" }
+        fields:
+          - { name: title, label: Título, type: string, required: true }
+          - { name: text, label: Texto, type: text }
+          - name: icon
+            label: Ícono
+            type: select
+            options:
+              values:
+                - { value: eye, label: "Ojo (visuales)" }
+                - { value: layout, label: "Interfaz" }
+                - { value: user, label: "Personaje" }
+                - { value: gamepad, label: "Control (jugabilidad)" }
+                - { value: sliders, label: "Ajustes" }
+                - { value: gift, label: "Regalo (extra)" }
+                - { value: microphone, label: "Micrófono (voces)" }
+                - { value: music, label: "Música" }
+                - { value: speaker, label: "Bocina (audio)" }
+                - { value: palette, label: "Paleta" }
+                - { value: image, label: "Imagen (texturas)" }
+                - { value: sun, label: "Sol (iluminación)" }
+                - { value: sword, label: "Espada (armas)" }
+                - { value: wrench, label: "Llave (arreglos)" }
+                - { value: download, label: "Descarga" }
+                - { value: puzzle, label: "Pieza (general)" }
+                - { value: frame, label: "Marco (pantalla)" }
+                - { value: warning, label: "Advertencia" }
+                - { value: monitor, label: "Monitor" }
+                - { value: gear, label: "Engrane" }
+                - { value: link, label: "Enlace" }
+                - { value: list, label: "Lista (orden)" }
+                - { value: info, label: "Información" }
+                - { value: star, label: "Estrella" }
+                - { value: film, label: "Video" }
+                - { value: keyboard, label: "Teclado" }
+                - { value: globe, label: "Idioma" }
+                - { value: map, label: "Mapa" }
+          - { name: url, label: Enlace, type: string }
+          - { name: link, label: Texto del enlace, type: string }
+      - { name: hero, label: Imagen ancha propia, type: image, description: "Opcional. Reemplaza la de Steam. Medida ideal: 1920x620" }
+      - { name: logo, label: Logo propio, type: image, description: "Opcional. PNG con fondo transparente. Reemplaza el de Steam" }
+      - { name: cover, label: Portada propia, type: image, description: "Opcional. No se muestra, solo sirve para elegir los colores" }
+      - { name: logoWidth, label: Ancho del logo, type: number, description: "Opcional, en pixeles. Vacío: automático" }
+      - name: colors
+        label: Colores propios
+        description: "Opcional. Vacíos: se toman de la portada. Escríbelos como #0d0c08"
+        type: object
+        fields:
+          - { name: ground, label: Fondo, type: string }
+          - { name: tile, label: Tarjetas, type: string }
+          - { name: accent, label: Acento, type: string }
+      - { name: draft, label: Borrador (no mostrar), type: boolean, default: false }
+
+  - name: series
+    label: Sagas
+    type: collection
+    path: content/series
+    format: json
+    filename: "{primary}.json"
+    view: { primary: name, fields: [name, order] }
+    fields:
+      - { name: name, label: Nombre, type: string, required: true }
+      - { name: order, label: Orden arriba, type: number }
+      - name: style
+        label: Estilo
+        type: select
+        default: clean
+        options:
+          values:
+            - { value: clean, label: "Limpio (como Sonic)" }
+            - { value: typewriter, label: "Máquina de escribir (como Resident Evil)" }
+
+  - name: categories
+    label: Categorías
+    type: collection
+    path: content/categories
+    format: json
+    filename: "{primary}.json"
+    view: { primary: name, fields: [name] }
+    fields:
+      - { name: name, label: Nombre, type: string, required: true }
+      - name: icon
+        label: Ícono
+        type: select
+        options:
+          values:
+            - { value: eye, label: "Ojo (visuales)" }
+            - { value: layout, label: "Interfaz" }
+            - { value: user, label: "Personaje" }
+            - { value: gamepad, label: "Control (jugabilidad)" }
+            - { value: sliders, label: "Ajustes" }
+            - { value: gift, label: "Regalo (extra)" }
+            - { value: microphone, label: "Micrófono (voces)" }
+            - { value: music, label: "Música" }
+            - { value: speaker, label: "Bocina (audio)" }
+            - { value: palette, label: "Paleta" }
+            - { value: image, label: "Imagen (texturas)" }
+            - { value: sun, label: "Sol (iluminación)" }
+            - { value: sword, label: "Espada (armas)" }
+            - { value: wrench, label: "Llave (arreglos)" }
+            - { value: download, label: "Descarga" }
+            - { value: puzzle, label: "Pieza (general)" }
+            - { value: frame, label: "Marco (pantalla)" }
+            - { value: warning, label: "Advertencia" }
+            - { value: monitor, label: "Monitor" }
+            - { value: gear, label: "Engrane" }
+            - { value: link, label: "Enlace" }
+            - { value: list, label: "Lista (orden)" }
+            - { value: info, label: "Información" }
+            - { value: star, label: "Estrella" }
+            - { value: film, label: "Video" }
+            - { value: keyboard, label: "Teclado" }
+            - { value: globe, label: "Idioma" }
+            - { value: map, label: "Mapa" }
+
+settings:
+  content:
+    merge: true
