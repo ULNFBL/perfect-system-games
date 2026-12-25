@@ -8,7 +8,7 @@
     {
       "name": "REFrameWork",
       "url": "https://www.nexusmods.com/devilmaycry5/mods/2760",
-      "text": "Modding tool essential for most mods. Comes with FreeCam, Timescale, FOV, Vignette, Ultrawide, VR, and tools for script/mod developers.",
+      "text": "Modding tool essential for most mods. Comes with FreeCam, FOV, Vignette, Ultrawide, VR and more.",
       "category": "gameplay-tweaks"
     },
     {
@@ -61,5 +61,7 @@
       "category": "gameplay-tweaks"
     }
   ],
+  "notes": [],
+  "colors": {},
   "draft": false
 }
