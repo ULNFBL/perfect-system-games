@@ -33,6 +33,8 @@ header{position:relative;background:#0a0a0a;color:#fff}
 .series a{display:flex;align-items:center;min-height:48px;font:700 16px/1.2 'Inter Variable',sans-serif;color:#9a9a96}
 .series a.typewriter{font-family:'Special Elite',monospace;font-weight:400;padding-top:3px}
 .series a[aria-current]{color:#fff}
+.series img{opacity:.5;filter:grayscale(1)}
+.series a:hover img,.series a[aria-current] img{opacity:1;filter:none}
 .games{position:relative;border-top:1px solid #ffffff1f}
 .rail{position:relative;display:flex;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}
 .rail::-webkit-scrollbar{display:none}

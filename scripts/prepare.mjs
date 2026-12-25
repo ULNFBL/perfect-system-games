@@ -100,9 +100,22 @@ for (const g of readAll('games').sort(byOrder)) {
   });
 }
 
+// Empty transparent borders would make a series logo look smaller than the others
+async function seriesLogo(src) {
+  let data = await load(text(src));
+  if (!data) return null;
+  try { if ((await sharp(data).metadata()).hasAlpha) data = await sharp(data).trim().png().toBuffer(); } catch { /* keep the original */ }
+  return save(data, { width: 600, height: 160, fit: 'inside' }, 90);
+}
+
 const series = readAll('series').sort(byOrder)
   .map((s) => ({ slug: s.slug, name: text(s.name) || s.slug, style: s.style === 'typewriter' ? 'typewriter' : 'clean', look: look(s.look), games: games.filter((g) => g.series === s.slug) }))
   .filter((s) => s.games.length);
+for (const s of series) {
+  const own = readAll('series').find((x) => x.slug === s.slug);
+  s.logo = await seriesLogo(own.logo);
+  s.logoWidth = Number(own.logoWidth) || 0;
+}
 // What a game leaves empty comes from its series
 for (const s of series) for (const g of s.games) g.look = look(g.look, s.look);
 const fonts = await fontLink(series.flatMap((s) => [s.look, ...s.games.map((g) => g.look)]), warn);
