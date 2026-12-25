@@ -3,8 +3,132 @@
   "series": "resident-evil",
   "order": 1,
   "version": "Steam, HD Remaster",
-  "intro": "Tuned to look and sound the way the GameCube original did.",
+  "intro": "",
   "steam": "304240",
+  "essentials": [
+    {
+      "name": "REscale",
+      "url": "https://www.nexusmods.com/residentevilbiohazardhdremaster/mods/102",
+      "text": "Backgrounds restored to 1920x1440, with better detail and quality.",
+      "category": "",
+      "image": "/uploads/biohazard/rescale.jpg",
+      "file": ""
+    },
+    {
+      "name": "Fusion Fix",
+      "url": "https://github.com/ThirteenAG/WidescreenFixesPack/releases/tag/re1",
+      "text": "Unlocks resolutions and FPS, borderless window, skips door scenes.",
+      "category": "",
+      "image": "/uploads/biohazard/fusion-fix.jpg",
+      "file": ""
+    },
+    {
+      "name": "Retcon Pack",
+      "url": "https://www.nexusmods.com/residentevilbiohazardhdremaster/mods/20",
+      "text": "Small character changes, consistent with the rest of the series.",
+      "category": "",
+      "image": "/uploads/biohazard/retcon-pack.jpg",
+      "file": ""
+    },
+    {
+      "name": "Biohazard Conversion",
+      "url": "https://www.nexusmods.com/residentevilbiohazardhdremaster/mods/8",
+      "text": "Swaps all the Resident Evil branding for the Biohazard one.",
+      "category": "",
+      "image": "/uploads/biohazard/biohazard-conversion.jpg",
+      "file": ""
+    },
+    {
+      "name": "Elevator Animation Fix",
+      "url": "https://www.nexusmods.com/residentevilbiohazardhdremaster/mods/98",
+      "text": "A certain elevator played its up and down animations swapped.",
+      "category": "",
+      "image": "/uploads/biohazard/elevator-animation-fix.jpg",
+      "file": ""
+    },
+    {
+      "name": "UI Improvements",
+      "url": "",
+      "text": "HD menus and item icons, GameCube font. Get the 1st and 6th links.",
+      "category": "",
+      "image": "/uploads/biohazard/ui-improvements.jpg",
+      "file": ""
+    },
+    {
+      "name": "Fixed BGMs",
+      "url": "",
+      "text": "Fixes the sped up music. Get it in FluffyModManager, Downloads.",
+      "category": "",
+      "image": "/uploads/biohazard/fixed-bgms.jpg",
+      "file": ""
+    },
+    {
+      "name": "Audio Fix for Magnum",
+      "url": "",
+      "text": "Restores the Magnum gunshot sound from the GameCube release.",
+      "category": "",
+      "image": "/uploads/biohazard/audio-fix-for-magnum.jpg",
+      "file": ""
+    }
+  ],
+  "optional": [
+    {
+      "name": "Reshade Preset",
+      "url": "",
+      "text": "There's a ton of presets for this game, but this is the one I use and recommend.",
+      "category": "visuals",
+      "image": "",
+      "file": ""
+    },
+    {
+      "name": "Tokyo Marui Samurai Edge",
+      "url": "https://www.nexusmods.com/residentevilbiohazardhdremaster/mods/27",
+      "text": "Matches the weapon to its official airsoft replicas.",
+      "category": "visuals",
+      "image": "",
+      "file": ""
+    },
+    {
+      "name": "Classic Costumes Vol. 1",
+      "url": "https://www.nexusmods.com/residentevilbiohazardhdremaster/mods/4",
+      "text": "Swaps the alternate costumes for those from the 1996 game.",
+      "category": "visuals",
+      "image": "",
+      "file": ""
+    },
+    {
+      "name": "REalistic Weapon Names",
+      "url": "https://www.nexusmods.com/residentevilbiohazardhdremaster/mods/35",
+      "text": "Real weapon names in the inventory, for all of you gun heads.",
+      "category": "interface",
+      "image": "",
+      "file": ""
+    },
+    {
+      "name": "PlayStation Buttons",
+      "url": "",
+      "text": "Button textures ripped from the PS3 version.",
+      "category": "interface",
+      "image": "",
+      "file": ""
+    }
+  ],
+  "notes": [
+    {
+      "title": "Aspect ratio",
+      "text": "Use the original 4:3 aspect ratio. The \"fullscreen\" option just zooms in, so you end up losing visible space.",
+      "icon": "frame",
+      "url": "",
+      "link": ""
+    },
+    {
+      "title": "GC/Wii Shader Restoration",
+      "text": "GC/Wii Shader Restoration is really good, but you need to toggle effects with F1-F3 for cutscenes to work, so I left it out.",
+      "icon": "eye",
+      "url": "",
+      "link": ""
+    }
+  ],
   "hero": "/uploads/biohazard/hero.jpg",
   "logo": "/uploads/biohazard/logo.png",
   "cover": "/uploads/biohazard/cover.jpg",
@@ -14,128 +138,5 @@
     "tile": "",
     "accent": ""
   },
-  "essentials": [
-    {
-      "name": "REscale",
-      "text": "Backgrounds restored to 1920x1440, with better detail and quality.",
-      "url": "https://www.nexusmods.com/residentevilbiohazardhdremaster/mods/102",
-      "image": "/uploads/biohazard/rescale.jpg",
-      "file": "",
-      "category": ""
-    },
-    {
-      "name": "Fusion Fix",
-      "text": "Unlocks resolutions and FPS, borderless window, skips door scenes.",
-      "url": "https://github.com/ThirteenAG/WidescreenFixesPack/releases/tag/re1",
-      "image": "/uploads/biohazard/fusion-fix.jpg",
-      "file": "",
-      "category": ""
-    },
-    {
-      "name": "Retcon Pack",
-      "text": "Small character changes, consistent with the rest of the series.",
-      "url": "https://www.nexusmods.com/residentevilbiohazardhdremaster/mods/20",
-      "image": "/uploads/biohazard/retcon-pack.jpg",
-      "file": "",
-      "category": ""
-    },
-    {
-      "name": "Biohazard Conversion",
-      "text": "Swaps all the Resident Evil branding for the Biohazard one.",
-      "url": "https://www.nexusmods.com/residentevilbiohazardhdremaster/mods/8",
-      "image": "/uploads/biohazard/biohazard-conversion.jpg",
-      "file": "",
-      "category": ""
-    },
-    {
-      "name": "Elevator Animation Fix",
-      "text": "A certain elevator played its up and down animations swapped.",
-      "url": "https://www.nexusmods.com/residentevilbiohazardhdremaster/mods/98",
-      "image": "/uploads/biohazard/elevator-animation-fix.jpg",
-      "file": "",
-      "category": ""
-    },
-    {
-      "name": "UI Improvements",
-      "text": "HD menus and item icons, GameCube font. Get the 1st and 6th links.",
-      "url": "",
-      "image": "/uploads/biohazard/ui-improvements.jpg",
-      "file": "",
-      "category": ""
-    },
-    {
-      "name": "Fixed BGMs",
-      "text": "Fixes the sped up music. Get it in FluffyModManager, Downloads.",
-      "url": "",
-      "image": "/uploads/biohazard/fixed-bgms.jpg",
-      "file": "",
-      "category": ""
-    },
-    {
-      "name": "Audio Fix for Magnum",
-      "text": "Restores the Magnum gunshot sound from the GameCube release.",
-      "url": "",
-      "image": "/uploads/biohazard/audio-fix-for-magnum.jpg",
-      "file": "",
-      "category": ""
-    }
-  ],
-  "optional": [
-    {
-      "name": "Reshade Preset",
-      "text": "There's a ton of presets for this game, but this is the one I use and recommend.",
-      "url": "",
-      "image": "",
-      "file": "",
-      "category": "visuals"
-    },
-    {
-      "name": "Tokyo Marui Samurai Edge",
-      "text": "Matches the weapon to its official airsoft replicas.",
-      "url": "https://www.nexusmods.com/residentevilbiohazardhdremaster/mods/27",
-      "image": "",
-      "file": "",
-      "category": "visuals"
-    },
-    {
-      "name": "Classic Costumes Vol. 1",
-      "text": "Swaps the alternate costumes for those from the 1996 game.",
-      "url": "https://www.nexusmods.com/residentevilbiohazardhdremaster/mods/4",
-      "image": "",
-      "file": "",
-      "category": "visuals"
-    },
-    {
-      "name": "REalistic Weapon Names",
-      "text": "Real weapon names in the inventory, for all of you gun heads.",
-      "url": "https://www.nexusmods.com/residentevilbiohazardhdremaster/mods/35",
-      "image": "",
-      "file": "",
-      "category": "interface"
-    },
-    {
-      "name": "PlayStation Buttons",
-      "text": "Button textures ripped from the PS3 version.",
-      "url": "",
-      "image": "",
-      "file": "",
-      "category": "interface"
-    }
-  ],
-  "notes": [
-    {
-      "title": "Aspect ratio",
-      "icon": "frame",
-      "text": "Use the original 4:3 aspect ratio. The \"fullscreen\" option just zooms in, so you end up losing visible space.",
-      "link": "",
-      "url": ""
-    },
-    {
-      "title": "GC/Wii Shader Restoration",
-      "icon": "eye",
-      "text": "GC/Wii Shader Restoration is really good, but you need to toggle effects with F1-F3 for cutscenes to work, so I left it out.",
-      "link": "",
-      "url": ""
-    }
-  ]
+  "draft": false
 }
