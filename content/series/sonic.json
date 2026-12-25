@@ -1,5 +1,9 @@
 {
   "name": "Sonic",
   "order": 2,
-  "style": "clean"
+  "style": "clean",
+  "look": {
+    "font": "Commissioner",
+    "weight": "900"
+  }
 }
