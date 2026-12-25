@@ -20,6 +20,17 @@ const title = `${game.title} | Perfect System`;
 const description = game.intro || `Recommended mods and settings for ${game.title}.`;
 const canonical = Astro.site && new URL(link(series, game), Astro.site).href;
 const { ground, tile, accent } = game.colors;
+const quote = (f: string) => `'${f === 'Inter' ? 'Inter Variable' : f}','Inter Variable',sans-serif`;
+const { font, weight, size, body, caps } = game.look;
+const vars = [
+  `--ground:${ground};--tile:${tile};--accent:${accent}`,
+  font && `--display:${quote(font)};--weight:${weight || 700};--track:0`,
+  !font && weight && `--weight:${weight}`,
+  size && `--scale:${size / 100}`,
+  caps && '--caps:uppercase',
+  body && `--text:${quote(body)}`,
+].filter(Boolean).join(';');
+const tab = (s: any) => s.look.font && `font-family:${quote(s.look.font)};font-weight:${s.look.weight || 700};padding-top:0;${s.look.size ? `font-size:${Math.round(16 * s.look.size / 100)}px;` : ''}${s.look.caps ? 'text-transform:uppercase' : ''}`;
 ---
 <!doctype html>
 <html lang="en">
@@ -30,17 +41,19 @@ const { ground, tile, accent } = game.colors;
 <meta name="description" content={description}>
 <meta name="theme-color" content="#0a0a0a">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+{(site.fonts as string[]).length > 0 && <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>}
+{(site.fonts as string[]).map((f) => <link rel="stylesheet" href={f}>)}
 {canonical && <link rel="canonical" href={canonical}>}
 <meta property="og:title" content={title}>
 <meta property="og:description" content={description}>
 {game.hero && Astro.site && <meta property="og:image" content={new URL(game.hero.src, Astro.site).href}>}
 </head>
-<body class={series.style} style={`--ground:${ground};--tile:${tile};--accent:${accent}`}>
+<body class:list={[series.style, font && 'own-font']} style={vars}>
 <header>
   <div class="top">
     <a class="brand" href="/">Perfect System</a>
     <nav class="series" aria-label="Series">
-      {all.map((s) => <a class={s.style} href={link(s, s.games[0])} aria-current={s === series ? 'true' : undefined}>{s.name}</a>)}
+      {all.map((s) => <a class={s.style} style={tab(s) || undefined} href={link(s, s.games[0])} aria-current={s === series ? 'true' : undefined}>{s.name}</a>)}
     </nav>
   </div>
   <div class="games">

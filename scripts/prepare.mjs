@@ -6,6 +6,7 @@ import { join, normalize } from 'node:path';
 import sharp from 'sharp';
 import { gameColors } from '../src/lib/color.mjs';
 import { download, findImage } from '../src/lib/remote.mjs';
+import { fontLink, look } from '../src/lib/fonts.mjs';
 
 const OUT = 'public/img';
 rmSync(OUT, { recursive: true, force: true });
@@ -56,16 +57,20 @@ async function mods(items, size) {
     if (!data && /^https?:/i.test(url)) {
       const found = await findImage(url);
       data = found && (await download(found));
+      if (data) {
+        // Small square pictures are avatars or site icons, not screenshots
+        const { width = 0, height = 1 } = await sharp(data).metadata().catch(() => ({}));
+        if (width / height < 1.2 && width <= 512) data = null;
+      }
       if (!data) warn(`no automatic picture for ${m.name}`);
     }
     return { name: text(m.name), text: text(m.text), url, category: text(m.category), image: await save(data, size) };
   }));
   for (const m of done) {
-    let group = groups.find((g) => g.key === m.category);
-    if (!group) {
-      const c = categories[m.category];
-      groups.push(group = { key: m.category, name: c ? text(c.name) : m.category, icon: text(c?.icon) || 'puzzle', items: [] });
-    }
+    // A mod whose category was deleted joins the ones without a title
+    const c = categories[m.category], key = c ? m.category : '';
+    let group = groups.find((g) => g.key === key);
+    if (!group) groups.push(group = { key, name: c ? text(c.name) : '', icon: text(c?.icon) || 'puzzle', items: [] });
     group.items.push(m);
   }
   return groups;
@@ -87,7 +92,7 @@ for (const g of readAll('games').sort(byOrder)) {
   games.push({
     slug: g.slug, title: text(g.title), series: text(g.series), version: text(g.version), intro: text(g.intro),
     hero: await save(hero, { width: 1920 }), logo: await save(logo, { width: 760, height: 420, fit: 'inside' }, 90),
-    logoWidth: Number(g.logoWidth) || 0,
+    logoWidth: Number(g.logoWidth) || 0, look: g.look,
     colors: { ground: hexColor(own.ground) || auto.ground, tile: hexColor(own.tile) || auto.tile, accent: hexColor(own.accent) || auto.accent },
     essentials: await mods(g.essentials, { width: 640, height: 390, fit: 'cover' }),
     optional: await mods(g.optional, { width: 248, height: 144, fit: 'cover' }),
@@ -96,9 +101,12 @@ for (const g of readAll('games').sort(byOrder)) {
 }
 
 const series = readAll('series').sort(byOrder)
-  .map((s) => ({ slug: s.slug, name: text(s.name) || s.slug, style: s.style === 'typewriter' ? 'typewriter' : 'clean', games: games.filter((g) => g.series === s.slug) }))
+  .map((s) => ({ slug: s.slug, name: text(s.name) || s.slug, style: s.style === 'typewriter' ? 'typewriter' : 'clean', look: look(s.look), games: games.filter((g) => g.series === s.slug) }))
   .filter((s) => s.games.length);
+// What a game leaves empty comes from its series
+for (const s of series) for (const g of s.games) g.look = look(g.look, s.look);
+const fonts = await fontLink(series.flatMap((s) => [s.look, ...s.games.map((g) => g.look)]), warn);
 for (const g of games) if (!series.some((s) => s.slug === g.series)) warn(`${g.title} has no series, so it is not shown`);
 
-writeFileSync('src/generated/site.json', JSON.stringify({ series }, null, 1));
+writeFileSync('src/generated/site.json', JSON.stringify({ series, fonts }, null, 1));
 console.log(`Ready: ${games.length} games, ${readdirSync(OUT).length} pictures`);

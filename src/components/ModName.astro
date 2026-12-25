@@ -1,5 +1,8 @@
 ---
 import Icon from './Icon.astro';
 const { mod } = Astro.props;
+// The arrow travels with the last word, never alone on a line
+const cut = mod.name.lastIndexOf(' ') + 1;
+const [start, last] = [mod.name.slice(0, cut), mod.name.slice(cut)];
 ---
-{mod.url ? <a href={mod.url} target="_blank" rel="noopener">{mod.name}&nbsp;<Icon name="up" size={12} class="go" /></a> : mod.name}
+{mod.url ? <a href={mod.url} target="_blank" rel="noopener">{start}<span class:list={[last.length < 24 && 'keep']}>{last}&nbsp;<Icon name="up" size={12} class="go" /></span></a> : mod.name}

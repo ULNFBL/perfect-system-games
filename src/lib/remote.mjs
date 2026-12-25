@@ -40,7 +40,11 @@ export async function findImage(page) {
     for (const tag of html.match(/<meta\b[^>]*>/gi) || []) {
       if (!/(?:property|name)\s*=\s*["'](?:og:image(?::url)?|twitter:image)["']/i.test(tag)) continue;
       const src = tag.match(/content\s*=\s*(?:"([^"]+)"|'([^']+)')/i);
-      if (src) return new URL(unescape(src[1] || src[2]), page).href;
+      if (!src) continue;
+      const found = new URL(unescape(src[1] || src[2]), page);
+      // The hosting site's own logo says nothing about the mod
+      if (/gitlab/i.test(found.hostname) && found.pathname.startsWith('/assets/')) continue;
+      return found.href;
     }
   } catch { /* offline, blocked or malformed */ }
   return null;
