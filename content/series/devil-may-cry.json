@@ -1,5 +1,8 @@
 {
   "name": "Devil May Cry",
   "order": 3,
-  "style": "clean"
+  "style": "clean",
+  "look": {
+    "font": "Vujahday Script"
+  }
 }
