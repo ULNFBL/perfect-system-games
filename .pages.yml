@@ -14,6 +14,34 @@ media:
     rename: safe
     maxsize: 20MB
 
+components:
+  look:
+    type: object
+    fields:
+      - { name: font, label: Tipografía de títulos, type: string, description: "El nombre tal como aparece en [fonts.google.com](https://fonts.google.com), por ejemplo: Teko" }
+      - name: weight
+        label: Grosor
+        type: select
+        options:
+          placeholder: Automático
+          values:
+            - { value: "300", label: Delgado }
+            - { value: "400", label: Normal }
+            - { value: "500", label: Medio }
+            - { value: "600", label: Seminegrita }
+            - { value: "700", label: Negrita }
+            - { value: "900", label: Extra negrita }
+      - { name: size, label: Tamaño de los títulos (%), type: number, description: "Vacío es 100. Las letras angostas suelen verse mejor con 120 o 130" }
+      - name: caps
+        label: Mayúsculas
+        type: select
+        options:
+          placeholder: Automático
+          values:
+            - { value: "yes", label: "Sí, todo en mayúsculas" }
+            - { value: "no", label: "No" }
+      - { name: body, label: Tipografía de textos, type: string, description: "Opcional. Para descripciones y notas. Vacío es Inter" }
+
 content:
   - name: games
     label: Juegos
@@ -119,12 +147,13 @@ content:
       - { name: logoWidth, label: Ancho del logo, type: number, description: "Opcional, en pixeles. Vacío: automático" }
       - name: colors
         label: Colores propios
-        description: "Opcional. Vacíos: se toman de la portada. Escríbelos como #0d0c08"
+        description: "Opcional. Vacíos: se toman de la portada"
         type: object
         fields:
-          - { name: ground, label: Fondo, type: string }
-          - { name: tile, label: Tarjetas, type: string }
-          - { name: accent, label: Acento, type: string }
+          - { name: ground, label: Fondo, type: color }
+          - { name: tile, label: Tarjetas, type: color }
+          - { name: accent, label: Acento, type: color }
+      - { name: look, label: Tipografía propia, component: look, description: "Opcional. Lo que dejes vacío se toma de la saga" }
       - { name: draft, label: Borrador (no mostrar), type: boolean, default: false }
 
   - name: series
@@ -138,13 +167,14 @@ content:
       - { name: name, label: Nombre, type: string, required: true }
       - { name: order, label: Orden arriba, type: number }
       - name: style
-        label: Estilo
+        label: Estilo de marcos y fondo
         type: select
         default: clean
         options:
           values:
             - { value: clean, label: "Limpio (como Sonic)" }
             - { value: typewriter, label: "Máquina de escribir (como Resident Evil)" }
+      - { name: look, label: Tipografía, component: look, description: "Se aplica a todos los juegos de la saga" }
 
   - name: categories
     label: Categorías
