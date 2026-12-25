@@ -1,0 +1,8 @@
+---
+import site from '../../../generated/site.json';
+import GamePage from '../../../components/GamePage.astro';
+
+export const getStaticPaths = () =>
+  site.series.flatMap((s) => s.games.map((g) => ({ params: { series: s.slug, game: g.slug } })));
+---
+<GamePage slug={Astro.params.game} />

@@ -1,0 +1,104 @@
+// Runs before every build: reads content/, finds missing pictures, sizes them and picks the colours.
+// It never stops the build because of an empty field or a page that does not answer.
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { join, normalize } from 'node:path';
+import sharp from 'sharp';
+import { gameColors } from '../src/lib/color.mjs';
+import { download, findImage } from '../src/lib/remote.mjs';
+
+const OUT = 'public/img';
+rmSync(OUT, { recursive: true, force: true });
+mkdirSync(OUT, { recursive: true });
+mkdirSync('src/generated', { recursive: true });
+
+const text = (v) => (v == null ? '' : String(v).trim());
+const list = (v) => (Array.isArray(v) ? v.filter((x) => x && typeof x === 'object') : []);
+const warn = (m) => console.warn('  ! ' + m);
+const safeUrl = (v) => (/^(https?:\/\/|\/(?!\/))/i.test(text(v)) ? text(v) : '');
+const hexColor = (v) => (/^#[0-9a-f]{6}$/i.test(text(v)) ? text(v).toLowerCase() : '');
+
+function readAll(dir) {
+  const path = join('content', dir);
+  if (!existsSync(path)) return [];
+  return readdirSync(path).filter((f) => f.endsWith('.json')).map((f) => {
+    try { return { ...JSON.parse(readFileSync(join(path, f), 'utf8')), slug: f.slice(0, -5) }; }
+    catch (e) { warn(`${dir}/${f} could not be read: ${e.message}`); return null; }
+  }).filter(Boolean);
+}
+
+// An uploaded picture (/uploads/...) or an address
+async function load(src) {
+  if (!src) return null;
+  if (/^https?:/i.test(src)) return download(src);
+  const file = join('public', normalize('/' + decodeURI(src)));
+  if (existsSync(file)) return readFileSync(file);
+  warn(`missing picture ${src}`);
+  return null;
+}
+async function save(data, options, quality = 82) {
+  if (!data) return null;
+  try {
+    const { data: out, info } = await sharp(data).rotate().resize({ withoutEnlargement: true, ...options }).webp({ quality }).toBuffer({ resolveWithObject: true });
+    const name = createHash('sha1').update(out).digest('hex').slice(0, 14) + '.webp';
+    writeFileSync(join(OUT, name), out);
+    return { src: `/img/${name}`, w: info.width, h: info.height };
+  } catch (e) { warn(`picture skipped: ${e.message}`); return null; }
+}
+
+const categories = Object.fromEntries(readAll('categories').map((c) => [c.slug, c]));
+
+async function mods(items, size) {
+  const groups = [];
+  const done = await Promise.all(list(items).filter((m) => text(m.name)).map(async (m) => {
+    const url = safeUrl(m.url) || safeUrl(m.file);
+    let data = await load(text(m.image));
+    if (!data && /^https?:/i.test(url)) {
+      const found = await findImage(url);
+      data = found && (await download(found));
+      if (!data) warn(`no automatic picture for ${m.name}`);
+    }
+    return { name: text(m.name), text: text(m.text), url, category: text(m.category), image: await save(data, size) };
+  }));
+  for (const m of done) {
+    let group = groups.find((g) => g.key === m.category);
+    if (!group) {
+      const c = categories[m.category];
+      groups.push(group = { key: m.category, name: c ? text(c.name) : m.category, icon: text(c?.icon) || 'puzzle', items: [] });
+    }
+    group.items.push(m);
+  }
+  return groups;
+}
+
+const STEAM = 'https://shared.steamstatic.com/store_item_assets/steam/apps';
+const byOrder = (a, b) => (Number(a.order) || 999) - (Number(b.order) || 999) || a.slug.localeCompare(b.slug);
+
+const games = [];
+for (const g of readAll('games').sort(byOrder)) {
+  if (!text(g.title) || g.draft === true) continue;
+  console.log(g.title);
+  const id = text(g.steam).match(/\d+/)?.[0];
+  const pick = async (own, name) => (await load(text(own))) || (id ? download(`${STEAM}/${id}/${name}`) : null);
+  const [hero, logo, cover] = await Promise.all([pick(g.hero, 'library_hero.jpg'), pick(g.logo, 'logo_2x.png'), pick(g.cover, 'library_600x900_2x.jpg')]);
+  let auto = { ground: '#0d0d0d', tile: '#1f1f1f', accent: '#e6b319' };
+  try { auto = await gameColors(cover, hero); } catch (e) { warn(`colours: ${e.message}`); }
+  const own = g.colors || {};
+  games.push({
+    slug: g.slug, title: text(g.title), series: text(g.series), version: text(g.version), intro: text(g.intro),
+    hero: await save(hero, { width: 1920 }), logo: await save(logo, { width: 760, height: 420, fit: 'inside' }, 90),
+    logoWidth: Number(g.logoWidth) || 0,
+    colors: { ground: hexColor(own.ground) || auto.ground, tile: hexColor(own.tile) || auto.tile, accent: hexColor(own.accent) || auto.accent },
+    essentials: await mods(g.essentials, { width: 640, height: 390, fit: 'cover' }),
+    optional: await mods(g.optional, { width: 248, height: 144, fit: 'cover' }),
+    notes: list(g.notes).map((n) => ({ title: text(n.title), text: text(n.text), icon: text(n.icon) || 'info', url: safeUrl(n.url), link: text(n.link) || 'Open' })).filter((n) => n.title || n.text),
+  });
+}
+
+const series = readAll('series').sort(byOrder)
+  .map((s) => ({ slug: s.slug, name: text(s.name) || s.slug, style: s.style === 'typewriter' ? 'typewriter' : 'clean', games: games.filter((g) => g.series === s.slug) }))
+  .filter((s) => s.games.length);
+for (const g of games) if (!series.some((s) => s.slug === g.series)) warn(`${g.title} has no series, so it is not shown`);
+
+writeFileSync('src/generated/site.json', JSON.stringify({ series }, null, 1));
+console.log(`Ready: ${games.length} games, ${readdirSync(OUT).length} pictures`);

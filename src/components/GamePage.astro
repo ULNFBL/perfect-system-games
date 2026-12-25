@@ -1,0 +1,122 @@
+---
+import '@fontsource-variable/inter/opsz.css';
+import '@fontsource/special-elite';
+import '../styles/site.css';
+import site from '../generated/site.json';
+import Icon from './Icon.astro';
+import Heading from './Heading.astro';
+import ModName from './ModName.astro';
+
+const { slug } = Astro.props;
+const all = site.series as any[];
+const series = all.find((s) => s.games.some((g: any) => g.slug === slug));
+const game = series.games.find((g: any) => g.slug === slug);
+const link = (s: any, g: any) => `/${s.slug}/${g.slug}/`;
+const ratio = (l: any) => l.w / l.h;
+// Logos weigh the same to the eye whatever their shape
+const nav = (l: any) => { const h = Math.min(ratio(l) > 2 ? 34 : 46, 128 / ratio(l)); return { width: Math.round(h * ratio(l)), height: Math.round(h) }; };
+const logoWidth = game.logo && (game.logoWidth || Math.min(340, Math.round(Math.sqrt(35700 * ratio(game.logo)))));
+const title = `${game.title} | Perfect System`;
+const description = game.intro || `Recommended mods and settings for ${game.title}.`;
+const canonical = Astro.site && new URL(link(series, game), Astro.site).href;
+const { ground, tile, accent } = game.colors;
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+{canonical && <link rel="canonical" href={canonical}>}
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+{game.hero && Astro.site && <meta property="og:image" content={new URL(game.hero.src, Astro.site).href}>}
+</head>
+<body class={series.style} style={`--ground:${ground};--tile:${tile};--accent:${accent}`}>
+<header>
+  <div class="top">
+    <a class="brand" href="/">Perfect System</a>
+    <nav class="series" aria-label="Series">
+      {all.map((s) => <a class={s.style} href={link(s, s.games[0])} aria-current={s === series ? 'true' : undefined}>{s.name}</a>)}
+    </nav>
+  </div>
+  <div class="games">
+    <nav class="rail" aria-label="Games"><div>
+      {series.games.map((g: any) => (
+        <a href={link(series, g)} aria-label={g.title} aria-current={g === game ? 'page' : undefined}>
+          {g.logo ? <img src={g.logo.src} alt="" {...nav(g.logo)}> : <span>{g.title}</span>}
+        </a>
+      ))}
+    </div></nav>
+    <button type="button" data-slide="-1" aria-label="Previous games" hidden><Icon name="left" /></button>
+    <button type="button" data-slide="1" aria-label="More games" hidden><Icon name="right" /></button>
+  </div>
+</header>
+<main>
+  <section class:list={['hero', !game.hero && 'bare']}>
+    {game.hero && <img class="wide" src={game.hero.src} width={game.hero.w} height={game.hero.h} alt="" fetchpriority="high">}
+    <div class="about">
+      <h1 style={game.logo ? `width:${logoWidth}px` : undefined}>{game.logo ? <img src={game.logo.src} width={game.logo.w} height={game.logo.h} alt={game.title}> : game.title}</h1>
+      {game.version && <p class="version"><Icon name="check" />{game.version}</p>}
+      {game.intro && <p>{game.intro}</p>}
+    </div>
+  </section>
+  <div class="body">
+    {game.essentials.length > 0 && <section>
+      <Heading>Essentials</Heading>
+      {game.essentials.map((group: any) => <div class="group">
+        {group.name && <h3><Icon name={group.icon} size={15} />{group.name}</h3>}
+        <div class="cards">
+          {group.items.map((m: any) => <article class="card">
+            <div class="frame">
+              {m.image ? <img class="shot" src={m.image.src} width={m.image.w} height={m.image.h} alt="" loading="lazy"> : <div class="blank"><Icon name="download" size={44} /></div>}
+              <div class="caption"><h4><ModName mod={m} /></h4><p>{m.text}</p></div>
+            </div>
+          </article>)}
+        </div>
+      </div>)}
+    </section>}
+    {game.optional.length > 0 && <section>
+      <Heading>Optional</Heading>
+      {game.optional.map((group: any) => <div class="group tight">
+        {group.name && <h3><Icon name={group.icon} size={15} />{group.name}</h3>}
+        <div class="rows">
+          {group.items.map((m: any) => <article class="row">
+            <span class="thumb">{m.image ? <img src={m.image.src} width={m.image.w} height={m.image.h} alt="" loading="lazy"> : <Icon name={group.icon} size={20} />}</span>
+            <div><h4><ModName mod={m} /></h4><p>{m.text}</p></div>
+          </article>)}
+        </div>
+      </div>)}
+    </section>}
+  </div>
+  {game.notes.length > 0 && <section class="extra">
+    <Heading>Extra information</Heading>
+    <div class="notes">
+      {game.notes.map((n: any) => <div class="note"><Icon name={n.icon} /><div>
+        {n.title && <h3>{n.title}</h3>}
+        <p>{n.text}{n.url && <Fragment>{' '}<a href={n.url} target="_blank" rel="noopener">{n.link}&nbsp;<Icon name="up" size={11} class="go" /></a></Fragment>}</p>
+      </div></div>)}
+    </div>
+  </section>}
+</main>
+<script>
+  // The arrows appear only when the logos do not fit
+  const rail = document.querySelector<HTMLElement>('.rail')!;
+  const arrows = [...document.querySelectorAll<HTMLButtonElement>('[data-slide]')];
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const check = () => {
+    const end = rail.scrollWidth - rail.clientWidth;
+    arrows[0].hidden = rail.scrollLeft < 4;
+    arrows[1].hidden = rail.scrollLeft > end - 4;
+  };
+  const current = rail.querySelector<HTMLElement>('[aria-current]');
+  if (current) rail.scrollLeft = current.offsetLeft - (rail.clientWidth - current.offsetWidth) / 2;
+  arrows.forEach((b) => b.addEventListener('click', () => rail.scrollBy({ left: Number(b.dataset.slide) * rail.clientWidth * 0.7, behavior: calm.matches ? 'auto' : 'smooth' })));
+  rail.addEventListener('scroll', check, { passive: true });
+  new ResizeObserver(check).observe(rail);
+</script>
+</body>
+</html>

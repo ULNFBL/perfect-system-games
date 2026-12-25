@@ -1,0 +1,122 @@
+{
+  "title": "Biohazard 4",
+  "series": "resident-evil",
+  "order": 4,
+  "version": "Steam, Ultimate HD Edition",
+  "intro": "The definitive HD port, with a complete graphical remaster on top.",
+  "steam": "254700",
+  "hero": "/uploads/biohazard-4/hero.jpg",
+  "logo": "/uploads/biohazard-4/logo.png",
+  "cover": "/uploads/biohazard-4/cover.jpg",
+  "logoWidth": 270,
+  "colors": {
+    "ground": "",
+    "tile": "",
+    "accent": ""
+  },
+  "essentials": [
+    {
+      "name": "RE4 HD Project",
+      "text": "Everything remastered, from textures to effects. Has re4_tweaks.",
+      "url": "https://www.re4hd.com/?page_id=9303",
+      "image": "/uploads/biohazard-4/re4-hd-project.jpg",
+      "file": "",
+      "category": ""
+    },
+    {
+      "name": "re4_tweaks",
+      "text": "Fixes and options for the PC port. Press F1 in game to open it.",
+      "url": "https://github.com/emoose/re4_tweaks",
+      "image": "/uploads/biohazard-4/re4-tweaks.jpg",
+      "file": "",
+      "category": ""
+    },
+    {
+      "name": "Perfect System Reshade",
+      "text": "My own preset. Turn off Anti-Aliasing and motion blur in game.",
+      "url": "",
+      "image": "/uploads/biohazard-4/perfect-system-reshade.jpg",
+      "file": "",
+      "category": ""
+    }
+  ],
+  "optional": [
+    {
+      "name": "Leon 3.5",
+      "text": "Leon's beta design, as seen in the trailers.",
+      "url": "",
+      "image": "/uploads/biohazard-4/leon-3-5.jpg",
+      "file": "",
+      "category": "characters"
+    },
+    {
+      "name": "Otoño Ashley",
+      "text": "The unused beta design found among the game's files, in game and in cutscenes.",
+      "url": "",
+      "image": "/uploads/biohazard-4/otono-ashley.jpg",
+      "file": "",
+      "category": "characters"
+    },
+    {
+      "name": "Controller Buttons",
+      "text": "Xbox One, PS4, Switch Pro or GameCube. About 2 GB each.",
+      "url": "",
+      "image": "/uploads/biohazard-4/controller-buttons.jpg",
+      "file": "",
+      "category": "interface"
+    },
+    {
+      "name": "Loading Variations",
+      "text": "Tons of variations. I use the Los Iluminados insignia.",
+      "url": "",
+      "image": "",
+      "file": "",
+      "category": "interface"
+    },
+    {
+      "name": "REalistic Weapon Names",
+      "text": "Real weapon names in the inventory, for all of you gun heads.",
+      "url": "",
+      "image": "",
+      "file": "",
+      "category": "interface"
+    }
+  ],
+  "notes": [
+    {
+      "title": "Avoid the 2007 port",
+      "icon": "warning",
+      "text": "Don't use the infamous Ubisoft PC port from 2007.",
+      "link": "",
+      "url": ""
+    },
+    {
+      "title": "Reshade",
+      "icon": "eye",
+      "text": "To use Depth Buffer (Ambient Occlusion, Depth of Field), turn off Anti-Aliasing and motion blur in the game menu.",
+      "link": "",
+      "url": ""
+    },
+    {
+      "title": "re4_tweaks, Display",
+      "icon": "monitor",
+      "text": "Vulkan, SmallerHUD, Smaller Action Prompts. OverrideLaserColor is optional.",
+      "link": "",
+      "url": ""
+    },
+    {
+      "title": "re4_tweaks, Gameplay",
+      "icon": "gamepad",
+      "text": "AshleyJPCameraAngles, RifleScreenShake.",
+      "link": "",
+      "url": ""
+    },
+    {
+      "title": "re4_tweaks, Misc",
+      "icon": "gear",
+      "text": "SkipIntroLogos, SkipMenuFades, ViolenceLevelOverride \"2\". Then hit Save, bottom left.",
+      "link": "",
+      "url": ""
+    }
+  ]
+}

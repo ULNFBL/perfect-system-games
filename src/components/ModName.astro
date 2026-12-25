@@ -1,0 +1,5 @@
+---
+import Icon from './Icon.astro';
+const { mod } = Astro.props;
+---
+{mod.url ? <a href={mod.url} target="_blank" rel="noopener">{mod.name}&nbsp;<Icon name="up" size={12} class="go" /></a> : mod.name}
