@@ -1,0 +1,65 @@
+{
+  "title": "Devil May Cry 5",
+  "series": "devil-may-cry",
+  "order": 1,
+  "version": "Steam",
+  "steam": "601150",
+  "essentials": [
+    {
+      "name": "REFrameWork",
+      "url": "https://www.nexusmods.com/devilmaycry5/mods/2760",
+      "text": "Modding tool essential for most mods. Comes with FreeCam, Timescale, FOV, Vignette, Ultrawide, VR, and tools for script/mod developers.",
+      "category": "gameplay-tweaks"
+    },
+    {
+      "name": "FluffyModManager",
+      "url": "https://www.fluffyquack.com/",
+      "text": "Mod manager",
+      "category": "gameplay-tweaks"
+    },
+    {
+      "name": "SSSiyan's Collaborative Cheat Trainer",
+      "url": "https://www.nexusmods.com/devilmaycry5/mods/369",
+      "text": "Mostly just for Turbo Mode, although it has some other neat additions.",
+      "category": "gameplay-tweaks"
+    },
+    {
+      "name": "Skip Intro Movies",
+      "url": "https://www.nexusmods.com/devilmaycry5/mods/3827",
+      "text": "Skips the intro splash screens, speeding up the boot-up process."
+    }
+  ],
+  "optional": [
+    {
+      "name": "Game Over Animation Skip",
+      "url": "https://www.nexusmods.com/devilmaycry5/mods/248",
+      "text": "Skips the long animation for gameover",
+      "category": "gameplay-tweaks"
+    },
+    {
+      "name": "Doblaje Latino",
+      "url": "https://www.nexusmods.com/devilmaycry5/mods/3618",
+      "text": "Intercambia todos los diálogos del idioma ingles por español latino.",
+      "category": "audio"
+    },
+    {
+      "name": "Bela Dimitrescu Over Trish",
+      "url": "https://www.nexusmods.com/devilmaycry5/mods/1503",
+      "text": "Changes Trish's controversial model",
+      "category": "visuals"
+    },
+    {
+      "name": "Deluxe Character Themes",
+      "url": "https://www.nexusmods.com/devilmaycry5/mods/3994",
+      "text": "Replaces all the character battle music themes with new ones",
+      "category": "audio"
+    },
+    {
+      "name": "COOP Trainer for Devil May Cry 5",
+      "url": "https://www.nexusmods.com/devilmaycry5/mods/353",
+      "text": "Play as Nero, Dante or V in any mission. Coop and Bloody Palace Coop with up to 4 players. Various graphics options.",
+      "category": "gameplay-tweaks"
+    }
+  ],
+  "draft": false
+}
