@@ -36,9 +36,7 @@ main:focus{outline:none}
 html{scroll-padding-top:120px}
 header{position:sticky;z-index:20;top:0;color:#fff;background:#0a0a0ab3;-webkit-backdrop-filter:blur(24px) saturate(1.7);backdrop-filter:blur(24px) saturate(1.7);view-transition-name:bars}
 .top{display:grid;grid-template-columns:minmax(max-content,1fr) minmax(0,auto) minmax(0,1fr);align-items:center;gap:0 24px;height:var(--bar);padding:0 var(--side)}
-.brand{justify-self:start;display:flex;align-items:center;min-height:44px;font-size:.875rem;font-family:var(--display);font-weight:var(--weight);color:var(--ink)}
-.clean .brand{font:400 1.25rem/1 'Instrument Serif',serif}
-.typewriter .brand{padding-top:3px}
+.brand{justify-self:start;display:flex;align-items:center;min-height:44px;font:400 1.25rem/1 'Instrument Serif',serif;letter-spacing:0;color:var(--ink)}
 .strip{position:relative;display:flex;min-width:0;overflow-x:auto;scrollbar-width:none;--l:0px;--r:0px;
   -webkit-mask-image:linear-gradient(to right,transparent,#000 var(--l),#000 calc(100% - var(--r)),transparent);mask-image:linear-gradient(to right,transparent,#000 var(--l),#000 calc(100% - var(--r)),transparent)}
 .strip::-webkit-scrollbar{display:none}
@@ -100,7 +98,7 @@ h2{font-family:var(--display);font-weight:var(--weight);font-size:calc(var(--h2)
 .group{display:flex;flex-direction:column;gap:10px}
 .group.tight{gap:6px}
 .group h3{display:flex;align-items:center;gap:7px;font-size:.8125rem;line-height:1rem;font-weight:600;color:var(--dim)}
-h2,h4,.brand,.about h1{text-transform:var(--caps)}
+h2,h4,.about h1{text-transform:var(--caps)}
 h4{font-family:var(--display);font-weight:var(--title);letter-spacing:var(--track)}
 
 /* Essentials */
@@ -340,7 +338,6 @@ footer{padding:22px var(--side) 34px;font-size:.8125rem;line-height:1.125rem;col
 
 /* The paper label was tuned for Special Elite */
 .typewriter.own-font .caption h4{padding:4px 11px 4px 8px}
-.typewriter.own-font .brand{padding-top:0}
 
 @media (max-width:640px){
   body{--side:max(20px,env(safe-area-inset-left),env(safe-area-inset-right));--bar:48px;--h2:1.375rem}
