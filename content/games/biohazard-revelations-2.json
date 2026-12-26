@@ -11,7 +11,8 @@
       "url": "https://fusionfix.io/wfp#rerev2",
       "text": "Resolution and widescreen fixes.",
       "category": "",
-      "comment": "Install it by hand, not with FluffyModManager."
+      "comment": "Install it by hand, not with FluffyModManager.",
+      "icon": "wrench"
     },
     {
       "name": "Biohazard Conversion",
@@ -25,7 +26,8 @@
           "url": "https://residentevilmodding.boards.net/thread/7378/bio-revelations-re-conversion-mod"
         }
       ],
-      "comment": "Apparently, some copies already have the Biohazard name in the title. If you want to revert to the worse Resident Evil title for whatever reason, there is a mod for that too."
+      "comment": "Apparently, some copies already have the Biohazard name in the title. If you want to revert to the worse Resident Evil title for whatever reason, there is a mod for that too.",
+      "icon": "globe"
     }
   ],
   "optional": [
@@ -33,13 +35,15 @@
       "name": "DualShock Buttons",
       "url": "https://residentevilmodding.boards.net/thread/5169/playstation-button-mod",
       "text": "PlayStation button prompts.",
-      "category": "interface"
+      "category": "interface",
+      "icon": "gamepad"
     },
     {
       "name": "HD Textures",
       "url": "https://www.nexusmods.com/residentevilrevelations2/mods/114",
       "text": "Texture pack enhanced with AI.",
-      "category": "visuals"
+      "category": "visuals",
+      "icon": "image"
     }
   ],
   "notes": [],

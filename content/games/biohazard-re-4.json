@@ -10,20 +10,23 @@
       "name": "Biohazard Logo and Voice",
       "url": "https://www.nexusmods.com/residentevil42023/mods/122",
       "text": "Swaps the Resident Evil 4 logo and title call for Biohazard RE:4.",
-      "category": ""
+      "category": "",
+      "icon": "globe"
     },
     {
       "name": "Skip Intro Movies",
       "url": "https://www.nexusmods.com/residentevil42023/mods/3169",
       "text": "Skips the intro movies and splash screens.",
-      "category": ""
+      "category": "",
+      "icon": "film"
     },
     {
       "name": "No RE Engine Intro",
       "url": "https://www.nexusmods.com/residentevil42023/mods/556",
       "text": "Skips the one intro that Skip Intro Movies leaves in.",
       "category": "",
-      "comment": "Skip Intro Movies doesn't get rid of that one entirely, but this one overwrites Skip Intro Movies."
+      "comment": "Skip Intro Movies doesn't get rid of that one entirely, but this one overwrites Skip Intro Movies.",
+      "icon": "film"
     },
     {
       "name": "Ashley Ultimate Skirt",
@@ -35,7 +38,8 @@
           "name": "Version",
           "value": "Original color."
         }
-      ]
+      ],
+      "icon": "user"
     },
     {
       "name": "Flashbang Fixed",
@@ -48,13 +52,15 @@
           "value": "RE2R textures, they look better."
         }
       ],
-      "comment": "See the posts tab of the mod to see a comparison."
+      "comment": "See the posts tab of the mod to see a comparison.",
+      "icon": "wrench"
     },
     {
       "name": "Extras Unrestricted",
       "url": "https://www.nexusmods.com/residentevil42023/mods/3980",
       "text": "Change any extra (costume, accessory, music) from the pause menu.",
-      "category": ""
+      "category": "",
+      "icon": "sliders"
     }
   ],
   "optional": [
@@ -63,7 +69,8 @@
       "url": "https://www.nexusmods.com/residentevil42023/mods/1365",
       "text": "Replaces Ada's voice with an AI voiceover.",
       "category": "audio",
-      "comment": "I know this is controversial, since it is an AI voiceover replacing the (albeit horrible) work of an (albeit bad sounding) voice actress."
+      "comment": "I know this is controversial, since it is an AI voiceover replacing the (albeit horrible) work of an (albeit bad sounding) voice actress.",
+      "icon": "microphone"
     },
     {
       "name": "Hair Strands for Mercenaries",

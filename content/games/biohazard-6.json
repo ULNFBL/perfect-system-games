@@ -11,27 +11,31 @@
       "url": "https://github.com/ThirteenAG/WidescreenFixesPack/releases/tag/re6",
       "text": "Resolution and widescreen fixes.",
       "category": "",
-      "comment": "Install it by hand, not with FluffyModManager."
+      "comment": "Install it by hand, not with FluffyModManager.",
+      "icon": "wrench"
     },
     {
       "name": "Biohazard Conversion",
       "url": "https://www.nexusmods.com/residentevil6/mods/3",
       "text": "Swaps all the Resident Evil branding for the Biohazard one.",
-      "category": ""
+      "category": "",
+      "icon": "globe"
     },
     {
       "name": "Input Text Removal",
       "url": "https://www.nexusmods.com/residentevil6/mods/175",
       "text": "No more messages about controller or keyboard changes.",
       "category": "",
-      "comment": "Also in the Downloads section within FluffyModManager itself."
+      "comment": "Also in the Downloads section within FluffyModManager itself.",
+      "icon": "keyboard"
     },
     {
       "name": "PS3 Buttons",
       "url": "https://www.nexusmods.com/residentevil6/mods/540",
       "text": "PlayStation button prompts.",
       "category": "",
-      "comment": "Also in the Downloads section within FluffyModManager itself."
+      "comment": "Also in the Downloads section within FluffyModManager itself.",
+      "icon": "gamepad"
     }
   ],
   "optional": [],

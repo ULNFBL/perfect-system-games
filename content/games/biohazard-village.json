@@ -10,7 +10,8 @@
       "name": "Biohazard Conversion",
       "url": "https://www.nexusmods.com/residentevilvillage/mods/461",
       "text": "Swaps all the Resident Evil branding for the Biohazard one.",
-      "category": ""
+      "category": "",
+      "icon": "globe"
     },
     {
       "name": "REFramework",
@@ -27,20 +28,23 @@
           "value": "Enable the manual flashlight."
         }
       ],
-      "comment": "The FOV is lower than in RE7. I personally go very light with it."
+      "comment": "The FOV is lower than in RE7. I personally go very light with it.",
+      "icon": "puzzle"
     },
     {
       "name": "Skip Intro Movies",
       "url": "https://www.nexusmods.com/residentevilvillage/mods/460",
       "text": "Skips the intro movies and splash screens.",
-      "category": ""
+      "category": "",
+      "icon": "film"
     },
     {
       "name": "PS4 Buttons",
       "url": "https://www.nexusmods.com/residentevilvillage/mods/6",
       "text": "DualShock 4 button prompts.",
       "category": "",
-      "comment": "Get it directly from FluffyModManager, in Downloads."
+      "comment": "Get it directly from FluffyModManager, in Downloads.",
+      "icon": "gamepad"
     }
   ],
   "optional": [
@@ -54,7 +58,8 @@
       "name": "Remove Skip Cutscene Prompt",
       "url": "https://www.nexusmods.com/residentevilvillage/mods/464",
       "text": "Useful for taking cutscene screenshots.",
-      "category": "interface"
+      "category": "interface",
+      "icon": "layout"
     },
     {
       "name": "Enhanced Model Viewer",

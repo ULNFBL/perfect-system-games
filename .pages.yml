@@ -218,6 +218,40 @@ content:
               - { name: url, label: Enlace, type: string, description: "Opcional. Para otra descarga: el valor se vuelve el enlace" }
           - { name: comment, label: Comentario, type: text, description: "Opcional. Aparece debajo de los ajustes, o solo si no hay ajustes" }
           - { name: image, label: Imagen propia, type: image, description: "Opcional. Vacía: se busca sola en la página del mod" }
+          - name: icon
+            label: Ícono
+            description: "Opcional. Sale mientras no haya imagen. Vacío: el de la categoría"
+            type: select
+            options:
+              values:
+                - { value: eye, label: "Ojo (visuales)" }
+                - { value: layout, label: "Interfaz" }
+                - { value: user, label: "Personaje" }
+                - { value: gamepad, label: "Control (jugabilidad)" }
+                - { value: sliders, label: "Ajustes" }
+                - { value: gift, label: "Regalo (extra)" }
+                - { value: microphone, label: "Micrófono (voces)" }
+                - { value: music, label: "Música" }
+                - { value: speaker, label: "Bocina (audio)" }
+                - { value: palette, label: "Paleta" }
+                - { value: image, label: "Imagen (texturas)" }
+                - { value: sun, label: "Sol (iluminación)" }
+                - { value: sword, label: "Espada (armas)" }
+                - { value: wrench, label: "Llave (arreglos)" }
+                - { value: download, label: "Descarga" }
+                - { value: puzzle, label: "Pieza (general)" }
+                - { value: frame, label: "Marco (pantalla)" }
+                - { value: warning, label: "Advertencia" }
+                - { value: monitor, label: "Monitor" }
+                - { value: gear, label: "Engrane" }
+                - { value: link, label: "Enlace" }
+                - { value: list, label: "Lista (orden)" }
+                - { value: info, label: "Información" }
+                - { value: star, label: "Estrella" }
+                - { value: film, label: "Video" }
+                - { value: keyboard, label: "Teclado" }
+                - { value: globe, label: "Idioma" }
+                - { value: map, label: "Mapa" }
           - { name: file, label: Archivo propio, type: file, options: { media: files }, description: "Opcional. Para compartir un archivo tuyo, como un preset. Solo se usa si no hay enlace" }
       - name: optional
         label: Optional
@@ -246,6 +280,40 @@ content:
               - { name: url, label: Enlace, type: string, description: "Opcional. Para otra descarga: el valor se vuelve el enlace" }
           - { name: comment, label: Comentario, type: text, description: "Opcional. Aparece debajo de los ajustes, o solo si no hay ajustes" }
           - { name: image, label: Imagen propia, type: image, description: "Opcional. Vacía: se busca sola en la página del mod" }
+          - name: icon
+            label: Ícono
+            description: "Opcional. Sale mientras no haya imagen. Vacío: el de la categoría"
+            type: select
+            options:
+              values:
+                - { value: eye, label: "Ojo (visuales)" }
+                - { value: layout, label: "Interfaz" }
+                - { value: user, label: "Personaje" }
+                - { value: gamepad, label: "Control (jugabilidad)" }
+                - { value: sliders, label: "Ajustes" }
+                - { value: gift, label: "Regalo (extra)" }
+                - { value: microphone, label: "Micrófono (voces)" }
+                - { value: music, label: "Música" }
+                - { value: speaker, label: "Bocina (audio)" }
+                - { value: palette, label: "Paleta" }
+                - { value: image, label: "Imagen (texturas)" }
+                - { value: sun, label: "Sol (iluminación)" }
+                - { value: sword, label: "Espada (armas)" }
+                - { value: wrench, label: "Llave (arreglos)" }
+                - { value: download, label: "Descarga" }
+                - { value: puzzle, label: "Pieza (general)" }
+                - { value: frame, label: "Marco (pantalla)" }
+                - { value: warning, label: "Advertencia" }
+                - { value: monitor, label: "Monitor" }
+                - { value: gear, label: "Engrane" }
+                - { value: link, label: "Enlace" }
+                - { value: list, label: "Lista (orden)" }
+                - { value: info, label: "Información" }
+                - { value: star, label: "Estrella" }
+                - { value: film, label: "Video" }
+                - { value: keyboard, label: "Teclado" }
+                - { value: globe, label: "Idioma" }
+                - { value: map, label: "Mapa" }
           - { name: file, label: Archivo propio, type: file, options: { media: files }, description: "Opcional. Para compartir un archivo tuyo, como un preset. Solo se usa si no hay enlace" }
       - name: notes
         label: Extra information

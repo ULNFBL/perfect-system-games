@@ -21,13 +21,15 @@ const wall = covers.length ? Array.from({ length: 24 }, (_, i) => covers[(i * 5 
   <div class="body home">
     <section class="story"><Heading>About</Heading><div class="columns"><Prose text={about.text} />{about.signature && <p class="signature">{about.signature}</p>}</div></section>
     {about.lists.length > 0 && <section><div class="kinds">{about.lists.map((x: any) => <article><h3>{x.icon && <Icon name={x.icon} size={18} />}{x.title}</h3><Prose text={x.text} /></article>)}</div></section>}
-    {all.map((s) => <section>
-      <Heading>{s.name}</Heading>
-      <div class="shelf">
-        {s.guide && <a class="cover guide-card" href={`/${s.slug}/`}><span class="face"><Icon name="map" size={34} /></span><span class="under"><b>Guide</b></span></a>}
-        {s.games.map((g: any) => <Cover item={{ title: g.title, image: g.cover, href: `/${s.slug}/${g.slug}/` }} />)}
-      </div>
-    </section>)}
+    <section><Heading>Games</Heading>
+      <div class="library">{all.map((s) => <section class="set-of" style={`--count:${s.games.length + (s.guide ? 1 : 0)}`}>
+        <h3>{s.name}</h3>
+        <div class="shelf">
+          {s.guide && <a class="cover guide-card" href={`/${s.slug}/`}><span class="face"><Icon name="map" size={34} /></span><span class="under"><b>Guide</b></span></a>}
+          {s.games.map((g: any) => <Cover item={{ title: g.title, image: g.cover, href: `/${s.slug}/${g.slug}/` }} />)}
+        </div>
+      </section>)}</div>
+    </section>
     {about.before.items.length > 0 && <section><Heading>{about.before.title}</Heading><Topics items={about.before.items} /></section>}
   </div>
 </Shell>

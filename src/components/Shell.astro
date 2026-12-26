@@ -11,7 +11,7 @@ const all = site.series as any[];
 const link = (s: any, g: any) => `/${s.slug}/${g.slug}/`;
 const ratio = (l: any) => l.w / l.h;
 // Logos weigh the same to the eye whatever their shape
-const nav = (l: any) => { const h = Math.min(ratio(l) > 2 ? 34 : 46, 128 / ratio(l)); return { width: Math.round(h * ratio(l)), height: Math.round(h) }; };
+const size = (l: any) => { const h = Math.min(32, 116 / ratio(l), Math.sqrt(2500 / ratio(l))); return { width: Math.round(h * ratio(l)), height: Math.round(h) }; };
 const mark = (s: any) => { const l = s.logo, w = s.logoWidth || Math.min(ratio(l) > 2 ? 28 : 36, 150 / ratio(l)) * ratio(l); return { width: Math.round(w), height: Math.round(w / ratio(l)) }; };
 const quote = (f: string) => `'${f === 'Inter' ? 'Inter Variable' : f}','Inter Variable',sans-serif`;
 const tab = (s: any) => s.look.font && `font-family:${quote(s.look.font)};font-weight:${s.look.weight || 700};padding-top:0;${s.look.size ? `font-size:${s.look.size / 100}rem;` : ''}${s.look.caps ? 'text-transform:uppercase' : ''}`;
@@ -21,7 +21,7 @@ const canonical = Astro.site && new URL(path, Astro.site).href;
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{title}</title>
 <meta name="description" content={description}>
 <meta name="theme-color" content="#0a0a0a">
@@ -34,20 +34,21 @@ const canonical = Astro.site && new URL(path, Astro.site).href;
 {image && Astro.site && <meta property="og:image" content={new URL(image, Astro.site).href}>}
 </head>
 <body class:list={[style, own && 'own-font']} style={vars}>
-<header>
+<a class="skip" href="#content">Skip to content</a>
+<header class:list={[series && 'two']}>
   <div class="top">
     <a class="brand" href="/">Perfect System</a>
-    <nav class="series" aria-label="Series">
+    <nav class="series strip" aria-label="Series">
       <a href="/" aria-current={path === '/' ? 'page' : undefined}>About</a>
       {all.map((s) => <a class={s.style} style={tab(s) || undefined} href={s.guide ? `/${s.slug}/` : link(s, s.games[0])} aria-current={s === series ? 'true' : undefined}>{s.logo ? <span class={s.tone}><img src={s.logo.src} alt={s.name} {...mark(s)}></span> : s.name}</a>)}
     </nav>
   </div>
   {series && <div class="games">
-    <nav class="rail" aria-label="Games"><div>
-      {series.guide && <a class="to-guide" href={`/${series.slug}/`} aria-current={!game ? 'page' : undefined}><Icon name="map" size={20} /><span>Guide</span></a>}
+    <nav class="rail strip" aria-label="Games"><div>
+      {series.guide && <a class="to-guide" href={`/${series.slug}/`} aria-current={!game ? 'page' : undefined}><Icon name="map" size={18} /><span>Guide</span></a>}
       {series.games.map((g: any) => (
         <a href={link(series, g)} aria-label={g.title} aria-current={g === game ? 'page' : undefined}>
-          {g.logo ? <img class={g.tone} src={g.logo.src} alt="" {...nav(g.logo)}> : <span>{g.title}</span>}
+          {g.bar ? <Fragment><img class="off-logo" src={g.bar.off} alt="" {...size(g.bar)}><img class:list={['on-logo', g.tone]} src={g.bar.on} alt="" {...size(g.bar)}></Fragment> : <span>{g.title}</span>}
         </a>
       ))}
     </div></nav>
@@ -55,7 +56,7 @@ const canonical = Astro.site && new URL(path, Astro.site).href;
     <button type="button" data-slide="1" aria-label="More games" hidden><Icon name="right" /></button>
   </div>}
 </header>
-<main><slot /></main>
+<main id="content" tabindex="-1"><slot /></main>
 {(site.about as any).footer && <footer><p>{(site.about as any).footer}</p></footer>}
 <script>
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -63,14 +64,16 @@ const canonical = Astro.site && new URL(path, Astro.site).href;
     const current = box.querySelector<HTMLElement>('[aria-current]');
     if (current) box.scrollLeft = current.offsetLeft - (box.clientWidth - current.offsetWidth) / 2;
   };
-  const series = document.querySelector<HTMLElement>('.series')!;
-  const fade = () => {
-    series.classList.toggle('before', series.scrollLeft > 4);
-    series.classList.toggle('after', series.scrollLeft < series.scrollWidth - series.clientWidth - 4);
-  };
-  center(series);
-  series.addEventListener('scroll', fade, { passive: true });
-  new ResizeObserver(fade).observe(series);
+  // A strip fades on the side where there is more
+  document.querySelectorAll<HTMLElement>('.strip').forEach((strip) => {
+    const fade = () => {
+      strip.classList.toggle('before', strip.scrollLeft > 4);
+      strip.classList.toggle('after', strip.scrollLeft < strip.scrollWidth - strip.clientWidth - 4);
+    };
+    center(strip);
+    strip.addEventListener('scroll', fade, { passive: true });
+    new ResizeObserver(fade).observe(strip);
+  });
   // The arrows appear only when the logos do not fit
   const rail = document.querySelector<HTMLElement>('.rail');
   if (rail) {
@@ -80,7 +83,6 @@ const canonical = Astro.site && new URL(path, Astro.site).href;
       arrows[0].hidden = rail.scrollLeft < 4;
       arrows[1].hidden = rail.scrollLeft > end - 4;
     };
-    center(rail);
     arrows.forEach((b) => b.addEventListener('click', () => rail.scrollBy({ left: Number(b.dataset.slide) * rail.clientWidth * 0.7, behavior: calm.matches ? 'auto' : 'smooth' })));
     rail.addEventListener('scroll', check, { passive: true });
     new ResizeObserver(check).observe(rail);

@@ -10,27 +10,31 @@
       "name": "Skip Intro Movies",
       "url": "https://www.nexusmods.com/residentevil32020/mods/971",
       "text": "Skips the intro movies and splash screens.",
-      "category": ""
+      "category": "",
+      "icon": "film"
     },
     {
       "name": "Biohazard Conversion",
       "url": "https://www.nexusmods.com/residentevil32020/mods/969",
       "text": "Swaps all the Resident Evil branding for the Biohazard one.",
-      "category": ""
+      "category": "",
+      "icon": "globe"
     },
     {
       "name": "Calibration Reshade",
       "url": "https://www.nexusmods.com/residentevil32020/mods/119",
       "text": "Better color saturation and clarity, without the greenish tint.",
       "category": "",
-      "comment": "REimmersion is the most popular one, but I think it makes the game look too sterile. Almost every light looks clinically white, even when using the \"Reduced\" version."
+      "comment": "REimmersion is the most popular one, but I think it makes the game look too sterile. Almost every light looks clinically white, even when using the \"Reduced\" version.",
+      "icon": "palette"
     },
     {
       "name": "PS4 Buttons",
       "url": "https://www.nexusmods.com/residentevil32020/mods/3",
       "text": "DualShock 4 button prompts.",
       "category": "",
-      "comment": "Get it directly from FluffyModManager, in Downloads."
+      "comment": "Get it directly from FluffyModManager, in Downloads.",
+      "icon": "gamepad"
     }
   ],
   "optional": [
@@ -52,7 +56,8 @@
       "url": "https://www.nexusmods.com/residentevil32020/mods/309",
       "text": "Jill's trusty Beretta in the bathroom dream.",
       "category": "visuals",
-      "comment": "Only for the single small cutscene, but cool."
+      "comment": "Only for the single small cutscene, but cool.",
+      "icon": "sword"
     },
     {
       "name": "Classic Hunter Gamma",

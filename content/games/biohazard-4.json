@@ -118,7 +118,8 @@
       "image": "",
       "file": "",
       "category": "interface",
-      "comment": "Install it by hand, not with FluffyModManager."
+      "comment": "Install it by hand, not with FluffyModManager.",
+      "icon": "frame"
     },
     {
       "name": "REalistic Weapon Names",
@@ -134,14 +135,16 @@
           "url": "https://www.nexusmods.com/residentevil4/mods/170"
         }
       ],
-      "comment": "Personally speaking, Pew Pew changes way too much of the flavor of the game, and is only compatible with English, but you may use whichever."
+      "comment": "Personally speaking, Pew Pew changes way too much of the flavor of the game, and is only compatible with English, but you may use whichever.",
+      "icon": "sword"
     },
     {
       "name": "Doblaje Latino",
       "url": "https://www.igstudios.tv/re4/",
       "text": "Latin American Spanish dub.",
       "category": "languages",
-      "comment": "The page has a tutorial to install it by hand, but you can drag the .rar into FluffyModManager and it works just fine. The subtitles don't show up correctly, though."
+      "comment": "The page has a tutorial to install it by hand, but you can drag the .rar into FluffyModManager and it works just fine. The subtitles don't show up correctly, though.",
+      "icon": "globe"
     }
   ],
   "notes": [

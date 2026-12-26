@@ -11,27 +11,31 @@
       "url": "https://github.com/Lyall/RE5Fix/releases",
       "text": "Fixes the color filter, shadow quality and more, all by itself.",
       "category": "",
-      "comment": "Install it by hand, not with FluffyModManager."
+      "comment": "Install it by hand, not with FluffyModManager.",
+      "icon": "wrench"
     },
     {
       "name": "NEGAARMAX Reshade and Lyall Fixes",
       "url": "https://www.nexusmods.com/residentevil5goldedition/mods/110",
       "text": "Reshade with better contrast, color and shadows. Has REFix.",
       "category": "",
-      "comment": "Extract it by hand in the game's folder. It worked with FluffyModManager the first time I installed it, but then it just didn't want to anymore. No idea why."
+      "comment": "Extract it by hand in the game's folder. It worked with FluffyModManager the first time I installed it, but then it just didn't want to anymore. No idea why.",
+      "icon": "palette"
     },
     {
       "name": "Biohazard Conversion",
       "url": "https://www.nexusmods.com/residentevil5goldedition/mods/74",
       "text": "Swaps all the Resident Evil branding for the Biohazard one.",
-      "category": ""
+      "category": "",
+      "icon": "globe"
     },
     {
       "name": "No Intro Movies",
       "url": "https://www.nexusmods.com/residentevil5goldedition/mods/172",
       "text": "Skips the logos and the intro.",
       "category": "",
-      "comment": "Apparently it messes with the Biohazard Conversion, but I haven't tried them together."
+      "comment": "Apparently it messes with the Biohazard Conversion, but I haven't tried them together.",
+      "icon": "film"
     }
   ],
   "optional": [],

@@ -62,6 +62,33 @@ async function saveLogo(data, options) {
     return save(await sharp(data, { density }).png().toBuffer(), options, 90);
   } catch (e) { warn(`logo skipped: ${e.message}`); return null; }
 }
+// The bar needs logos that can be read while they are off. Turned to grey, dark reds disappear and shadows stay, so
+// these are drawn in one colour: the brighter the original, the more solid. Both versions share the same tight crop.
+async function barLogo(data, how) {
+  if (!data) return null;
+  try {
+    const { data: px, info } = await sharp(data, /<svg[\s>]/i.test(data.subarray(0, 3000).toString('utf8')) ? { density: 300 } : {}).resize({ width: 480, height: 200, fit: 'inside' }).ensureAlpha().toColourspace('srgb').raw().toBuffer({ resolveWithObject: true });
+    const n = info.width * info.height, v = new Float32Array(n), seen = [];
+    for (let i = 0; i < n; i++) {
+      const [r, g, b, a] = px.subarray(i * 4, i * 4 + 4);
+      if (a > 128) seen.push(v[i] = how === 'invert' ? 1 - Math.min(r, g, b) / 255 : how === 'white' ? 1 : Math.min(1, Math.max(r, g, b) / 255 * (how === 'light' ? 2.4 : 1)));
+      else v[i] = how === 'invert' ? 1 - Math.min(r, g, b) / 255 : how === 'white' ? 1 : Math.max(r, g, b) / 255;
+    }
+    const top = seen.sort((a, b) => a - b)[Math.floor(seen.length * 0.95)] || 1;
+    const one = Buffer.alloc(n * 4, 255);
+    let x0 = info.width, y0 = info.height, x1 = -1, y1 = -1;
+    for (let i = 0; i < n; i++) {
+      const solid = Math.min(1, Math.max(0, (v[i] / top - 0.14) / 0.86)) ** 0.6 * px[i * 4 + 3];
+      one[i * 4 + 3] = Math.round(solid);
+      if (solid > 90) { const x = i % info.width, y = Math.floor(i / info.width); x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+    }
+    if (x1 < 0) return null;
+    const raw = { width: info.width, height: info.height, channels: 4 }, box = { left: x0, top: y0, width: x1 - x0 + 1, height: y1 - y0 + 1 };
+    const cut = (b) => sharp(b, { raw }).extract(box).png().toBuffer();
+    const [off, on] = await Promise.all([cut(one).then((b) => save(b, {}, 88)), cut(px).then((b) => save(b, {}, 90))]);
+    return off && on && { off: off.src, on: on.src, w: box.width, h: box.height };
+  } catch (e) { warn(`bar logo skipped: ${e.message}`); return null; }
+}
 // An empty field takes the value of the series, and then the one of its style. Zero means no border.
 const amount = (v, min, max) => (text(v) === '' || Number.isNaN(Number(v)) ? null : Math.min(max, Math.max(min, Number(v))));
 function border(own, parent = {}) {
@@ -88,7 +115,7 @@ async function mods(items, size) {
       }
       if (!data) warn(`no automatic picture for ${m.name}`);
     }
-    return { name: text(m.name), text: text(m.text), url, category: text(m.category),
+    return { name: text(m.name), text: text(m.text), url, icon: text(m.icon), category: text(m.category),
       settings: list(m.settings).map((x) => ({ name: text(x.name), value: text(x.value), url: safeUrl(x.url) })).filter((x) => x.name || x.value), comment: text(m.comment),
       links: list(m.settings).some((x) => safeUrl(x.url)), image: await save(data, size) };
   }));
@@ -146,7 +173,7 @@ for (const g of readAll('games').sort(byOrder)) {
   games.push({
     slug: g.slug, title: text(g.title), series: text(g.series), version: text(g.version), intro: text(g.intro),
     cover: await save(cover, { width: 400, height: 600, fit: 'cover' }),
-    hero: await save(hero, { width: 1920 }), logo: await saveLogo(logo, { width: 760, height: 420, fit: 'inside' }), tone: tone(g.logoTone),
+    hero: await save(hero, { width: 1920 }), logo: await saveLogo(logo, { width: 760, height: 420, fit: 'inside' }), tone: tone(g.logoTone), bar: null, raw: logo,
     logoWidth: Number(g.logoWidth) || 0, look: g.look, border: g.border,
     colors: { ground: hexColor(own.ground) || auto.ground, tile: hexColor(own.tile) || auto.tile, accent: hexColor(own.accent) || auto.accent },
     essentials: await mods(g.essentials, { width: 640, height: 390, fit: 'cover' }),
@@ -172,7 +199,7 @@ for (const s of series) {
   s.logo = await seriesLogo(own.logo);
   s.logoWidth = Number(own.logoWidth) || 0;
   s.tone = tone(own.logoTone);
-  for (const g of s.games) g.tone ||= tone(own.gamesTone);
+  for (const g of s.games) { g.tone ||= tone(own.gamesTone); g.bar = await barLogo(g.raw, g.tone); delete g.raw; }
 }
 // What a game leaves empty comes from its series
 for (const s of series) for (const g of s.games) { g.look = look(g.look, s.look); g.border = border(g.border, s.border); }

@@ -84,7 +84,8 @@
       "text": "There's a ton of presets for this game, but this is the one I use and recommend.",
       "category": "visuals",
       "image": "",
-      "file": ""
+      "file": "",
+      "icon": "palette"
     },
     {
       "name": "Tokyo Marui Samurai Edge",
@@ -92,7 +93,8 @@
       "text": "Matches the weapon to its official airsoft replicas.",
       "category": "visuals",
       "image": "",
-      "file": ""
+      "file": "",
+      "icon": "sword"
     },
     {
       "name": "Classic Costumes Vol. 1",
@@ -109,7 +111,8 @@
       "text": "Real weapon names in the inventory, for all of you gun heads.",
       "category": "interface",
       "image": "",
-      "file": ""
+      "file": "",
+      "icon": "sword"
     },
     {
       "name": "PlayStation Buttons",
@@ -117,7 +120,8 @@
       "text": "Button textures ripped from the PS3 version.",
       "category": "interface",
       "image": "",
-      "file": ""
+      "file": "",
+      "icon": "gamepad"
     }
   ],
   "notes": [
