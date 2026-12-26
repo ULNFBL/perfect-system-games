@@ -224,7 +224,8 @@ body .card:has(a:focus-visible),body .row:has(a:focus-visible){outline:2px solid
 .filter button:hover{background:#ffffff14}
 .filter button[aria-pressed=true]{background:#fff;color:#0c0c0e}
 .filter button[aria-pressed=true]:focus-visible{outline-color:#0c0c0e;outline-offset:-4px}
-.covers{display:flex;justify-content:safe center;gap:18px;margin:44px 0 0;padding:4px max(var(--side),calc((100% - 980px)/2));overflow-x:auto;scrollbar-width:none;list-style:none}
+.covers{margin:44px 0 0;overflow-x:auto;scrollbar-width:none}
+.covers ul{display:flex;justify-content:safe center;gap:18px;width:max-content;min-width:100%;margin:0;padding:4px max(var(--side),calc((100vw - 980px)/2));list-style:none}
 .covers::-webkit-scrollbar,.filter::-webkit-scrollbar{display:none}
 .covers li{flex:none;width:282px}
 .covers a{display:block;border-radius:14px;font-size:.9375rem;line-height:1.25rem}

@@ -22,12 +22,12 @@ const plain = about.tagline.replace(/\*/g, '');
         <button type="button" aria-pressed="true" data-series="">All</button>
         {all.map((s) => <button type="button" aria-pressed="false" data-series={s.slug}>{s.name}</button>)}
       </div>}
-      <ul class="covers" tabindex="-1">
+      <div class="covers"><ul>
         {shelf.map((g) => <li data-of={g.s.slug}><a href={g.href}>
           <img src={g.cover.src} srcset={g.coverLarge ? `${g.cover.src} ${g.cover.w}w, ${g.coverLarge.src} ${g.coverLarge.w}w` : undefined} sizes="(max-width:640px) 220px, 282px" width="282" height="423" alt="" loading="lazy" draggable="false">
           <b>{g.title}</b><span>{g.s.name}</span>
         </a></li>)}
-      </ul>
+      </ul></div>
       <div class="steps">
         <button type="button" data-go="-1" aria-label="Previous games"><Icon name="left" size={20} /></button>
         <button type="button" data-go="1" aria-label="Next games"><Icon name="right" size={20} /></button>
@@ -75,43 +75,94 @@ const plain = about.tagline.replace(/\*/g, '');
   const shelf = document.querySelector<HTMLElement>('.covers');
   if (shelf) {
     const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    const row = shelf.querySelector('ul')!;
     const tabs = [...document.querySelectorAll<HTMLButtonElement>('[data-series]')];
-    const items = [...shelf.querySelectorAll<HTMLElement>('[data-of]')];
-    const [back, next] = document.querySelectorAll<HTMLButtonElement>('[data-go]');
+    const items = [...row.children] as HTMLElement[];
     const play = document.querySelector<HTMLButtonElement>('[data-play]')!;
-    const steps = back.parentElement!;
-    const end = () => shelf.scrollWidth - shelf.clientWidth;
-    const step = () => (items.find((x) => !x.hidden)?.offsetWidth ?? 282) + 18;
-    const slide = (by: number) => {
-      const at = shelf.scrollLeft > end() - 4 && by < 0 ? Math.ceil(shelf.scrollLeft / step()) : Math.round(shelf.scrollLeft / step());
-      const left = by > 0 && shelf.scrollLeft > end() - 4 ? 0 : (at + by) * step();
-      shelf.scrollTo({ left, behavior: calm.matches ? 'auto' : 'smooth' });
+    const steps = play.parentElement!;
+    // A copy on each side lets the row go round without an end. Only the originals are read aloud or reached with Tab.
+    const copy = () => items.map((x) => {
+      const c = x.cloneNode(true) as HTMLElement;
+      c.setAttribute('aria-hidden', 'true');
+      c.querySelector('a')!.tabIndex = -1;
+      return c;
+    });
+    const before = copy(), after = copy();
+    row.prepend(...before);
+    row.append(...after);
+
+    const SPEED = 36; // pixels per second
+    let on = !calm.matches, over = false, inside = false, seen = false, touching = false, handsOn = 0;
+    let loop = false, turn = 0, step = 300, x = 0, speed = 0, push = 0, last = 0, frame = 0;
+
+    const place = () => {
+      // The whole pixels are scrolled and the rest is drawn, so a slow movement does not tremble
+      const whole = Math.floor(x);
+      shelf.scrollLeft = whole;
+      row.style.transform = x === whole ? '' : `translate3d(${whole - x}px,0,0)`;
     };
-    // It moves by itself only while nobody is using it, it can be seen, and motion is welcome
-    let on = !calm.matches, busy = false, seen = false;
+    const round = () => { if (loop) { while (x >= turn * 2) x -= turn; while (x < turn) x += turn; } };
+    const tick = (now: number) => {
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      if (touching || now < handsOn) { x = shelf.scrollLeft; speed = 0; push = 0; }
+      else {
+        const goal = on && !over && !inside ? SPEED : 0;
+        speed += (goal - speed) * Math.min(1, dt * 3.5);
+        if (!goal && speed < 0.5) speed = 0;
+        const part = Math.abs(push) < 0.5 ? push : push * (1 - Math.exp(-dt * 6));
+        push -= part;
+        if (speed || part) { x += speed * dt + part; round(); place(); }
+        else { x = shelf.scrollLeft; row.style.transform = ''; }
+      }
+      frame = requestAnimationFrame(tick);
+    };
+    const run = () => {
+      cancelAnimationFrame(frame);
+      if (loop && seen && !document.hidden) { last = performance.now(); frame = requestAnimationFrame(tick); }
+    };
+    const fit = (start = false) => {
+      const shown = items.filter((i) => !i.hidden);
+      const at = turn ? (x - turn) / turn : 0;
+      step = shown[0].offsetWidth + 18;
+      const width = shown.length * step;
+      loop = width - 18 > shelf.clientWidth;
+      for (const set of [before, after]) set.forEach((c, i) => { c.hidden = !loop || items[i].hidden; });
+      steps.hidden = !loop;
+      if (loop && (start || width !== turn || x < width)) { turn = width; x = start ? turn : turn * (1 + at); round(); push = 0; }
+      if (!loop) { turn = 0; x = 0; push = 0; }
+      place();
+      run();
+    };
     const show = () => { play.classList.toggle('on', on); play.setAttribute('aria-label', on ? 'Pause' : 'Play'); };
-    const fit = () => { steps.hidden = end() < 4; };
-    setInterval(() => { if (on && !busy && seen && !document.hidden && end() > 4) slide(1); }, 3500);
-    new IntersectionObserver(([e]) => { seen = e.isIntersecting; }, { threshold: 0.4 }).observe(shelf);
-    shelf.addEventListener('pointerenter', () => { busy = true; });
-    shelf.addEventListener('pointerleave', () => { busy = false; });
-    shelf.addEventListener('focusin', () => { busy = true; });
-    shelf.addEventListener('focusout', () => { busy = false; });
-    // Once a person moves it by hand, it stays where they left it
-    const stop = () => { on = false; show(); };
-    shelf.addEventListener('touchstart', stop, { passive: true });
-    shelf.addEventListener('wheel', (e) => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) stop(); }, { passive: true });
-    back.addEventListener('click', () => { stop(); slide(-1); });
-    next.addEventListener('click', () => { stop(); slide(1); });
-    play.addEventListener('click', () => { on = !on; show(); if (on) slide(1); });
-    calm.addEventListener('change', () => { if (calm.matches) stop(); });
-    tabs.forEach((b) => b.addEventListener('click', () => {
-      tabs.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      items.forEach((x) => { x.hidden = !!b.dataset.series && x.dataset.of !== b.dataset.series; });
-      shelf.scrollTo({ left: 0 });
-      fit();
+
+    shelf.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') over = true; });
+    shelf.addEventListener('pointerleave', () => { over = false; });
+    shelf.addEventListener('focusin', (e) => { inside = (e.target as HTMLElement).matches(':focus-visible'); });
+    shelf.addEventListener('focusout', () => { inside = false; });
+    // Moved by hand, it waits a moment and goes on from there
+    const hand = (ms: number) => { handsOn = performance.now() + ms; };
+    shelf.addEventListener('touchstart', () => { touching = true; }, { passive: true });
+    for (const end of ['touchend', 'touchcancel']) shelf.addEventListener(end, () => { touching = false; hand(2200); }, { passive: true });
+    shelf.addEventListener('wheel', (e) => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey) hand(1200); }, { passive: true });
+    document.querySelectorAll<HTMLButtonElement>('[data-go]').forEach((b) => b.addEventListener('click', () => {
+      // To the next whole cover, wherever it was
+      const by = Number(b.dataset.go), from = x + push;
+      const to = (by > 0 ? Math.floor(from / step + 0.3) + 1 : Math.ceil(from / step - 0.3) - 1) * step;
+      handsOn = 0;
+      if (calm.matches) { x = to; round(); place(); } else push = to - x;
     }));
-    new ResizeObserver(fit).observe(shelf);
-    show(); fit();
+    play.addEventListener('click', () => { on = !on; show(); });
+    calm.addEventListener('change', () => { if (calm.matches) { on = false; show(); } });
+    tabs.forEach((b) => b.addEventListener('click', () => {
+      tabs.forEach((t) => t.setAttribute('aria-pressed', String(t === b)));
+      items.forEach((i) => { i.hidden = !!b.dataset.series && i.dataset.of !== b.dataset.series; });
+      fit(true);
+    }));
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); }).observe(shelf);
+    document.addEventListener('visibilitychange', run);
+    show();
+    fit(true);
+    new ResizeObserver(() => fit()).observe(shelf);
   }
 </script>
