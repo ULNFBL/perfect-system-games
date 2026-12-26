@@ -132,8 +132,19 @@ const tab = (s: any) => s.look.font && `font-family:${quote(s.look.font)};font-w
     arrows[0].hidden = rail.scrollLeft < 4;
     arrows[1].hidden = rail.scrollLeft > end - 4;
   };
-  const current = rail.querySelector<HTMLElement>('[aria-current]');
-  if (current) rail.scrollLeft = current.offsetLeft - (rail.clientWidth - current.offsetWidth) / 2;
+  const center = (box: HTMLElement) => {
+    const current = box.querySelector<HTMLElement>('[aria-current]');
+    if (current) box.scrollLeft = current.offsetLeft - (box.clientWidth - current.offsetWidth) / 2;
+  };
+  center(rail);
+  const series = document.querySelector<HTMLElement>('.series')!;
+  const fade = () => {
+    series.classList.toggle('before', series.scrollLeft > 4);
+    series.classList.toggle('after', series.scrollLeft < series.scrollWidth - series.clientWidth - 4);
+  };
+  center(series);
+  series.addEventListener('scroll', fade, { passive: true });
+  new ResizeObserver(fade).observe(series);
   arrows.forEach((b) => b.addEventListener('click', () => rail.scrollBy({ left: Number(b.dataset.slide) * rail.clientWidth * 0.7, behavior: calm.matches ? 'auto' : 'smooth' })));
   rail.addEventListener('scroll', check, { passive: true });
   new ResizeObserver(check).observe(rail);

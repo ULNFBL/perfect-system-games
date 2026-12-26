@@ -30,11 +30,16 @@ button{padding:0;border:0;color:inherit;font:inherit;cursor:pointer}
 
 /* Header */
 header{position:relative;background:#0a0a0a;color:#fff}
-.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:0 24px;padding:0 var(--side)}
+.top{display:grid;grid-template-columns:minmax(max-content,1fr) minmax(0,auto) minmax(0,1fr);align-items:center;gap:0 24px;padding:0 var(--side)}
 .brand{justify-self:start;font-size:calc(14px*var(--scale));font-family:var(--display);font-weight:var(--weight);color:var(--ink)}
 .typewriter .brand{padding-top:3px}
-.series{display:flex;flex-wrap:wrap;justify-content:center;gap:0 28px}
-.series a{display:flex;align-items:center;min-height:48px;font:600 16px/1.2 'Inter Variable',sans-serif;color:#9a9a96}
+.series{position:relative;display:flex;justify-content:safe center;gap:28px;min-width:0;overflow-x:auto;scrollbar-width:none;--l:0px;--r:0px;
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 var(--l),#000 calc(100% - var(--r)),transparent);mask-image:linear-gradient(to right,transparent,#000 var(--l),#000 calc(100% - var(--r)),transparent)}
+.series::-webkit-scrollbar{display:none}
+/* The fade says that there is more on that side */
+.series.before{--l:44px}
+.series.after{--r:44px}
+.series a{flex:none;white-space:nowrap;display:flex;align-items:center;min-height:48px;font:600 16px/1.2 'Inter Variable',sans-serif;color:#9a9a96}
 .series a.typewriter{font-family:'Special Elite',monospace;font-weight:400;padding-top:3px}
 .series a[aria-current]{color:#fff}
 .series img{opacity:.5;filter:grayscale(1)}
@@ -146,8 +151,9 @@ body .card:has(a:focus-visible),body .row:has(a:focus-visible){outline:2px solid
 
 @media (max-width:640px){
   body{--side:20px}
-  .top{grid-template-columns:1fr;justify-items:center;padding-top:12px}
+  .top{grid-template-columns:minmax(0,1fr);justify-items:center;padding-top:12px}
   .brand{justify-self:center}
+  .series{width:100vw;padding:0 var(--side)}
   .hero .wide{min-height:420px;object-position:68% 50%}
   .hero::after{background:linear-gradient(to top,var(--ground) 8%,color-mix(in srgb,var(--ground) 80%,transparent) 38%,transparent 75%)}
   .about h1{max-width:70%}
