@@ -9,7 +9,7 @@
     {
       "name": "REscale",
       "url": "https://www.nexusmods.com/residentevilbiohazardhdremaster/mods/102",
-      "text": "Backgrounds restored to 1920x1440, with better detail and quality.",
+      "text": "Backgrounds restored, with better detail and quality.",
       "category": "",
       "image": "/uploads/biohazard/rescale.jpg",
       "file": ""
@@ -138,5 +138,7 @@
     "tile": "",
     "accent": ""
   },
+  "look": {},
+  "border": {},
   "draft": false
 }
