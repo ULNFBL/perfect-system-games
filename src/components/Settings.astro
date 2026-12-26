@@ -2,13 +2,15 @@
 // The button of a mod and what it opens: a popover, or a sheet from below on narrow screens
 import Icon from './Icon.astro';
 const { mod, id } = Astro.props;
+const label = mod.links && !mod.url ? 'Downloads' : mod.settings.length ? 'Settings' : 'Notes';
+const icon = { Downloads: 'download', Settings: 'sliders', Notes: 'info' }[label];
 ---
 {(mod.settings.length > 0 || mod.comment) && <Fragment>
-  <button type="button" class="set" popovertarget={id} aria-label={`Settings for ${mod.name}`} title="Settings"><Icon name="sliders" size={14} /><span>Settings</span></button>
-  <div class="pop" id={id} popover="auto" role="dialog" aria-label={`Settings for ${mod.name}`} tabindex="-1">
+  <button type="button" class="set" popovertarget={id} aria-label={`${label} for ${mod.name}`} title={label}><Icon name={icon} size={14} /><span>{label}</span></button>
+  <div class="pop" id={id} popover="auto" role="dialog" aria-label={`${label} for ${mod.name}`} tabindex="-1">
     <div class="sheet-top"><strong>{mod.name}</strong><button type="button" class="close" popovertarget={id} popovertargetaction="hide" aria-label="Close"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M1.5 1.5l9 9m0-9l-9 9" /></svg></button></div>
     <div class="inside">
-      {mod.settings.length > 0 && <dl>{mod.settings.map((s: any) => <div><dt>{s.name}</dt><dd>{s.value}</dd></div>)}</dl>}
+      {mod.settings.length > 0 && <dl>{mod.settings.map((s: any) => <div><dt>{s.name}</dt><dd>{s.url ? <a href={s.url} target="_blank" rel="noopener">{s.value || 'Open'}&nbsp;<Icon name="up" size={11} class="go" /></a> : s.value}</dd></div>)}</dl>}
       {mod.comment && <p>{mod.comment}</p>}
     </div>
   </div>

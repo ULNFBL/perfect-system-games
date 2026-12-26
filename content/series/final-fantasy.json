@@ -1,0 +1,9 @@
+{
+  "name": "Final Fantasy",
+  "order": 5,
+  "style": "clean",
+  "look": {},
+  "border": {
+    "width": 0
+  }
+}

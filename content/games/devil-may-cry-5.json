@@ -8,7 +8,8 @@
     {
       "name": "REFrameWork",
       "url": "https://www.nexusmods.com/devilmaycry5/mods/2760",
-      "text": "Modding tool essential for most mods. Comes with FreeCam, FOV, Vignette, Ultrawide, VR and more."
+      "text": "Modding tool essential for most mods. Comes with FreeCam, FOV, Vignette, Ultrawide, VR and more.",
+      "comment": "Install it by hand, not with FluffyModManager."
     },
     {
       "name": "FluffyModManager",
@@ -30,13 +31,13 @@
     {
       "name": "Game Over Animation Skip",
       "url": "https://www.nexusmods.com/devilmaycry5/mods/248",
-      "text": "",
+      "text": "Skips the Game Over animation.",
       "category": "gameplay-tweaks"
     },
     {
       "name": "Doblaje Latino",
       "url": "https://www.nexusmods.com/devilmaycry5/mods/3618",
-      "text": "",
+      "text": "Latin American Spanish dub.",
       "category": "audio"
     },
     {

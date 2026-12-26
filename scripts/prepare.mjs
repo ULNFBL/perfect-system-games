@@ -69,7 +69,7 @@ function border(own, parent = {}) {
   const color = hexColor(own.color);
   return { width: amount(own.width, 0, 12) ?? parent.width ?? null, color: color || parent.color || '', opacity: amount(own.opacity, 0, 100) ?? (color ? null : parent.opacity) ?? null };
 }
-const tone = (v) => (['gray', 'white', 'invert', 'original'].includes(v) ? v : '');
+const tone = (v) => (['gray', 'light', 'white', 'invert', 'original'].includes(v) ? v : '');
 
 const categories = Object.fromEntries(readAll('categories').map((c) => [c.slug, c]));
 
@@ -89,7 +89,8 @@ async function mods(items, size) {
       if (!data) warn(`no automatic picture for ${m.name}`);
     }
     return { name: text(m.name), text: text(m.text), url, category: text(m.category),
-      settings: list(m.settings).map((x) => ({ name: text(x.name), value: text(x.value) })).filter((x) => x.name || x.value), comment: text(m.comment), image: await save(data, size) };
+      settings: list(m.settings).map((x) => ({ name: text(x.name), value: text(x.value), url: safeUrl(x.url) })).filter((x) => x.name || x.value), comment: text(m.comment),
+      links: list(m.settings).some((x) => safeUrl(x.url)), image: await save(data, size) };
   }));
   for (const m of done) {
     // A mod whose category was deleted joins the ones without a title
@@ -102,20 +103,49 @@ async function mods(items, size) {
 }
 
 const STEAM = 'https://shared.steamstatic.com/store_item_assets/steam/apps';
+// Steam keeps its pictures by language. Newer games also hide them behind a code that only its catalogue knows.
+const seriesFiles = readAll('series');
+const languageOf = (slug) => (seriesFiles.find((s) => s.slug === slug)?.steamLanguage === 'japanese' ? 'japanese' : '');
+const covers = {};
+async function askSteam(ids, language) {
+  const query = { ids: ids.map((appid) => ({ appid: Number(appid) })), context: { language: language || 'english', country_code: 'US' }, data_request: { include_assets: true } };
+  try {
+    const res = await fetch('https://api.steampowered.com/IStoreBrowseService/GetItems/v1?input_json=' + encodeURIComponent(JSON.stringify(query)), { signal: AbortSignal.timeout(12000) });
+    for (const item of (await res.json()).response?.store_items || []) {
+      const a = item.assets, name = a?.library_capsule_2x || a?.library_capsule;
+      if (name) covers[`${item.appid}${language}`] = 'https://shared.steamstatic.com/store_item_assets/' + a.asset_url_format.replace('${FILENAME}', name).split('?')[0];
+    }
+  } catch (e) { warn(`Steam covers: ${e.message}`); }
+}
+const steamId = (v) => text(v).match(/\d+/)?.[0];
+async function first(urls) { for (const u of urls.filter(Boolean)) { const d = await download(u); if (d) return d; } return null; }
+const steamCover = (id, language) => first([covers[id + language], language && `${STEAM}/${id}/library_600x900_${language}_2x.jpg`, `${STEAM}/${id}/library_600x900_2x.jpg`]);
+const steamLogo = (id, language) => first([language && `${STEAM}/${id}/logo_${language}_2x.png`, language && `${STEAM}/${id}/logo_${language}.png`, `${STEAM}/${id}/logo_2x.png`, `${STEAM}/${id}/logo.png`]);
+
+const guideFiles = readAll('guides');
+{
+  const wanted = { '': new Set(), japanese: new Set() };
+  for (const g of readAll('games')) if (steamId(g.steam)) wanted[languageOf(text(g.series))].add(steamId(g.steam));
+  const dig = (o, set) => { if (o && typeof o === 'object') { if (steamId(o.steam)) set.add(steamId(o.steam)); Object.values(o).forEach((x) => dig(x, set)); } };
+  for (const g of guideFiles) dig(g, wanted[languageOf(text(g.series))]);
+  for (const [language, ids] of Object.entries(wanted)) if (ids.size) await askSteam([...ids], language);
+}
+
 const byOrder = (a, b) => (Number(a.order) || 999) - (Number(b.order) || 999) || a.slug.localeCompare(b.slug);
 
 const games = [];
 for (const g of readAll('games').sort(byOrder)) {
   if (!text(g.title) || g.draft === true) continue;
   console.log(g.title);
-  const id = text(g.steam).match(/\d+/)?.[0];
+  const id = steamId(g.steam), language = languageOf(text(g.series));
   const pick = async (own, name) => (await load(text(own))) || (id ? download(`${STEAM}/${id}/${name}`) : null);
-  const [hero, logo, cover] = await Promise.all([pick(g.hero, 'library_hero.jpg'), pick(g.logo, 'logo_2x.png'), pick(g.cover, 'library_600x900_2x.jpg')]);
+  const [hero, logo, cover] = await Promise.all([pick(g.hero, 'library_hero.jpg'), (async () => (await load(text(g.logo))) || (id ? steamLogo(id, language) : null))(), (async () => (await load(text(g.cover))) || (id ? steamCover(id, language) : null))()]);
   let auto = { ground: '#0d0d0d', tile: '#1f1f1f', accent: '#e6b319' };
   try { auto = await gameColors(cover, hero); } catch (e) { warn(`colours: ${e.message}`); }
   const own = g.colors || {};
   games.push({
     slug: g.slug, title: text(g.title), series: text(g.series), version: text(g.version), intro: text(g.intro),
+    cover: await save(cover, { width: 400, height: 600, fit: 'cover' }),
     hero: await save(hero, { width: 1920 }), logo: await saveLogo(logo, { width: 760, height: 420, fit: 'inside' }), tone: tone(g.logoTone),
     logoWidth: Number(g.logoWidth) || 0, look: g.look, border: g.border,
     colors: { ground: hexColor(own.ground) || auto.ground, tile: hexColor(own.tile) || auto.tile, accent: hexColor(own.accent) || auto.accent },
@@ -149,5 +179,36 @@ for (const s of series) for (const g of s.games) { g.look = look(g.look, s.look)
 const fonts = await fontLink(series.flatMap((s) => [s.look, ...s.games.map((g) => g.look)]), warn);
 for (const g of games) if (!series.some((s) => s.slug === g.series)) warn(`${g.title} has no series, so it is not shown`);
 
-writeFileSync('src/generated/site.json', JSON.stringify({ series, fonts }, null, 1));
+// The page that opens first, and the guide of each series
+const sections = (v) => Promise.all(list(v).map(async (x) => ({
+  title: text(x.title), text: text(x.text), image: await save(await load(text(x.image)), { width: 900 }), caption: text(x.caption), icon: text(x.icon),
+  links: list(x.links).map((l) => ({ name: text(l.name), url: safeUrl(l.url) })).filter((l) => l.name && l.url),
+}))).then((all) => all.filter((x) => x.title || x.text));
+let aboutFile = {};
+try { aboutFile = JSON.parse(readFileSync('content/about.json', 'utf8')); } catch (e) { warn(`about.json could not be read: ${e.message}`); }
+const about = {
+  title: text(aboutFile.title) || 'Perfect System', tagline: text(aboutFile.tagline), text: text(aboutFile.text), signature: text(aboutFile.signature), footer: text(aboutFile.footer),
+  lists: await sections(aboutFile.lists), before: { title: text(aboutFile.beforeTitle) || 'Before you start', items: await sections(aboutFile.before) },
+};
+for (const s of series) {
+  const g = guideFiles.find((x) => text(x.series) === s.slug && x.draft !== true);
+  if (!g) continue;
+  const language = languageOf(s.slug);
+  const step = async (x) => {
+    const game = s.games.find((y) => y.slug === text(x.game)), id = steamId(x.steam);
+    const own = await load(text(x.image));
+    return {
+      title: text(x.title) || game?.title || '', year: text(x.year), href: game ? `/${s.slug}/${game.slug}/` : '',
+      image: own ? await save(own, { width: 400 }) : game?.cover || (id ? await save(await steamCover(id, language), { width: 400, height: 600, fit: 'cover' }) : null),
+      branch: list(x.branch).length ? { title: text(x.branchTitle), text: text(x.branchText), after: text(x.branchAfter), items: await Promise.all(list(x.branch).map(step)) } : null,
+    };
+  };
+  const st = g.start || {};
+  s.guide = {
+    title: text(g.title) || s.name, intro: text(g.intro), sections: await sections(g.sections), extraTitle: text(g.extraTitle) || 'Extra configuration', extra: await sections(g.extra),
+    start: { title: text(st.title), subtitle: text(st.subtitle), text: text(st.text), path: await Promise.all(list(st.path).map(step)), spinTitle: text(st.spinTitle), spinText: text(st.spinText), spin: await Promise.all(list(st.spin).map(step)) },
+    end: { text: text(g.endText), image: await save(await load(text(g.endImage)), { width: 700 }) },
+  };
+}
+writeFileSync('src/generated/site.json', JSON.stringify({ about, series, fonts }, null, 1));
 console.log(`Ready: ${games.length} games, ${readdirSync(OUT).length} pictures`);

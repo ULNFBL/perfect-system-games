@@ -1,0 +1,52 @@
+---
+// The guide of a series, for the ones that have it
+import site from '../../generated/site.json';
+import Shell from '../../components/Shell.astro';
+import Heading from '../../components/Heading.astro';
+import Icon from '../../components/Icon.astro';
+import Prose from '../../components/Prose.astro';
+import Topics from '../../components/Topics.astro';
+import Cover from '../../components/Cover.astro';
+export function getStaticPaths() {
+  return (site.series as any[]).filter((s) => s.guide).map((s) => ({ params: { series: s.slug } }));
+}
+const all = site.series as any[];
+const series = all.find((s) => s.slug === Astro.params.series), g = series.guide, start = g.start;
+const { ground, tile, accent } = series.games[0].colors;
+---
+<Shell title={`${g.title} | Perfect System`} description={g.intro || `Where to start with ${series.name}.`} path={`/${series.slug}/`} image={g.sections[0]?.image?.src} style={series.style} vars={`--ground:${ground};--tile:${tile};--accent:${accent}`} series={series}>
+  <div class="body guide">
+    <section class="guide-top"><h1>{g.title}</h1>{g.intro && <p>{g.intro}</p>}</section>
+    {g.sections.map((x: any) => <section class="story">
+      <Heading>{x.title}</Heading>
+      <div class:list={['with-picture', !x.image && 'plain']}>
+        <Prose text={x.text} />
+        {x.image && <figure><img src={x.image.src} width={x.image.w} height={x.image.h} alt="">{x.caption && <figcaption>{x.caption}</figcaption>}</figure>}
+      </div>
+    </section>)}
+    {start.path.length > 0 && <section>
+      <Heading>{start.title || 'Where to start?'}</Heading>
+      {start.subtitle && <p class="kicker">{start.subtitle}</p>}
+      <ol class="path" style={`--steps:${start.path.length}`}>
+        {start.path.map((x: any, i: number) => <li class:list={['step', x.branch && 'forks']} style={`--n:${i + 1}`}>
+          <Cover item={x} />
+          {x.branch && <div class="branch" style={`--w:${x.branch.items.length + (x.branch.after ? 1 : 0)}`}>
+            <p class="fork">{x.branch.title && <b>{x.branch.title}</b>}{x.branch.text}</p>
+            <ol>{x.branch.items.map((y: any) => <li><Cover item={y} /></li>)}{x.branch.after && <li class="after">{x.branch.after}</li>}</ol>
+          </div>}
+        </li>)}
+      </ol>
+      {start.text && <Prose text={start.text} />}
+    </section>}
+    {start.spin.length > 0 && <section>
+      <Heading>{start.spinTitle || 'Spin-offs'}</Heading>
+      {start.spinText && <Prose text={start.spinText} />}
+      <div class="spin">
+        {start.spin.some((x: any) => x.image) && <div class="shelf">{start.spin.filter((x: any) => x.image).map((x: any) => <Cover item={x} />)}</div>}
+        <ul>{start.spin.filter((x: any) => !x.image).map((x: any) => <li>{x.title}{x.year && <i>{x.year}</i>}</li>)}</ul>
+      </div>
+    </section>}
+    {g.extra.length > 0 && <section><Heading>{g.extraTitle}</Heading><Topics items={g.extra} /></section>}
+    {(g.end.text || g.end.image) && <section class="farewell">{g.end.image && <img src={g.end.image.src} width={g.end.image.w} height={g.end.image.h} alt="" loading="lazy">}{g.end.text && <p>{g.end.text}</p>}</section>}
+  </div>
+</Shell>

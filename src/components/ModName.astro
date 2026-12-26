@@ -1,4 +1,7 @@
 ---
-const { mod } = Astro.props;
+// Several downloads: the name opens the list of them
+const { mod, id } = Astro.props;
 ---
-{mod.url ? <a href={mod.url} target="_blank" rel="noopener">{mod.name}</a> : <Fragment>{mod.name}<span class="unseen">, no link yet</span></Fragment>}
+{mod.url ? <a href={mod.url} target="_blank" rel="noopener">{mod.name}</a>
+  : mod.links ? <button type="button" class="name" popovertarget={id}>{mod.name}</button>
+  : <Fragment>{mod.name}<span class="unseen">, no link yet</span></Fragment>}

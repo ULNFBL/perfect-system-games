@@ -1,0 +1,50 @@
+{
+  "title": "Biohazard Revelations 2",
+  "series": "resident-evil",
+  "order": 6,
+  "version": "Steam",
+  "intro": "",
+  "steam": "287290",
+  "essentials": [
+    {
+      "name": "Fusion Fix",
+      "url": "https://fusionfix.io/wfp#rerev2",
+      "text": "Resolution and widescreen fixes.",
+      "category": "",
+      "comment": "Install it by hand, not with FluffyModManager."
+    },
+    {
+      "name": "Biohazard Conversion",
+      "url": "https://www.nexusmods.com/residentevilrevelations2/mods/14",
+      "text": "Swaps all the Resident Evil branding for the Biohazard one.",
+      "category": "",
+      "settings": [
+        {
+          "name": "The other way",
+          "value": "Resident Evil title",
+          "url": "https://residentevilmodding.boards.net/thread/7378/bio-revelations-re-conversion-mod"
+        }
+      ],
+      "comment": "Apparently, some copies already have the Biohazard name in the title. If you want to revert to the worse Resident Evil title for whatever reason, there is a mod for that too."
+    }
+  ],
+  "optional": [
+    {
+      "name": "DualShock Buttons",
+      "url": "https://residentevilmodding.boards.net/thread/5169/playstation-button-mod",
+      "text": "PlayStation button prompts.",
+      "category": "interface"
+    },
+    {
+      "name": "HD Textures",
+      "url": "https://www.nexusmods.com/residentevilrevelations2/mods/114",
+      "text": "Texture pack enhanced with AI.",
+      "category": "visuals"
+    }
+  ],
+  "notes": [],
+  "colors": {},
+  "look": {},
+  "border": {},
+  "draft": false
+}

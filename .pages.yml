@@ -48,7 +48,128 @@ components:
             - { value: "no", label: "No" }
       - { name: body, label: Tipografía de textos, type: string, description: "Opcional. Para descripciones y notas. Vacío es Inter" }
 
+  # Un tema con título, texto, imagen y enlaces
+  topic:
+    type: object
+    list:
+      collapsible: { collapsed: true, summary: "{title}" }
+    fields:
+      - { name: title, label: Título, type: string }
+      - { name: text, label: Texto, type: text, description: "Deja un renglón vacío entre párrafos. **Así** va en negritas. Para una lista, empieza cada renglón con - o con 1." }
+      - { name: image, label: Imagen, type: image }
+      - { name: caption, label: Pie de imagen, type: string }
+      - name: links
+        label: Enlaces
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: "{name}" }
+        fields:
+          - { name: name, label: Texto, type: string }
+          - { name: url, label: Dirección, type: string }
+
 content:
+  - name: about
+    label: About
+    type: file
+    path: content/about.json
+    format: json
+    fields:
+      - { name: title, label: Título, type: string }
+      - { name: tagline, label: Frase de abajo, type: text }
+      - { name: text, label: Texto, type: text, description: "Deja un renglón vacío entre párrafos. **Así** va en negritas" }
+      - { name: signature, label: Firma, type: string }
+      - name: lists
+        label: Qué es cada lista
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: "{title}" }
+        fields:
+          - { name: title, label: Título, type: string }
+          - { name: text, label: Texto, type: text }
+          - name: icon
+            label: Ícono
+            type: select
+            options:
+              values:
+                - { value: star, label: "Estrella" }
+                - { value: puzzle, label: "Pieza" }
+                - { value: info, label: "Información" }
+                - { value: gift, label: "Regalo" }
+      - { name: beforeTitle, label: Título de los requisitos, type: string }
+      - { name: before, label: Requisitos, component: topic }
+      - { name: footer, label: Aviso al pie de todas las páginas, type: text }
+
+  - name: guides
+    label: Guías de saga
+    type: collection
+    path: content/guides
+    format: json
+    filename: "{fields.series}.json"
+    view: { primary: title, fields: [title] }
+    fields:
+      - { name: title, label: Título, type: string, required: true }
+      - name: series
+        label: Saga
+        type: reference
+        required: true
+        options: { collection: series, value: "{basename}", label: "{fields.name}", search: fields.name }
+      - { name: intro, label: Descripción, type: text }
+      - { name: sections, label: Secciones de texto, component: topic }
+      - name: start
+        label: Por dónde empezar
+        type: object
+        fields:
+          - { name: title, label: Título, type: string }
+          - { name: subtitle, label: Subtítulo, type: string }
+          - name: path
+            label: Camino principal
+            description: "Arrastra para cambiar el orden"
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: "{title}" }
+            fields:
+              - { name: title, label: Título, type: string }
+              - { name: year, label: Año, type: string }
+              - name: game
+                label: Juego de la web
+                description: "Opcional. La portada lleva a su página"
+                type: reference
+                options: { collection: games, value: "{basename}", label: "{fields.title}", search: fields.title }
+              - { name: steam, label: Número de Steam, type: string, description: "Para bajar la portada" }
+              - { name: image, label: Portada propia, type: image, description: "Opcional. Si no está en Steam" }
+              - { name: branchTitle, label: "Desvío: título", type: string }
+              - { name: branchText, label: "Desvío: texto", type: string }
+              - name: branch
+                label: "Desvío: juegos"
+                type: object
+                list:
+                  collapsible: { collapsed: true, summary: "{title}" }
+                fields: &extra
+                  - { name: title, label: Título, type: string }
+                  - { name: year, label: Año, type: string }
+                  - name: game
+                    label: Juego de la web
+                    type: reference
+                    options: { collection: games, value: "{basename}", label: "{fields.title}", search: fields.title }
+                  - { name: steam, label: Número de Steam, type: string }
+                  - { name: image, label: Portada propia, type: image }
+              - { name: branchAfter, label: "Desvío: a dónde sigue", type: string }
+          - { name: text, label: Texto de abajo, type: text }
+          - { name: spinTitle, label: "Extras: título", type: string }
+          - { name: spinText, label: "Extras: texto", type: text }
+          - name: spin
+            label: "Extras: juegos"
+            description: "Sin portada, salen como lista de nombres"
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: "{title}" }
+            fields: *extra
+      - { name: extraTitle, label: Título de la última sección, type: string }
+      - { name: extra, label: Temas de la última sección, component: topic }
+      - { name: endText, label: Despedida, type: string }
+      - { name: endImage, label: Imagen de despedida, type: image }
+      - { name: draft, label: Borrador (no mostrar), type: boolean, default: false }
+
   - name: games
     label: Juegos
     type: collection
@@ -87,13 +208,14 @@ content:
             options: { collection: categories, value: "{basename}", label: "{fields.name}", search: fields.name }
           - name: settings
             label: Ajustes recomendados
-            description: "Opcional. Agrega el botón Settings al mod. Cada renglón es una sección u opción del mod y lo que hay que poner"
+            description: "Opcional. Agrega un botón al mod: Settings, o Notes si solo hay comentario. Cada renglón es una sección u opción del mod y lo que hay que poner"
             type: object
             list:
               collapsible: { collapsed: true, summary: "{name}" }
             fields:
               - { name: name, label: Sección u opción, type: string, description: "Corto. Ejemplo: Display" }
               - { name: value, label: Valor, type: text, description: "Ejemplo: Vulkan, SmallerHUD" }
+              - { name: url, label: Enlace, type: string, description: "Opcional. Para otra descarga: el valor se vuelve el enlace" }
           - { name: comment, label: Comentario, type: text, description: "Opcional. Aparece debajo de los ajustes, o solo si no hay ajustes" }
           - { name: image, label: Imagen propia, type: image, description: "Opcional. Vacía: se busca sola en la página del mod" }
           - { name: file, label: Archivo propio, type: file, options: { media: files }, description: "Opcional. Para compartir un archivo tuyo, como un preset. Solo se usa si no hay enlace" }
@@ -114,13 +236,14 @@ content:
             options: { collection: categories, value: "{basename}", label: "{fields.name}", search: fields.name }
           - name: settings
             label: Ajustes recomendados
-            description: "Opcional. Agrega el botón Settings al mod. Cada renglón es una sección u opción del mod y lo que hay que poner"
+            description: "Opcional. Agrega un botón al mod: Settings, o Notes si solo hay comentario. Cada renglón es una sección u opción del mod y lo que hay que poner"
             type: object
             list:
               collapsible: { collapsed: true, summary: "{name}" }
             fields:
               - { name: name, label: Sección u opción, type: string, description: "Corto. Ejemplo: Display" }
               - { name: value, label: Valor, type: text, description: "Ejemplo: Vulkan, SmallerHUD" }
+              - { name: url, label: Enlace, type: string, description: "Opcional. Para otra descarga: el valor se vuelve el enlace" }
           - { name: comment, label: Comentario, type: text, description: "Opcional. Aparece debajo de los ajustes, o solo si no hay ajustes" }
           - { name: image, label: Imagen propia, type: image, description: "Opcional. Vacía: se busca sola en la página del mod" }
           - { name: file, label: Archivo propio, type: file, options: { media: files }, description: "Opcional. Para compartir un archivo tuyo, como un preset. Solo se usa si no hay enlace" }
@@ -180,6 +303,7 @@ content:
             - { value: original, label: "Original" }
             - { value: invert, label: "Invertido (negro a blanco)" }
             - { value: gray, label: "Grises (conserva los detalles)" }
+            - { value: light, label: "Aclarado (para logos oscuros)" }
             - { value: white, label: "Blanco liso (para logos de un solo color)" }
       - { name: logoWidth, label: Ancho del logo, type: number, description: "Opcional, en pixeles. Vacío: automático" }
       - name: colors
@@ -223,6 +347,7 @@ content:
             - { value: original, label: "Original" }
             - { value: invert, label: "Invertido (negro a blanco)" }
             - { value: gray, label: "Grises (conserva los detalles)" }
+            - { value: light, label: "Aclarado (para logos oscuros)" }
             - { value: white, label: "Blanco liso (para logos de un solo color)" }
       - name: gamesTone
         label: Color de los logos de los juegos
@@ -234,8 +359,17 @@ content:
             - { value: original, label: "Original" }
             - { value: invert, label: "Invertido (negro a blanco)" }
             - { value: gray, label: "Grises (conserva los detalles)" }
+            - { value: light, label: "Aclarado (para logos oscuros)" }
             - { value: white, label: "Blanco liso (para logos de un solo color)" }
       - { name: logoWidth, label: Ancho del logo, type: number, description: "Opcional, en pixeles. Vacío: automático" }
+      - name: steamLanguage
+        label: Logos y portadas de Steam
+        description: "Opcional. En japonés, Resident Evil sale como Biohazard"
+        type: select
+        options:
+          placeholder: En inglés
+          values:
+            - { value: japanese, label: "En japonés" }
       - { name: look, label: Tipografía, component: look, description: "Se aplica a todos los juegos de la saga" }
       - { name: border, label: Borde de las tarjetas, component: border, description: "Se aplica a todos los juegos de la saga" }
 

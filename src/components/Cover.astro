@@ -1,0 +1,9 @@
+---
+const { item, year } = Astro.props;
+const Tag = item.href ? 'a' : 'div';
+const square = item.image && item.image.w / item.image.h > 0.8;
+---
+<Tag class:list={['cover', square && 'square']} href={item.href || undefined}>
+  <span class="face">{item.image ? <Fragment>{square && <img src={item.image.src} alt="" loading="lazy">}<img src={item.image.src} width={item.image.w} height={item.image.h} alt="" loading="lazy"></Fragment> : <span class="wordmark">{item.title}</span>}</span>
+  <span class="under"><b>{item.title}</b>{year !== false && item.year && <i>{item.year}</i>}</span>
+</Tag>

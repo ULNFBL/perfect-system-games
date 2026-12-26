@@ -1,0 +1,247 @@
+{
+  "title": "Biohazard Perfect System",
+  "series": "resident-evil",
+  "intro": "How I would play the whole series, where to start, and a few extras for your Steam library.",
+  "sections": [
+    {
+      "title": "About",
+      "image": "/uploads/guide/biohazard-30th-anniversary.jpg",
+      "caption": "Capcom's Official Biohazard 30th Anniversary Artwork",
+      "text": "Resident Evil / Biohazard Perfect System is **my own way of creating the ideal experience** of each RE/Bio game, **without sacrificing or changing their original essence** (be it tone, art style, gameplay, etc.).\n\nI'm focusing on the **mainline games** here, so if a game isn't here it's not like there isn't anything to improve it, it's just out of the current scope of this guide.\n\nThis also serves as a guide for people looking to play these games for the first time, so I will **hide mods that contain spoilers** in their own category."
+    }
+  ],
+  "start": {
+    "title": "Where to start?",
+    "subtitle": "For newcomers",
+    "text": "I would like to just tell you to play them in release order, but if you start with the 1996 Biohazard, you're gonna get a bad impression: the old games have aged poorly for new players (tank controls, voice acting, graphics...).\n\nI know some people satanize the RE Engine remakes for not being the same as the originals, but you could always just play the originals. The remakes are made for newcomers in mind, and are fantastic (except RE:3 and its cut content).\n\nSome people may be against me putting the Revelations games here, since they are spin-offs, but they are canon and introduce gameplay mechanics that will end up in the \"main\" games.",
+    "path": [
+      {
+        "title": "Biohazard",
+        "year": "2002",
+        "game": "biohazard",
+        "steam": "304240",
+        "image": "",
+        "branchTitle": "\"I love this!\"",
+        "branchText": "I want to play the classics",
+        "branchAfter": "Go to Code: Veronica",
+        "branch": [
+          {
+            "title": "Biohazard",
+            "year": "1996",
+            "game": "",
+            "steam": "4249100",
+            "image": ""
+          },
+          {
+            "title": "Biohazard 2",
+            "year": "1998",
+            "game": "",
+            "steam": "4249110",
+            "image": ""
+          },
+          {
+            "title": "Biohazard 3 Last Escape",
+            "year": "1999",
+            "game": "",
+            "steam": "4249120",
+            "image": ""
+          }
+        ]
+      },
+      {
+        "title": "Biohazard RE:2",
+        "year": "2019",
+        "game": "biohazard-re-2",
+        "steam": "883710",
+        "image": ""
+      },
+      {
+        "title": "Biohazard RE:3",
+        "year": "2020",
+        "game": "biohazard-re-3",
+        "steam": "952060",
+        "image": ""
+      },
+      {
+        "title": "Biohazard Code: Veronica",
+        "year": "2000",
+        "game": "",
+        "steam": "",
+        "image": "/uploads/guide/code-veronica.jpg"
+      },
+      {
+        "title": "Biohazard 0",
+        "year": "2002",
+        "game": "",
+        "steam": "339340",
+        "image": ""
+      },
+      {
+        "title": "Biohazard RE:4",
+        "year": "2023",
+        "game": "biohazard-re-4",
+        "steam": "2050650",
+        "image": "",
+        "branchTitle": "\"I love this!\"",
+        "branchText": "I want to play the classic",
+        "branch": [
+          {
+            "title": "Biohazard 4",
+            "year": "2005",
+            "game": "biohazard-4",
+            "steam": "254700",
+            "image": ""
+          }
+        ]
+      },
+      {
+        "title": "Biohazard 5",
+        "year": "2009",
+        "game": "biohazard-5",
+        "steam": "21690",
+        "image": ""
+      },
+      {
+        "title": "Biohazard 6",
+        "year": "2012",
+        "game": "biohazard-6",
+        "steam": "221040",
+        "image": ""
+      },
+      {
+        "title": "Biohazard 7",
+        "year": "2017",
+        "game": "biohazard-7",
+        "steam": "418370",
+        "image": ""
+      },
+      {
+        "title": "Biohazard Village",
+        "year": "2021",
+        "game": "biohazard-village",
+        "steam": "1196590",
+        "image": ""
+      },
+      {
+        "title": "Biohazard Requiem",
+        "year": "2026",
+        "game": "",
+        "steam": "3764200",
+        "image": ""
+      }
+    ],
+    "spinTitle": "Spin-offs",
+    "spinText": "These are all optional games. The Revelations games are major releases.",
+    "spin": [
+      {
+        "title": "Biohazard Revelations",
+        "year": "2012",
+        "game": "biohazard-revelations",
+        "steam": "222480",
+        "image": ""
+      },
+      {
+        "title": "Biohazard Revelations 2",
+        "year": "2015",
+        "game": "biohazard-revelations-2",
+        "steam": "287290",
+        "image": ""
+      },
+      {
+        "title": "Gun Survivor",
+        "year": "",
+        "game": "",
+        "steam": "",
+        "image": ""
+      },
+      {
+        "title": "Gun Survivor 2: Code: Veronica",
+        "year": "",
+        "game": "",
+        "steam": "",
+        "image": ""
+      },
+      {
+        "title": "Biohazard Gaiden",
+        "year": "",
+        "game": "",
+        "steam": "",
+        "image": ""
+      },
+      {
+        "title": "Gun Survivor 4: Heroes Never Die",
+        "year": "",
+        "game": "",
+        "steam": "",
+        "image": ""
+      },
+      {
+        "title": "Biohazard Outbreak",
+        "year": "",
+        "game": "",
+        "steam": "",
+        "image": ""
+      },
+      {
+        "title": "Biohazard Outbreak File #2",
+        "year": "",
+        "game": "",
+        "steam": "",
+        "image": ""
+      },
+      {
+        "title": "The Umbrella Chronicles",
+        "year": "",
+        "game": "",
+        "steam": "",
+        "image": ""
+      },
+      {
+        "title": "The Darkside Chronicles",
+        "year": "",
+        "game": "",
+        "steam": "",
+        "image": ""
+      },
+      {
+        "title": "The Mercenaries 3D",
+        "year": "",
+        "game": "",
+        "steam": "",
+        "image": ""
+      },
+      {
+        "title": "Operation Raccoon City",
+        "year": "",
+        "game": "",
+        "steam": "",
+        "image": ""
+      }
+    ]
+  },
+  "extraTitle": "Extra configuration",
+  "extra": [
+    {
+      "title": "Add the original trilogy to Steam",
+      "image": "/uploads/guide/original-trilogy.jpg",
+      "text": "For the GOG Store versions, or any other game that isn't on Steam: go to **Add a Non-Steam Game** in the bottom left of the Library menu, then add the .exe file of the game."
+    },
+    {
+      "title": "Add emulated games to Steam",
+      "text": "For example, Code: Veronica. I'd say the easier route is to use EmuDeck, or the standalone Steam ROM Manager. This is not an in-depth tutorial, so search for those yourself on the interwebs.\n\nThe other way around is to make it launch a shortcut instead of Dolphin:\n\n1. Open Dolphin, right-click your game and select the shortcut option.\n2. Add Dolphin.exe to Steam.\n3. Go into its Steam properties and rename it to the name of your shortcut (i.e. \"Code Veronica.lnk\").\n\nSteam will now launch Code: Veronica directly."
+    },
+    {
+      "title": "Custom Steam artwork",
+      "image": "/uploads/guide/steamgriddb.jpg",
+      "text": "Use SteamGridDB to search for and apply alternative artwork for your Steam library, like changing the NA/EU game covers for the JP ones or vice versa, or use custom ones. SGDBoop makes it easier.\n\nFor emulated games you may use EmuDeck or the standalone Steam ROM Manager, since they allow you to change the artwork as you add the games.\n\nYou can actually use any downloaded image as cover or banner art, but SteamGridDB is so much easier to browse and use.",
+      "links": [
+        {
+          "name": "SteamGridDB",
+          "url": "https://www.steamgriddb.com/"
+        }
+      ]
+    }
+  ],
+  "endText": "See you next game.",
+  "endImage": "/uploads/guide/see-you-next-game.jpg"
+}

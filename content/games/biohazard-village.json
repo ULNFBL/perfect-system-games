@@ -1,0 +1,81 @@
+{
+  "title": "Biohazard Village",
+  "series": "resident-evil",
+  "order": 10,
+  "version": "Steam",
+  "intro": "",
+  "steam": "1196590",
+  "essentials": [
+    {
+      "name": "Biohazard Conversion",
+      "url": "https://www.nexusmods.com/residentevilvillage/mods/461",
+      "text": "Swaps all the Resident Evil branding for the Biohazard one.",
+      "category": ""
+    },
+    {
+      "name": "REFramework",
+      "url": "https://www.nexusmods.com/residentevilvillage/mods/60",
+      "text": "Lets you change the FOV and enable the manual flashlight.",
+      "category": "",
+      "settings": [
+        {
+          "name": "FOV",
+          "value": "Set the bar to 60."
+        },
+        {
+          "name": "Flashlight",
+          "value": "Enable the manual flashlight."
+        }
+      ],
+      "comment": "The FOV is lower than in RE7. I personally go very light with it."
+    },
+    {
+      "name": "Skip Intro Movies",
+      "url": "https://www.nexusmods.com/residentevilvillage/mods/460",
+      "text": "Skips the intro movies and splash screens.",
+      "category": ""
+    },
+    {
+      "name": "PS4 Buttons",
+      "url": "https://www.nexusmods.com/residentevilvillage/mods/6",
+      "text": "DualShock 4 button prompts.",
+      "category": "",
+      "comment": "Get it directly from FluffyModManager, in Downloads."
+    }
+  ],
+  "optional": [
+    {
+      "name": "Ethan Restored Model Viewer",
+      "url": "https://www.nexusmods.com/residentevilvillage/mods/38",
+      "text": "Restores Ethan's appearance in the Model Viewer.",
+      "category": "characters"
+    },
+    {
+      "name": "Remove Skip Cutscene Prompt",
+      "url": "https://www.nexusmods.com/residentevilvillage/mods/464",
+      "text": "Useful for taking cutscene screenshots.",
+      "category": "interface"
+    },
+    {
+      "name": "Enhanced Model Viewer",
+      "url": "https://www.nexusmods.com/residentevilvillage/mods/162",
+      "text": "More control over the camera, poses and lights of the viewer.",
+      "category": "bonus",
+      "comment": "When I wanted to use it, all the models were in a T-pose."
+    }
+  ],
+  "notes": [
+    {
+      "title": "In-game settings",
+      "icon": "sun",
+      "text": "Check the brightness guide on Steam, but in general: white light to the max, blacks to the minimum, do what the game asks of you for the brightness, and use the Rec. 709 color mode.",
+      "url": "",
+      "link": ""
+    }
+  ],
+  "colors": {},
+  "look": {},
+  "border": {},
+  "logoTone": "light",
+  "draft": false
+}

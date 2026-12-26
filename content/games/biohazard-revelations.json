@@ -1,0 +1,65 @@
+{
+  "title": "Biohazard Revelations",
+  "series": "resident-evil",
+  "order": 4,
+  "version": "Steam, Unveiled Edition",
+  "intro": "",
+  "steam": "222480",
+  "essentials": [
+    {
+      "name": "Fusion Fix",
+      "url": "https://github.com/ThirteenAG/WidescreenFixesPack/releases/tag/rerev",
+      "text": "Resolution and widescreen fixes.",
+      "category": "",
+      "settings": [
+        {
+          "name": "Alternative",
+          "value": "RERevFix",
+          "url": "https://github.com/Lyall/RERevFix/releases"
+        }
+      ],
+      "comment": "An alternative (and probably better) is RERevFix, with the FOV set to 32.\nInstall it by hand, not with FluffyModManager."
+    },
+    {
+      "name": "Biohazard Conversion",
+      "url": "https://www.nexusmods.com/residentevilrevelations/mods/1",
+      "text": "Swaps all the Resident Evil branding for the Biohazard one.",
+      "category": ""
+    },
+    {
+      "name": "Remove Controller Keyboard and Mouse Message",
+      "url": "https://www.nexusmods.com/residentevilrevelations/mods/42",
+      "text": "Removes the annoying input message.",
+      "category": ""
+    }
+  ],
+  "optional": [
+    {
+      "name": "60 FPS Cutscenes (AI)",
+      "url": "https://www.nexusmods.com/residentevilrevelations/mods/39",
+      "text": "The prerendered cutscenes, interpolated with AI.",
+      "category": "visuals",
+      "comment": "The game engine can't play videos over 720p, so for now there are no upscaled FMVs.\nInstall it by hand: extract the files in the nativePC folder.\nFile size is 6 GB, while the full game is 7.2 GB..."
+    },
+    {
+      "name": "PS3 Buttons",
+      "url": "https://residentevilmodding.boards.net/thread/5168/playstation-button-mod-rerev-v1",
+      "text": "PlayStation button prompts.",
+      "category": "interface",
+      "comment": "Maybe works with FluffyModManager?"
+    }
+  ],
+  "notes": [
+    {
+      "title": "FluffyModManager",
+      "icon": "download",
+      "text": "Check its Downloads section too, there's more there for this game. I forgor 💀",
+      "url": "",
+      "link": ""
+    }
+  ],
+  "colors": {},
+  "look": {},
+  "border": {},
+  "draft": false
+}

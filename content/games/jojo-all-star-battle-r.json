@@ -1,0 +1,22 @@
+{
+  "title": "JoJo All Star Battle R",
+  "series": "jojo",
+  "order": 1,
+  "version": "Steam",
+  "intro": "",
+  "steam": "1372110",
+  "essentials": [
+    {
+      "name": "Name Fixinator",
+      "url": "https://www.nexusmods.com/jojosbizarreadventureallstarbattler/mods/7",
+      "text": "Reverts all the names changed because of licensing issues.",
+      "category": ""
+    }
+  ],
+  "optional": [],
+  "notes": [],
+  "colors": {},
+  "look": {},
+  "border": {},
+  "draft": true
+}

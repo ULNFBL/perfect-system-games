@@ -1,0 +1,43 @@
+{
+  "title": "Perfect System",
+  "tagline": "My own way of creating the ideal experience of each game, with mods, fixes and settings.",
+  "text": "Perfect System is **my own way of creating the ideal experience** of each game, without sacrificing or changing its original essence (be it tone, art style, gameplay, etc.).\n\nIt is basically my curated setup for playing these marvelous games, and it's the way I would recommend to everyone looking to play them for the first time... or their 20th time.\n\nTo achieve this I use mods, fixes, codes, etc., that the community has crafted out of love for these games. Kudos to everyone who has created all these wonderful modifications, I'm just compiling them into a quick and easy guide.\n\nA literal \"essential\" list would simply be PCGamingWiki. Perfect System is tailored further, beyond that. This is why the **Essentials** are perhaps not what some would see as being entirely necessary. They generally are to me.\n\nThis guide may never truly become the be-all and end-all of modding, despite the name. New mods come out every day, some projects get updates, the community spirals in and out of drama and whatnot. That is the nature of modding.\n\nIf a mod you love isn't here, there are 3 possibilities:\n\n1. I don't know about it.\n2. There's a better mod that does the same thing.\n3. It changes too much of the game's essence. There are a ton of impressive mods that I won't be putting here for this reason.\n\nThis project was inspired by Tracker_TD's Sonic Perfect System Collection, as implied by the completely plundered name.",
+  "signature": "— ULNFBL",
+  "lists": [
+    {
+      "title": "Essentials",
+      "icon": "star",
+      "text": "Mods that are vital for getting the Perfect System experience. Make sure to check the mod pages in case there are any prerequisites to get specific mods running!"
+    },
+    {
+      "title": "Optional",
+      "icon": "puzzle",
+      "text": "Mods that aren't essential to Perfect System, but are nice to have (or just cool in their own right). They aren't necessarily compatible with Essential mods."
+    }
+  ],
+  "beforeTitle": "Before you start",
+  "before": [
+    {
+      "title": "Knowing how to read",
+      "image": "/uploads/about/chris-cant-read.jpg",
+      "text": "Modding is not hard. Long gone are the days when you needed to be tech savvy to get around things.\n\nYou just need to read the instructions given in each mod page, which are mostly dragging and dropping the files into either the mod manager or the game's folder.\n\nSome mods, especially for the older games, may need some more work, but, once again, you just need to read the instructions (or follow a YouTube tutorial)."
+    },
+    {
+      "title": "Absolute basic computer stuff",
+      "image": "/uploads/about/leon-computer.jpg",
+      "text": "Do you know how to type with your keyboard, download stuff from the internet, and move a file around your PC? If so, you're all set.\n\nMod managers make this unbelievably easy. If you need to find the game's folder, go to your Steam library, right-click your game, then Manage, then Browse local files."
+    },
+    {
+      "title": "FluffyModManager",
+      "image": "/uploads/about/fluffy-mod-manager.jpg",
+      "text": "If anything in here can be deemed absolutely **ESSENTIAL**, it's this one. It's a mod manager with support for a ton of games, including but not limited to every RE/Bio game on Steam.\n\nUse it to install most mods. When one has to be installed by hand, its notes say so.",
+      "links": [
+        {
+          "name": "Download FluffyModManager",
+          "url": "https://www.fluffyquack.com/"
+        }
+      ]
+    }
+  ],
+  "footer": "A fan project, unaffiliated with Capcom, SEGA or any other publisher. All games and artwork belong to their owners."
+}

@@ -1,0 +1,58 @@
+{
+  "title": "Biohazard 5",
+  "series": "resident-evil",
+  "order": 3,
+  "version": "Steam, Gold Edition",
+  "intro": "",
+  "steam": "21690",
+  "essentials": [
+    {
+      "name": "REFix",
+      "url": "https://github.com/Lyall/RE5Fix/releases",
+      "text": "Fixes the color filter, shadow quality and more, all by itself.",
+      "category": "",
+      "comment": "Install it by hand, not with FluffyModManager."
+    },
+    {
+      "name": "NEGAARMAX Reshade and Lyall Fixes",
+      "url": "https://www.nexusmods.com/residentevil5goldedition/mods/110",
+      "text": "Reshade with better contrast, color and shadows. Has REFix.",
+      "category": "",
+      "comment": "Extract it by hand in the game's folder. It worked with FluffyModManager the first time I installed it, but then it just didn't want to anymore. No idea why."
+    },
+    {
+      "name": "Biohazard Conversion",
+      "url": "https://www.nexusmods.com/residentevil5goldedition/mods/74",
+      "text": "Swaps all the Resident Evil branding for the Biohazard one.",
+      "category": ""
+    },
+    {
+      "name": "No Intro Movies",
+      "url": "https://www.nexusmods.com/residentevil5goldedition/mods/172",
+      "text": "Skips the logos and the intro.",
+      "category": "",
+      "comment": "Apparently it messes with the Biohazard Conversion, but I haven't tried them together."
+    }
+  ],
+  "optional": [],
+  "notes": [
+    {
+      "title": "Fusion Fix",
+      "icon": "warning",
+      "text": "Do NOT use it along with REFix, the game won't open.",
+      "url": "https://fusionfix.io/wfp#re5",
+      "link": "See Fusion Fix"
+    },
+    {
+      "title": "Alt+F4",
+      "icon": "keyboard",
+      "text": "If you close the game with Alt+F4, you won't be able to open it again without restarting your PC first. No idea.",
+      "url": "",
+      "link": ""
+    }
+  ],
+  "colors": {},
+  "look": {},
+  "border": {},
+  "draft": false
+}

@@ -1,0 +1,77 @@
+{
+  "title": "Biohazard 7",
+  "series": "resident-evil",
+  "order": 7,
+  "version": "Steam",
+  "intro": "",
+  "steam": "418370",
+  "essentials": [
+    {
+      "name": "Biohazard Conversion",
+      "url": "https://www.nexusmods.com/residentevil7/mods/115",
+      "text": "Swaps the Resident Evil title screen for the Biohazard one.",
+      "category": ""
+    },
+    {
+      "name": "Skip Intro Movies",
+      "url": "https://www.nexusmods.com/residentevil7/mods/138",
+      "text": "Skips the intro movies and splash screens.",
+      "category": ""
+    },
+    {
+      "name": "RE7 Cutscene Skipper",
+      "url": "https://www.nexusmods.com/residentevil7/mods/85",
+      "text": "Lets you skip the cutscenes. Requires REFramework.",
+      "category": "",
+      "settings": [
+        {
+          "name": "Requires",
+          "value": "REFramework",
+          "url": "https://www.nexusmods.com/residentevil7/mods/80"
+        }
+      ],
+      "comment": "You may download REFramework directly from FluffyModManager.\nThere's a corrected version by 2smoil in the replies, which gets rid of the error message, but you can't install it via Fluffy: drop it in the reframework/autorun folder."
+    }
+  ],
+  "optional": [
+    {
+      "name": "4K Textures",
+      "url": "",
+      "text": "Use it only if you must have the best looking textures.",
+      "category": "visuals",
+      "settings": [
+        {
+          "name": "Ray tracing version",
+          "value": "Download",
+          "url": "https://www.nexusmods.com/residentevil7/mods/64"
+        },
+        {
+          "name": "DirectX 11 version",
+          "value": "Download",
+          "url": "https://www.nexusmods.com/residentevil7/mods/75"
+        }
+      ],
+      "comment": "VRAM usage goes way up, so use this only if you must have the best looking textures and you are balding because of the low quality wood textures."
+    },
+    {
+      "name": "REalistic Weapon Names",
+      "url": "https://www.nexusmods.com/residentevil7/mods/144",
+      "text": "Real weapon names, for all of you gun heads.",
+      "category": "interface"
+    }
+  ],
+  "notes": [
+    {
+      "title": "Anti-aliasing",
+      "icon": "monitor",
+      "text": "TAA is the best to avoid blurriness. TAA+FXAA and SMAA make it blurrier.",
+      "url": "",
+      "link": ""
+    }
+  ],
+  "colors": {},
+  "look": {},
+  "border": {},
+  "logoTone": "invert",
+  "draft": false
+}

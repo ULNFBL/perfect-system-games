@@ -1,0 +1,43 @@
+{
+  "title": "Biohazard 6",
+  "series": "resident-evil",
+  "order": 5,
+  "version": "Steam",
+  "intro": "The best way to experience Resident Evil 6 is closing the game and watching a summary on YouTube.",
+  "steam": "221040",
+  "essentials": [
+    {
+      "name": "Fusion Fix",
+      "url": "https://github.com/ThirteenAG/WidescreenFixesPack/releases/tag/re6",
+      "text": "Resolution and widescreen fixes.",
+      "category": "",
+      "comment": "Install it by hand, not with FluffyModManager."
+    },
+    {
+      "name": "Biohazard Conversion",
+      "url": "https://www.nexusmods.com/residentevil6/mods/3",
+      "text": "Swaps all the Resident Evil branding for the Biohazard one.",
+      "category": ""
+    },
+    {
+      "name": "Input Text Removal",
+      "url": "https://www.nexusmods.com/residentevil6/mods/175",
+      "text": "No more messages when you change between controller and keyboard.",
+      "category": "",
+      "comment": "Also in the Downloads section within FluffyModManager itself."
+    },
+    {
+      "name": "PS3 Buttons",
+      "url": "https://www.nexusmods.com/residentevil6/mods/540",
+      "text": "PlayStation button prompts.",
+      "category": "",
+      "comment": "Also in the Downloads section within FluffyModManager itself."
+    }
+  ],
+  "optional": [],
+  "notes": [],
+  "colors": {},
+  "look": {},
+  "border": {},
+  "draft": false
+}

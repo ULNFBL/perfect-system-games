@@ -1,0 +1,15 @@
+---
+import Icon from './Icon.astro';
+import Prose from './Prose.astro';
+const { items } = Astro.props;
+---
+<div class="topics">
+  {items.map((x: any) => <article class="topic">
+    {x.image && <figure><img src={x.image.src} width={x.image.w} height={x.image.h} alt="" loading="lazy">{x.caption && <figcaption>{x.caption}</figcaption>}</figure>}
+    <div>
+      {x.title && <h3>{x.title}</h3>}
+      <Prose text={x.text} />
+      {x.links.length > 0 && <p class="links">{x.links.map((l: any) => <a href={l.url} target="_blank" rel="noopener">{l.name}&nbsp;<Icon name="up" size={11} class="go" /></a>)}</p>}
+    </div>
+  </article>)}
+</div>

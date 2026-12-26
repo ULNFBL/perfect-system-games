@@ -1,0 +1,23 @@
+{
+  "title": "Final Fantasy X",
+  "series": "final-fantasy",
+  "order": 1,
+  "version": "Steam, HD Remaster",
+  "intro": "",
+  "steam": "359870",
+  "essentials": [
+    {
+      "name": "Reshade",
+      "url": "https://reshade.me/",
+      "text": "Needs a trick for the depth buffer to work.",
+      "category": "",
+      "comment": "In Add-ons, check the two \"copy\" options, then click the 0x00 ones below them alternately until it works."
+    }
+  ],
+  "optional": [],
+  "notes": [],
+  "colors": {},
+  "look": {},
+  "border": {},
+  "draft": true
+}

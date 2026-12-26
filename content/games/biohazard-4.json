@@ -1,7 +1,7 @@
 {
   "title": "Biohazard 4",
   "series": "resident-evil",
-  "order": 4,
+  "order": 2,
   "version": "Steam, Ultimate HD Edition",
   "intro": "The definitive HD port, with a complete graphical remaster on top.",
   "steam": "254700",
@@ -21,7 +21,8 @@
       "url": "https://www.re4hd.com/?page_id=9303",
       "image": "/uploads/biohazard-4/re4-hd-project.jpg",
       "file": "",
-      "category": ""
+      "category": "",
+      "comment": "Complete graphical remaster of the entire game: enhanced textures, 3D models, menus, cutscenes, prerendered videos, lighting, visual effects, and more.\nAlso fixes certain sound bugs and broken or missing effects.\nIncludes re4_tweaks, so you don't need to download it."
     },
     {
       "name": "re4_tweaks",
@@ -33,7 +34,7 @@
       "settings": [
         {
           "name": "Display",
-          "value": "Vulkan, SmallerHUD, Smaller Action Prompts. OverrideLaserColor is optional."
+          "value": "Vulkan, SmallerHUD, SmallerActionPrompts. OverrideLaserColor is optional, it changes the color of the laser sight."
         },
         {
           "name": "Gameplay",
@@ -42,9 +43,13 @@
         {
           "name": "Misc",
           "value": "SkipIntroLogos, SkipMenuFades, ViolenceLevelOverride \"2\"."
+        },
+        {
+          "name": "Trainer",
+          "value": "Optional. Overrides, then Override Costumes. Useful if you use costume mods."
         }
       ],
-      "comment": "Then hit Save, bottom left."
+      "comment": "Hit Save (bottom left corner) or you'll have to turn it all on every time you open the game!!!"
     },
     {
       "name": "Perfect System Reshade",
@@ -52,25 +57,28 @@
       "url": "",
       "image": "/uploads/biohazard-4/perfect-system-reshade.jpg",
       "file": "",
-      "category": ""
+      "category": "",
+      "comment": "There's a ton of Reshade presets for this game, but none fit what I wanted.\nThe preset adds Anti-Aliasing back anyway."
     }
   ],
   "optional": [
     {
       "name": "Leon 3.5",
       "text": "Leon's beta design, as seen in the trailers.",
-      "url": "",
+      "url": "https://www.nexusmods.com/residentevil4/mods/561",
       "image": "/uploads/biohazard-4/leon-3-5.jpg",
       "file": "",
-      "category": "characters"
+      "category": "characters",
+      "comment": "Supposedly, for cutscene support you need to download an additional DLL and rename re4_tweaks' dinput8, but it works like a charm without doing any of that."
     },
     {
       "name": "Otoño Ashley",
       "text": "The unused beta design found among the game's files, in game and in cutscenes.",
-      "url": "",
+      "url": "https://www.nexusmods.com/residentevil4/mods/474",
       "image": "/uploads/biohazard-4/otono-ashley.jpg",
       "file": "",
-      "category": "characters"
+      "category": "characters",
+      "comment": "Replaces Ashley's normal costume in-game and during cutscenes."
     },
     {
       "name": "Controller Buttons",
@@ -78,23 +86,62 @@
       "url": "",
       "image": "/uploads/biohazard-4/controller-buttons.jpg",
       "file": "",
-      "category": "interface"
+      "category": "interface",
+      "settings": [
+        {
+          "name": "Xbox One",
+          "value": "Download",
+          "url": "https://www.nexusmods.com/residentevil4/mods/161"
+        },
+        {
+          "name": "PlayStation 4",
+          "value": "Download",
+          "url": "https://www.nexusmods.com/residentevil4/mods/165"
+        },
+        {
+          "name": "Switch Pro",
+          "value": "Download",
+          "url": "https://www.nexusmods.com/residentevil4/mods/174"
+        },
+        {
+          "name": "GameCube (Switch)",
+          "value": "Download",
+          "url": "https://www.nexusmods.com/residentevil4/mods/175"
+        }
+      ],
+      "comment": "Optional mostly because of their massive size, almost 2 GB each."
     },
     {
       "name": "Loading Variations",
       "text": "Tons of variations. I use the Los Iluminados insignia.",
-      "url": "",
+      "url": "https://www.nexusmods.com/residentevil4/mods/268",
       "image": "",
       "file": "",
-      "category": "interface"
+      "category": "interface",
+      "comment": "Install it by hand, not with FluffyModManager."
     },
     {
       "name": "REalistic Weapon Names",
       "text": "Real weapon names in the inventory, for all of you gun heads.",
-      "url": "",
+      "url": "https://www.nexusmods.com/residentevil4/mods/37",
       "image": "",
       "file": "",
-      "category": "interface"
+      "category": "interface",
+      "settings": [
+        {
+          "name": "Alternative",
+          "value": "Pew Pew Pseudo Realismo",
+          "url": "https://www.nexusmods.com/residentevil4/mods/170"
+        }
+      ],
+      "comment": "Personally speaking, Pew Pew changes way too much of the flavor of the game, and is only compatible with English, but you may use whichever."
+    },
+    {
+      "name": "Doblaje Latino",
+      "url": "https://www.igstudios.tv/re4/",
+      "text": "Latin American Spanish dub.",
+      "category": "languages",
+      "comment": "The page has a tutorial to install it by hand, but you can drag the .rar into FluffyModManager and it works just fine. The subtitles don't show up correctly, though."
     }
   ],
   "notes": [
@@ -111,6 +158,20 @@
       "text": "To use Depth Buffer (Ambient Occlusion, Depth of Field), turn off Anti-Aliasing and motion blur in the game menu.",
       "link": "",
       "url": ""
+    },
+    {
+      "title": "Biohazard Conversion",
+      "icon": "info",
+      "text": "I couldn't find a \"Biohazard Conversion\" type of mod, but if you do find one, consider it Essential.",
+      "url": "",
+      "link": ""
+    },
+    {
+      "title": "Did you know?",
+      "icon": "star",
+      "text": "Devil May Cry started out as Resident Evil 4! Yes, it might sound unbelievable, but... O-oh, you knew that already? Well, bet you didn't know director Shinji Mikami said \"Biohazard 4 will definitely release only on GameCube, if it comes to another console, I will cut my head off\", but now that the game is out on every single cons-- Oh you knew that too alright...",
+      "url": "",
+      "link": ""
     }
   ]
 }

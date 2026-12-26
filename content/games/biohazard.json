@@ -12,7 +12,8 @@
       "text": "Backgrounds restored, with better detail and quality.",
       "category": "",
       "image": "/uploads/biohazard/rescale.jpg",
-      "file": ""
+      "file": "",
+      "comment": "The backgrounds are 1920x1440, just like the original release."
     },
     {
       "name": "Fusion Fix",
@@ -20,7 +21,8 @@
       "text": "Unlocks resolutions, FPS, borderless window, skips door scenes",
       "category": "",
       "image": "/uploads/biohazard/fusion-fix.jpg",
-      "file": ""
+      "file": "",
+      "comment": "Unlocks FPS when set to Variable in-game.\nInstall it by hand, not with FluffyModManager."
     },
     {
       "name": "Retcon Pack",
@@ -36,7 +38,8 @@
       "text": "Swaps all the Resident Evil branding for the Biohazard one.",
       "category": "",
       "image": "/uploads/biohazard/biohazard-conversion.jpg",
-      "file": ""
+      "file": "",
+      "comment": "Choose whichever version you like the better."
     },
     {
       "name": "Elevator Animation Fix",
@@ -44,27 +47,39 @@
       "text": "A certain elevator played its up and down animations swapped.",
       "category": "",
       "image": "/uploads/biohazard/elevator-animation-fix.jpg",
-      "file": ""
+      "file": "",
+      "comment": "Install it by hand, not with FluffyModManager."
     },
     {
       "name": "UI Improvements",
-      "url": "",
+      "url": "https://residentevilmodding.boards.net/thread/5880/ui-improvements",
       "text": "HD menus and item icons, GameCube font. Get the 1st and 6th links.",
       "category": "",
       "image": "/uploads/biohazard/ui-improvements.jpg",
-      "file": ""
+      "file": "",
+      "settings": [
+        {
+          "name": "1st link",
+          "value": "Font, similar to the one from the GameCube release."
+        },
+        {
+          "name": "6th link",
+          "value": "HD menus and redone item icons."
+        }
+      ]
     },
     {
       "name": "Fixed BGMs",
-      "url": "",
+      "url": "https://www.fluffyquack.com/",
       "text": "Fixes the sped up music. Get it in FluffyModManager, Downloads.",
       "category": "",
       "image": "/uploads/biohazard/fixed-bgms.jpg",
-      "file": ""
+      "file": "",
+      "comment": "Get it directly from FluffyModManager, in Downloads."
     },
     {
       "name": "Audio Fix for Magnum",
-      "url": "",
+      "url": "https://residentevilmodding.boards.net/thread/17333/audio-fix-magnum",
       "text": "Restores the Magnum gunshot sound from the GameCube release.",
       "category": "",
       "image": "/uploads/biohazard/audio-fix-for-magnum.jpg",
@@ -94,7 +109,8 @@
       "text": "Swaps the alternate costumes for those from the 1996 game.",
       "category": "visuals",
       "image": "",
-      "file": ""
+      "file": "",
+      "comment": "The alternate costumes are unlocked by beating the game twice."
     },
     {
       "name": "REalistic Weapon Names",
@@ -122,11 +138,18 @@
       "link": ""
     },
     {
+      "title": "Choose your character",
+      "icon": "user",
+      "text": "Jill is the \"Easy Mode\", Chris is the \"Hard Mode\".",
+      "url": "",
+      "link": ""
+    },
+    {
       "title": "GC/Wii Shader Restoration",
       "text": "GC/Wii Shader Restoration is really good, but you need to toggle effects with F1-F3 for cutscenes to work, so I left it out.",
       "icon": "eye",
-      "url": "",
-      "link": ""
+      "url": "https://steamcommunity.com/app/304240/discussions/0/350540973999781985/",
+      "link": "See the mod"
     }
   ],
   "hero": "/uploads/biohazard/hero.jpg",

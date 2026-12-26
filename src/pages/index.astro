@@ -1,5 +1,33 @@
 ---
 import site from '../generated/site.json';
-import GamePage from '../components/GamePage.astro';
+import Shell from '../components/Shell.astro';
+import Heading from '../components/Heading.astro';
+import Icon from '../components/Icon.astro';
+import Prose from '../components/Prose.astro';
+import Topics from '../components/Topics.astro';
+import Cover from '../components/Cover.astro';
+const about = site.about as any, all = site.series as any[];
+const covers = all.flatMap((s) => s.games).filter((g: any) => g.cover);
+const wall = covers.length ? Array.from({ length: 24 }, (_, i) => covers[(i * 5 + Math.floor(i / covers.length)) % covers.length]) : [];
 ---
-<GamePage slug={site.series[0].games[0].slug} />
+<Shell title="Perfect System" description={about.tagline} path="/" style="clean" vars="--ground:#0c0c0e;--tile:#1c1c1f;--accent:#e6b319">
+  <section class="welcome">
+    <div class="wall" aria-hidden="true"><div>{wall.map((g: any) => <img src={g.cover.src} width="200" height="300" alt="">)}</div></div>
+    <div class="about">
+      <h1>{about.title}</h1>
+      {about.tagline && <p>{about.tagline}</p>}
+    </div>
+  </section>
+  <div class="body home">
+    <section class="story"><Heading>About</Heading><div class="columns"><Prose text={about.text} />{about.signature && <p class="signature">{about.signature}</p>}</div></section>
+    {about.lists.length > 0 && <section><div class="kinds">{about.lists.map((x: any) => <article><h3>{x.icon && <Icon name={x.icon} size={18} />}{x.title}</h3><Prose text={x.text} /></article>)}</div></section>}
+    {all.map((s) => <section>
+      <Heading>{s.name}</Heading>
+      <div class="shelf">
+        {s.guide && <a class="cover guide-card" href={`/${s.slug}/`}><span class="face"><Icon name="map" size={34} /></span><span class="under"><b>Guide</b></span></a>}
+        {s.games.map((g: any) => <Cover item={{ title: g.title, image: g.cover, href: `/${s.slug}/${g.slug}/` }} />)}
+      </div>
+    </section>)}
+    {about.before.items.length > 0 && <section><Heading>{about.before.title}</Heading><Topics items={about.before.items} /></section>}
+  </div>
+</Shell>
