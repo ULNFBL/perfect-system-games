@@ -16,8 +16,6 @@ const at = (c: number, r: number, a?: string) => `--c:${c};--r:${r}${a ? `;--a:$
 ---
 <div class="case">
   <section class="case-top">
-    <img class="stain" src="/texture/re/blood4.webp" alt="" style="left:-210px;top:-60px;width:900px;opacity:.3">
-    <img class="stain" src="/texture/re/blood1.webp" alt="" style="right:-160px;top:40px;width:760px;opacity:.3">
     <h1>{g.logo ? <Fragment><img src={g.logo.src} width={g.logo.w} height={g.logo.h} alt={name}><span>Perfect System</span></Fragment> : g.title}</h1>
   </section>
   {g.sections.map((x: any) => <section>
@@ -28,7 +26,6 @@ const at = (c: number, r: number, a?: string) => `--c:${c};--r:${r}${a ? `;--a:$
     </div>
   </section>)}
   {path.length > 0 && <section>
-    <img class="stain" src="/texture/re/blood3.webp" alt="" loading="lazy" style="left:160px;top:520px;width:980px;opacity:.2">
     <div class="case-head"><h2>{start.title || 'Where to start?'}</h2>{start.subtitle && <p>{start.subtitle}</p>}</div>
     <div class="case-start">
       <ol class="map" style={`--rows:${2 * half - 1}`}>
