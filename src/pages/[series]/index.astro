@@ -7,6 +7,7 @@ import Icon from '../../components/Icon.astro';
 import Prose from '../../components/Prose.astro';
 import Topics from '../../components/Topics.astro';
 import Cover from '../../components/Cover.astro';
+import CaseGuide from '../../components/CaseGuide.astro';
 export function getStaticPaths() {
   return (site.series as any[]).filter((s) => s.guide).map((s) => ({ params: { series: s.slug } }));
 }
@@ -15,7 +16,7 @@ const series = all.find((s) => s.slug === Astro.params.series), g = series.guide
 const { ground, tile, accent } = series.games[0].colors;
 ---
 <Shell title={`${g.title} | Perfect System`} description={g.intro || `Where to start with ${series.name}.`} path={`/${series.slug}/`} image={g.sections[0]?.image?.src} style={series.style} vars={`--ground:${ground};--tile:${tile};--accent:${accent}`} series={series}>
-  <div class="body guide">
+  {series.style === 'typewriter' ? <CaseGuide guide={g} name={series.name} /> : <div class="body guide">
     <section class="guide-top"><h1>{g.title}</h1>{g.intro && <p>{g.intro}</p>}</section>
     {g.sections.map((x: any) => <section class="story">
       <Heading>{x.title}</Heading>
@@ -48,5 +49,5 @@ const { ground, tile, accent } = series.games[0].colors;
     </section>}
     {g.extra.length > 0 && <section><Heading>{g.extraTitle}</Heading><Topics items={g.extra} /></section>}
     {(g.end.text || g.end.image) && <section class="farewell">{g.end.image && <img src={g.end.image.src} width={g.end.image.w} height={g.end.image.h} alt="" loading="lazy">}{g.end.text && <p>{g.end.text}</p>}</section>}
-  </div>
+  </div>}
 </Shell>

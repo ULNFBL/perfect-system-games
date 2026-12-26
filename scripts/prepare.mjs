@@ -208,7 +208,7 @@ for (const g of games) if (!series.some((s) => s.slug === g.series)) warn(`${g.t
 
 // The page that opens first, and the guide of each series
 const sections = (v) => Promise.all(list(v).map(async (x) => ({
-  title: text(x.title), text: text(x.text), image: await save(await load(text(x.image)), { width: 1800 }), caption: text(x.caption), icon: text(x.icon),
+  title: text(x.title), subtitle: text(x.subtitle), text: text(x.text), image: await save(await load(text(x.image)), { width: 1800 }), caption: text(x.caption), icon: text(x.icon),
   links: list(x.links).map((l) => ({ name: text(l.name), url: safeUrl(l.url) })).filter((l) => l.name && l.url),
 }))).then((all) => all.filter((x) => x.title || x.text));
 let aboutFile = {};
@@ -235,7 +235,7 @@ for (const s of series) {
   };
   const st = g.start || {};
   s.guide = {
-    title: text(g.title) || s.name, intro: text(g.intro), sections: await sections(g.sections), extraTitle: text(g.extraTitle) || 'Extra configuration', extra: await sections(g.extra),
+    title: text(g.title) || s.name, logo: await save(await load(text(g.logo)), { width: 1280 }), intro: text(g.intro), sections: await sections(g.sections), extraTitle: text(g.extraTitle) || 'Extra configuration', extra: await sections(g.extra),
     start: { title: text(st.title), subtitle: text(st.subtitle), text: text(st.text), path: await Promise.all(list(st.path).map(step)), spinTitle: text(st.spinTitle), spinText: text(st.spinText), spin: await Promise.all(list(st.spin).map(step)) },
     end: { text: text(g.endText), image: await save(await load(text(g.endImage)), { width: 700 }) },
   };

@@ -1,0 +1,75 @@
+---
+// The guide of a series with the typewriter style, laid out like a case file
+import Prose from './Prose.astro';
+const { guide: g, name } = Astro.props;
+const start = g.start, path = start.path as any[];
+// The path goes down one column and back up the next. Branches hang on the left.
+const half = Math.ceil(path.length / 2);
+const rowOf = (i: number) => 2 * (i < half ? i : 2 * half - 1 - i) + 1;
+const steps = path.map((x, i) => {
+  const down = i < half;
+  return { ...x, c: down ? 3 : 5, r: rowOf(i), last: i === path.length - 1, turn: i === half - 1, arrow: rowOf(i) + (down ? 1 : -1), angle: down ? '-90deg' : '90deg' };
+});
+const branches = steps.filter((x) => x.branch);
+const pictured = start.spin.filter((x: any) => x.image), named = start.spin.filter((x: any) => !x.image);
+const at = (c: number, r: number, a?: string) => `--c:${c};--r:${r}${a ? `;--a:${a}` : ''}`;
+---
+<div class="case">
+  <section class="case-top">
+    <img class="stain" src="/texture/re/blood4.webp" alt="" style="left:-210px;top:-60px;width:900px;opacity:.3">
+    <img class="stain" src="/texture/re/blood1.webp" alt="" style="right:-160px;top:40px;width:760px;opacity:.3">
+    <h1>{g.logo ? <Fragment><img src={g.logo.src} width={g.logo.w} height={g.logo.h} alt={name}><span>Perfect System</span></Fragment> : g.title}</h1>
+  </section>
+  {g.sections.map((x: any) => <section>
+    <div class="case-head"><h2>{x.title}</h2>{x.subtitle && <p>{x.subtitle}</p>}</div>
+    <div class:list={['case-story', !x.image && 'plain']}>
+      <Prose text={x.text} />
+      {x.image && <figure><img src={x.image.src} width={x.image.w} height={x.image.h} alt="">{x.caption && <figcaption>{x.caption}</figcaption>}</figure>}
+    </div>
+  </section>)}
+  {path.length > 0 && <section>
+    <img class="stain" src="/texture/re/blood3.webp" alt="" loading="lazy" style="left:160px;top:520px;width:980px;opacity:.2">
+    <div class="case-head"><h2>{start.title || 'Where to start?'}</h2>{start.subtitle && <p>{start.subtitle}</p>}</div>
+    <div class="case-start">
+      <ol class="map" style={`--rows:${2 * half - 1}`}>
+        {branches.length > 0 && <li class="boxed" aria-hidden="true"><span class="tag up">Classics</span></li>}
+        <li class="tag pale up start" aria-hidden="true">Start</li>
+        {steps.map((x) => { const Tag = x.href ? 'a' : 'div'; return <li class="leg">
+          <Tag class="file" href={x.href || undefined} style={at(x.c, x.r)}>{x.image ? <img src={x.image.src} width={x.image.w} height={x.image.h} alt="" loading="lazy"> : <span class="none">{x.title}</span>}{x.year && <span class="tag">{x.year}</span>}</Tag>
+          <p class="named">{x.title}</p>
+          {x.branch && <div class="detour">
+            <p class="love" style={`--r:${x.r}`}>{x.branch.title && <span class="tag">{x.branch.title}</span>}<span>{x.branch.text}</span></p>
+            <ol>
+              {x.branch.items.map((y: any, k: number) => { const Item = y.href ? 'a' : 'div'; return <li>
+                <Item class="file" href={y.href || undefined} style={at(1, x.r + 2 * k)}>{y.image ? <img src={y.image.src} width={y.image.w} height={y.image.h} alt={y.title} loading="lazy"> : <span class="none">{y.title}</span>}{y.year && <span class="tag">{y.year}</span>}</Item>
+                {(k < x.branch.items.length - 1 || x.branch.after) && <span class="arrow" aria-hidden="true" style={at(1, x.r + 2 * k + 1, '-90deg')}></span>}
+              </li>; })}
+              {x.branch.after && <li class="goto" style={`--r:${x.r + 2 * x.branch.items.length}`}>{x.branch.after}</li>}
+            </ol>
+          </div>}
+          {!x.last && <span class:list={['arrow', x.turn && 'across']} aria-hidden="true" style={x.turn ? at(4, x.r, '180deg') : at(x.c, x.arrow, x.angle)}></span>}
+        </li>; })}
+      </ol>
+      <div class="case-side">
+        {start.text && <Prose text={start.text} />}
+        {start.spin.length > 0 && <div class="boxed case-spin">
+          <h3 class="tag up">{start.spinTitle || 'Spin-offs'}</h3>
+          {pictured.length > 0 && <div>{pictured.map((x: any) => { const Tag = x.href ? 'a' : 'div'; return <Tag class="file" href={x.href || undefined}><img src={x.image.src} width={x.image.w} height={x.image.h} alt={x.title} loading="lazy">{x.year && <span class="tag">{x.year}</span>}</Tag>; })}</div>}
+          {start.spinText && <Prose text={start.spinText} />}
+          {named.length > 0 && <ul>{named.map((x: any) => <li>{x.title}{x.year && <i> {x.year}</i>}</li>)}</ul>}
+        </div>}
+      </div>
+    </div>
+  </section>}
+  {g.extra.length > 0 && <section>
+    <div class="case-head"><h2>{g.extraTitle}</h2></div>
+    <div class="case-topics">
+      {g.extra.map((x: any) => <article>
+        <div class="label"><h3>{x.title}</h3>{x.image && <img src={x.image.src} width={x.image.w} height={x.image.h} alt="" loading="lazy">}</div>
+        <Prose text={x.text} />
+        {x.links.length > 0 && <p class="case-links">{x.links.map((l: any) => <a href={l.url} target="_blank" rel="noopener">{l.name}</a>)}</p>}
+      </article>)}
+    </div>
+  </section>}
+  {(g.end.text || g.end.image) && <section class="case-end">{g.end.image && <img src={g.end.image.src} width={g.end.image.w} height={g.end.image.h} alt="" loading="lazy">}{g.end.text && <p>{g.end.text}</p>}</section>}
+</div>

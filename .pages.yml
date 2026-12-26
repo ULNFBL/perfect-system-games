@@ -55,6 +55,7 @@ components:
       collapsible: { collapsed: true, summary: "{title}" }
     fields:
       - { name: title, label: Título, type: string }
+      - { name: subtitle, label: Subtítulo, type: string, description: "Opcional. Solo sale en las secciones de una guía" }
       - { name: text, label: Texto, type: text, description: "Deja un renglón vacío entre párrafos. **Así** va en negritas. Para una lista, empieza cada renglón con - o con 1." }
       - { name: image, label: Imagen, type: image }
       - { name: caption, label: Pie de imagen, type: string }
@@ -124,6 +125,7 @@ content:
         type: reference
         required: true
         options: { collection: series, value: "{basename}", label: "{fields.name}", search: fields.name }
+      - { name: logo, label: Logo de la portada, type: image, description: "Opcional. Debajo dice Perfect System. Sin logo, sale el título" }
       - { name: intro, label: Descripción, type: text }
       - { name: sections, label: Secciones de texto, component: topic }
       - name: start

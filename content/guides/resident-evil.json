@@ -1,10 +1,12 @@
 {
   "title": "Biohazard Perfect System",
   "series": "resident-evil",
+  "logo": "/uploads/guide/resident-evil-logo.webp",
   "intro": "How I would play the whole series, where to start, and a few extras for your Steam library.",
   "sections": [
     {
       "title": "About",
+      "subtitle": "Resident Evil / Biohazard Perfect System",
       "image": "/uploads/guide/biohazard-30th-anniversary.webp",
       "caption": "Capcom's Official Biohazard 30th Anniversary Artwork",
       "text": "Resident Evil / Biohazard Perfect System is **my own way of creating the ideal experience** of each RE/Bio game, **without sacrificing or changing their original essence** (be it tone, art style, gameplay, etc.).\n\nI'm focusing on the **mainline games** here, so if a game isn't here it's not like there isn't anything to improve it, it's just out of the current scope of this guide.\n\nThis also serves as a guide for people looking to play these games for the first time, so I will **hide mods that contain spoilers** in their own category."
@@ -227,10 +229,6 @@
       "text": "For the GOG Store versions, or any other game that isn't on Steam: go to **Add a Non-Steam Game** in the bottom left of the Library menu, then add the .exe file of the game."
     },
     {
-      "title": "Add emulated games to Steam",
-      "text": "For example, Code: Veronica. I'd say the easier route is to use EmuDeck, or the standalone Steam ROM Manager. This is not an in-depth tutorial, so search for those yourself on the interwebs.\n\nThe other way around is to make it launch a shortcut instead of Dolphin:\n\n1. Open Dolphin, right-click your game and select the shortcut option.\n2. Add Dolphin.exe to Steam.\n3. Go into its Steam properties and rename it to the name of your shortcut (i.e. \"Code Veronica.lnk\").\n\nSteam will now launch Code: Veronica directly."
-    },
-    {
       "title": "Custom Steam artwork",
       "image": "/uploads/guide/steamgriddb.jpg",
       "text": "Use SteamGridDB to search for and apply alternative artwork for your Steam library, like changing the NA/EU game covers for the JP ones or vice versa, or use custom ones. SGDBoop makes it easier.\n\nFor emulated games you may use EmuDeck or the standalone Steam ROM Manager, since they allow you to change the artwork as you add the games.\n\nYou can actually use any downloaded image as cover or banner art, but SteamGridDB is so much easier to browse and use.",
@@ -240,6 +238,10 @@
           "url": "https://www.steamgriddb.com/"
         }
       ]
+    },
+    {
+      "title": "Add emulated games to Steam",
+      "text": "For example, Code: Veronica. I'd say the easier route is to use EmuDeck, or the standalone Steam ROM Manager. This is not an in-depth tutorial, so search for those yourself on the interwebs.\n\nThe other way around is to make it launch a shortcut instead of Dolphin:\n\n1. Open Dolphin, right-click your game and select the shortcut option.\n2. Add Dolphin.exe to Steam.\n3. Go into its Steam properties and rename it to the name of your shortcut (i.e. \"Code Veronica.lnk\").\n\nSteam will now launch Code: Veronica directly."
     }
   ],
   "endText": "See you next game.",
