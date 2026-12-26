@@ -4,13 +4,13 @@ html{background:#0a0a0a;color-scheme:dark}
 body{
   overflow-wrap:anywhere;
   --side:40px;--text:'Inter Variable',sans-serif;--scale:1;--caps:none;--ink:#fff;--display:'Inter Variable',sans-serif;--weight:700;--title:550;--track:-.01em;--dim:#ffffffb8;
-  --h2:17px;--row:13px;--radius:14px;--small:7px;--arrow:var(--accent);--plate-ink:#fff;--plate-arrow:var(--accent);
+  --edge:1px;--edge-color:#ffffff2e;--h2:17px;--row:13px;--radius:14px;--small:7px;--arrow:var(--accent);--plate-ink:#fff;--plate-arrow:var(--accent);
   margin:0;min-height:100vh;overflow-x:hidden;background-color:var(--ground);color:var(--ink);
   font:400 14px/1.5 var(--text);font-optical-sizing:auto;font-synthesis-weight:none;-webkit-font-smoothing:antialiased;
 }
 body.typewriter{
   --ink:#eaeae2;--display:'Special Elite',monospace;--weight:400;--title:400;--track:0;--dim:#eaeae2c2;
-  --h2:21px;--row:14px;--radius:0px;--small:0px;--arrow:#f0525f;--plate-ink:#0d0d0c;--plate-arrow:#a30d1b;
+  --edge:2px;--edge-color:#8d8c86;--h2:21px;--row:14px;--radius:0px;--small:0px;--arrow:#f0525f;--plate-ink:#0d0d0c;--plate-arrow:#a30d1b;
   background-image:url(/texture/asphalt.webp);background-size:1080px;
 }
 h1,h2,h3,h4,p{margin:0}
@@ -118,12 +118,12 @@ h4{font-family:var(--display);font-weight:var(--title);letter-spacing:var(--trac
 .note .go{color:inherit}
 
 /* Style: clean */
-.clean .card{box-shadow:0 0 0 1px #ffffff2e}
+.clean .card{box-shadow:0 0 0 var(--edge) var(--edge-color)}
 
 /* Style: typewriter */
 .typewriter .rule{background:url(/texture/lh.webp) 0 50%/1400px 7px repeat-x;opacity:.7}
 .typewriter .head::before{content:"";position:absolute;left:-13px;top:5px;width:4px;height:4px;border-radius:50%;background:#e70013}
-.typewriter .card{outline:2px solid #8d8c86;outline-offset:-1px;box-shadow:6px 6px 0 -1px #0d0d0c,6px 6px 0 0 #8d8c8680}
+.typewriter .card{outline:var(--edge) solid var(--edge-color);outline-offset:-1px;box-shadow:6px 6px 0 -1px #0d0d0c,6px 6px 0 0 color-mix(in srgb,var(--edge-color) 50%,transparent)}
 .typewriter .card::after{content:"";position:absolute;right:-15px;top:-12px;width:7px;height:calc(100% + 30px);background:url(/texture/lv.webp) 0 0/7px 100% no-repeat;opacity:.6;pointer-events:none}
 .typewriter .caption h4{margin:0 0 1px -4px;padding:6px 11px 3px 8px;background:url(/texture/paper.webp) 0 0/100% 100% no-repeat}
 .typewriter .rows{gap:3px 26px}
