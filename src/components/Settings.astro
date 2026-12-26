@@ -2,7 +2,7 @@
 // The button of a mod and what it opens: a popover, or a sheet from below on narrow screens
 import Icon from './Icon.astro';
 const { mod, id } = Astro.props;
-const label = mod.links && !mod.url ? 'Downloads' : mod.settings.length ? 'Settings' : 'Notes';
+const label = mod.links && !mod.url ? 'Downloads' : mod.settings.some((s: any) => !s.url) ? 'Settings' : 'Notes';
 const icon = { Downloads: 'download', Settings: 'sliders', Notes: 'info' }[label];
 ---
 {(mod.settings.length > 0 || mod.comment) && <Fragment>

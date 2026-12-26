@@ -87,7 +87,7 @@ const vars = [
   // The popover points at its button without covering the mod: above, beside, or above after a short scroll
   const wide = matchMedia('(min-width:641px)');
   const place = (pop: HTMLElement) => {
-    const button = document.querySelector<HTMLElement>(`[popovertarget="${pop.id}"]`)!;
+    const button = document.querySelector<HTMLElement>(`.set[popovertarget="${pop.id}"]`)!;
     pop.removeAttribute('data-side');
     pop.style.cssText = '';
     if (!wide.matches) return;

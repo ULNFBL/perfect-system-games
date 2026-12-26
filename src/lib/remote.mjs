@@ -44,6 +44,8 @@ export async function findImage(page) {
       const found = new URL(unescape(src[1] || src[2]), page);
       // The hosting site's own logo says nothing about the mod
       if (/gitlab/i.test(found.hostname) && found.pathname.startsWith('/assets/')) continue;
+      // GitHub draws a white card with text when the project has no picture
+      if (found.hostname === 'opengraph.githubassets.com') continue;
       return found.href;
     }
   } catch { /* offline, blocked or malformed */ }

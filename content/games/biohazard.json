@@ -57,16 +57,7 @@
       "category": "",
       "image": "/uploads/biohazard/ui-improvements.jpg",
       "file": "",
-      "settings": [
-        {
-          "name": "1st link",
-          "value": "Font, similar to the one from the GameCube release."
-        },
-        {
-          "name": "6th link",
-          "value": "HD menus and redone item icons."
-        }
-      ]
+      "comment": "Get the 1st link (font, similar to the one from the GameCube release) and the 6th one (HD menus and redone item icons)."
     },
     {
       "name": "Fixed BGMs",
