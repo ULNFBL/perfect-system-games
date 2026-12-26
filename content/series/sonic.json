@@ -1,8 +1,7 @@
 {
-  "name": "SONIC",
+  "name": "Sonic",
   "order": 2,
   "style": "clean",
-  "logo": "/uploads/sonic-logo-blanco.png",
   "logoWidth": 80,
   "look": {
     "font": ""
