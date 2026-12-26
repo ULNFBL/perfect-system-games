@@ -118,23 +118,6 @@
       "file": ""
     },
     {
-      "name": "REalistic Weapon Names",
-      "url": "https://www.nexusmods.com/residentevil4/mods/37",
-      "text": "Real weapon names in the inventory, for all of you gun heads.",
-      "category": "interface",
-      "settings": [
-        {
-          "name": "Alternative",
-          "value": "Pew Pew Pseudo Realismo",
-          "url": "https://www.nexusmods.com/residentevil4/mods/170"
-        }
-      ],
-      "comment": "Personally speaking, Pew Pew changes way too much of the flavor of the game, and is only compatible with English, but you may use whichever.",
-      "image": "",
-      "icon": "sword",
-      "file": ""
-    },
-    {
       "name": "Doblaje Latino",
       "url": "https://www.igstudios.tv/re4/",
       "text": "Latin American Spanish dub.",

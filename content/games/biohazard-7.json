@@ -56,13 +56,6 @@
       ],
       "comment": "VRAM usage goes way up, so use this only if you must have the best looking textures and you are balding because of the low quality wood textures.",
       "icon": "image"
-    },
-    {
-      "name": "REalistic Weapon Names",
-      "url": "https://www.nexusmods.com/residentevil7/mods/144",
-      "text": "Real weapon names, for all of you gun heads.",
-      "category": "interface",
-      "icon": "sword"
     }
   ],
   "notes": [
