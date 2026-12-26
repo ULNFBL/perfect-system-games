@@ -4,5 +4,8 @@
   "style": "typewriter",
   "logo": "/uploads/resident-evil-logo-svg.webp",
   "logoTone": "invert",
-  "look": {}
+  "look": {},
+  "border": {
+    "width": 1.5
+  }
 }
