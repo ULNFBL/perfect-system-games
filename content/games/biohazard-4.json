@@ -5,31 +5,21 @@
   "version": "Steam, Ultimate HD Edition",
   "intro": "The definitive HD port, with a complete graphical remaster on top.",
   "steam": "254700",
-  "hero": "/uploads/biohazard-4/hero.jpg",
-  "logo": "/uploads/biohazard-4/logo.png",
-  "cover": "/uploads/biohazard-4/cover.jpg",
-  "logoWidth": 270,
-  "colors": {
-    "ground": "",
-    "tile": "",
-    "accent": ""
-  },
   "essentials": [
     {
       "name": "RE4 HD Project",
-      "text": "Everything remastered, from textures to effects. Has re4_tweaks.",
       "url": "https://www.re4hd.com/?page_id=9303",
-      "image": "/uploads/biohazard-4/re4-hd-project.jpg",
-      "file": "",
+      "text": "Everything remastered, from textures to effects. Has re4_tweaks.",
       "category": "",
-      "comment": "Complete graphical remaster of the entire game: enhanced textures, 3D models, menus, cutscenes, prerendered videos, lighting, visual effects, and more.\nAlso fixes certain sound bugs and broken or missing effects.\nIncludes re4_tweaks, so you don't need to download it."
+      "settings": [],
+      "comment": "Complete graphical remaster of the entire game: enhanced textures, 3D models, menus, cutscenes, prerendered videos, lighting, visual effects, and more.\nAlso fixes certain sound bugs and broken or missing effects.\nIncludes re4_tweaks, so you don't need to download it.",
+      "image": "/uploads/biohazard-4/re4-hd-project.jpg",
+      "file": ""
     },
     {
       "name": "re4_tweaks",
-      "text": "Fixes and options for the PC port. Press F1 in game to open it.",
       "url": "https://github.com/emoose/re4_tweaks",
-      "image": "/uploads/biohazard-4/re4-tweaks.jpg",
-      "file": "",
+      "text": "Fixes and options for the PC port. Press F1 in game to open it.",
       "category": "",
       "settings": [
         {
@@ -49,43 +39,46 @@
           "value": "Optional. Overrides, then Override Costumes. Useful if you use costume mods."
         }
       ],
-      "comment": "Hit Save (bottom left corner) or you'll have to turn it all on every time you open the game!!!"
+      "comment": "Hit Save (bottom left corner) or you'll have to turn it all on every time you open the game!!!",
+      "image": "/uploads/biohazard-4/re4-tweaks.jpg",
+      "file": ""
     },
     {
       "name": "Perfect System Reshade",
-      "text": "My own preset. Turn off Anti-Aliasing and motion blur in game.",
       "url": "",
-      "image": "/uploads/biohazard-4/perfect-system-reshade.jpg",
-      "file": "",
+      "text": "My own preset. Turn off Anti-Aliasing and motion blur in game.",
       "category": "",
-      "comment": "There's a ton of Reshade presets for this game, but none fit what I wanted.\nThe preset adds Anti-Aliasing back anyway."
+      "settings": [],
+      "comment": "There's a ton of Reshade presets for this game, but none fit what I wanted.\nThe preset adds Anti-Aliasing back anyway.",
+      "image": "/uploads/biohazard-4/perfect-system-reshade.jpg",
+      "file": ""
     }
   ],
   "optional": [
     {
       "name": "Leon 3.5",
-      "text": "Leon's beta design, as seen in the trailers.",
       "url": "https://www.nexusmods.com/residentevil4/mods/561",
-      "image": "/uploads/biohazard-4/leon-3-5.jpg",
-      "file": "",
+      "text": "Leon's beta design, as seen in the trailers.",
       "category": "characters",
-      "comment": "Supposedly, for cutscene support you need to download an additional DLL and rename re4_tweaks' dinput8, but it works like a charm without doing any of that."
+      "settings": [],
+      "comment": "Supposedly, for cutscene support you need to download an additional DLL and rename re4_tweaks' dinput8, but it works like a charm without doing any of that.",
+      "image": "/uploads/biohazard-4/leon-3-5.jpg",
+      "file": ""
     },
     {
       "name": "Otoño Ashley",
-      "text": "The unused beta design found among the game's files, in game and in cutscenes.",
       "url": "https://www.nexusmods.com/residentevil4/mods/474",
-      "image": "/uploads/biohazard-4/otono-ashley.jpg",
-      "file": "",
+      "text": "The unused beta design found among the game's files, in game and in cutscenes.",
       "category": "characters",
-      "comment": "Replaces Ashley's normal costume in-game and during cutscenes."
+      "settings": [],
+      "comment": "Replaces Ashley's normal costume in-game and during cutscenes.",
+      "image": "/uploads/biohazard-4/otono-ashley.jpg",
+      "file": ""
     },
     {
       "name": "Controller Buttons",
-      "text": "Xbox One, PS4, Switch Pro or GameCube. About 2 GB each.",
       "url": "",
-      "image": "/uploads/biohazard-4/controller-buttons.jpg",
-      "file": "",
+      "text": "Xbox One, PS4, Switch Pro or GameCube. About 2 GB each.",
       "category": "interface",
       "settings": [
         {
@@ -109,24 +102,25 @@
           "url": "https://www.nexusmods.com/residentevil4/mods/175"
         }
       ],
-      "comment": "Optional mostly because of their massive size, almost 2 GB each."
+      "comment": "Optional mostly due to their massive size (~2GB)",
+      "image": "/uploads/biohazard-4/controller-buttons.jpg",
+      "file": ""
     },
     {
       "name": "Loading Variations",
-      "text": "Tons of variations. I use the Los Iluminados insignia.",
       "url": "https://www.nexusmods.com/residentevil4/mods/268",
-      "image": "",
-      "file": "",
+      "text": "Tons of variations. I use the Los Iluminados insignia.",
       "category": "interface",
+      "settings": [],
       "comment": "Install it by hand, not with FluffyModManager.",
-      "icon": "frame"
+      "image": "",
+      "icon": "frame",
+      "file": ""
     },
     {
       "name": "REalistic Weapon Names",
-      "text": "Real weapon names in the inventory, for all of you gun heads.",
       "url": "https://www.nexusmods.com/residentevil4/mods/37",
-      "image": "",
-      "file": "",
+      "text": "Real weapon names in the inventory, for all of you gun heads.",
       "category": "interface",
       "settings": [
         {
@@ -136,13 +130,16 @@
         }
       ],
       "comment": "Personally speaking, Pew Pew changes way too much of the flavor of the game, and is only compatible with English, but you may use whichever.",
-      "icon": "sword"
+      "image": "",
+      "icon": "sword",
+      "file": ""
     },
     {
       "name": "Doblaje Latino",
       "url": "https://www.igstudios.tv/re4/",
       "text": "Latin American Spanish dub.",
       "category": "languages",
+      "settings": [],
       "comment": "The page has a tutorial to install it by hand, but you can drag the .rar into FluffyModManager and it works just fine. The subtitles don't show up correctly, though.",
       "icon": "globe"
     }
@@ -150,31 +147,43 @@
   "notes": [
     {
       "title": "Avoid the 2007 port",
-      "icon": "warning",
       "text": "Don't use the infamous Ubisoft PC port from 2007.",
-      "link": "",
-      "url": ""
+      "icon": "warning",
+      "url": "",
+      "link": ""
     },
     {
       "title": "Reshade",
-      "icon": "eye",
       "text": "To use Depth Buffer (Ambient Occlusion, Depth of Field), turn off Anti-Aliasing and motion blur in the game menu.",
-      "link": "",
-      "url": ""
+      "icon": "eye",
+      "url": "",
+      "link": ""
     },
     {
       "title": "Biohazard Conversion",
-      "icon": "info",
       "text": "I couldn't find a \"Biohazard Conversion\" type of mod, but if you do find one, consider it Essential.",
+      "icon": "info",
       "url": "",
       "link": ""
     },
     {
       "title": "Did you know?",
-      "icon": "star",
       "text": "Devil May Cry started out as Resident Evil 4! Yes, it might sound unbelievable, but... O-oh, you knew that already? Well, bet you didn't know director Shinji Mikami said \"Biohazard 4 will definitely release only on GameCube, if it comes to another console, I will cut my head off\", but now that the game is out on every single cons-- Oh you knew that too alright...",
+      "icon": "star",
       "url": "",
       "link": ""
     }
-  ]
+  ],
+  "hero": "/uploads/biohazard-4/hero.jpg",
+  "logo": "/uploads/biohazard-4/logo.png",
+  "cover": "/uploads/biohazard-4/cover.jpg",
+  "logoWidth": 270,
+  "colors": {
+    "ground": "",
+    "tile": "",
+    "accent": ""
+  },
+  "look": {},
+  "border": {},
+  "draft": false
 }
