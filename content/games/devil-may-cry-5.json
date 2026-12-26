@@ -30,19 +30,19 @@
     {
       "name": "Game Over Animation Skip",
       "url": "https://www.nexusmods.com/devilmaycry5/mods/248",
-      "text": "Skips the long animation for gameover",
+      "text": "",
       "category": "gameplay-tweaks"
     },
     {
       "name": "Doblaje Latino",
       "url": "https://www.nexusmods.com/devilmaycry5/mods/3618",
-      "text": "Intercambia todos los diálogos del idioma ingles por español latino.",
+      "text": "",
       "category": "audio"
     },
     {
       "name": "Bela Dimitrescu Over Trish",
       "url": "https://www.nexusmods.com/devilmaycry5/mods/1503",
-      "text": "Changes Trish's controversial model",
+      "text": "Changes Trish's face",
       "category": "visuals",
       "image": "/uploads/dmc5/1503-1677498611-1424879756.webp"
     },
@@ -61,5 +61,6 @@
   ],
   "notes": [],
   "colors": {},
+  "look": {},
   "draft": false
 }
