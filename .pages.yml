@@ -76,7 +76,7 @@ content:
     fields:
       - { name: title, label: Título, type: string }
       - { name: tagline, label: Frase de abajo, type: text, description: "**Así** va en negritas y *así* en cursiva" }
-      - { name: button, label: Botón, type: string }
+      - { name: button, label: Botón, type: string, description: "Opcional. Lleva a los juegos. Vacío: sin botón" }
       - { name: gamesTitle, label: "Juegos: título", type: string }
       - { name: gamesText, label: "Juegos: texto", type: text }
       - name: lists
