@@ -325,6 +325,9 @@ footer{padding:22px var(--side) 34px;font-size:.8125rem;line-height:1.125rem;col
   .hero::after{background:linear-gradient(to top,var(--ground) 8%,color-mix(in srgb,var(--ground) 80%,transparent) 38%,transparent 75%)}
   .about h1{max-width:70%}
   .card{aspect-ratio:3/2}
+  .card:has(.blank){aspect-ratio:auto;min-height:168px}
+  .card:has(.blank) .caption{padding-top:78px}
+  .blank{inset:0 0 auto;height:88px}
   .welcome{min-height:400px}
   .welcome h1{font-size:2.5rem;max-width:none}
   .wall>div{width:640px;top:-120px;right:-150px}
