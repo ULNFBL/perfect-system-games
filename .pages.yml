@@ -79,6 +79,15 @@ content:
       - { name: title, label: Título, type: string }
       - { name: tagline, label: Frase de abajo, type: text, description: "**Así** va en negritas y *así* en cursiva" }
       - { name: button, label: Botón, type: string, description: "Opcional. Lleva a los juegos. Vacío: sin botón" }
+      - name: covers
+        label: Imágenes de la portada
+        description: "Se van fundiendo una con otra, en este orden. El brillo se empareja solo. Vacío: portada sin imagen"
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: "{image}" }
+        fields:
+          - { name: image, label: Imagen, type: image, description: "Horizontal, de 1240 px de alto o más si se puede" }
+          - { name: focus, label: Encuadre en celular (%), type: number, description: "0 es la orilla izquierda, 50 el centro y 100 la derecha", options: { min: 0, max: 100 } }
       - { name: gamesTitle, label: "Juegos: título", type: string }
       - { name: gamesText, label: "Juegos: texto", type: text }
       - name: lists

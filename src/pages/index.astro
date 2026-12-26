@@ -2,17 +2,25 @@
 import site from '../generated/site.json';
 import Shell from '../components/Shell.astro';
 import Icon from '../components/Icon.astro';
+import Scene from '../components/Scene.astro';
 import Prose from '../components/Prose.astro';
 const about = site.about as any, all = site.series as any[];
 const shelf = all.flatMap((s) => s.games.filter((g: any) => g.wide).map((g: any) => ({ ...g, s, href: `/${s.slug}/${g.slug}/` })));
+const covers = about.covers as any[];
 const plain = about.tagline.replace(/\*/g, '');
 ---
-<Shell title="Perfect System" description={plain} path="/" style="clean" vars="--ground:#0c0c0e;--tile:#1f1f23;--accent:#e6b319">
+<Shell title="Perfect System" description={plain} path="/" style="clean" vars="--ground:#0c0c0e;--tile:#1f1f23;--accent:#e6b319" clear={covers.length > 0}>
   <div class="landing">
-    <section class="intro">
+    <section class:list={['intro', covers.length > 0 && 'opening']}>
+      {covers.length > 0 && <div class="scenes" aria-hidden="true">
+        <Scene cover={covers[0]} first />
+        {covers.length > 1 && <template>{covers.slice(1).map((c) => <Scene cover={c} />)}</template>}
+      </div>}
       <h1>{about.title}</h1>
       <Prose text={about.tagline} />
       {about.button && <a class="pill" href="#games">{about.button}</a>}
+      {covers.length > 0 && shelf.length > 0 && <a class="onward" href="#games" aria-label="Go to the games"><Icon name="down" size={28} /></a>}
+      {covers.length > 1 && <button type="button" class="still" aria-label="Play" hidden><Icon name="play" size={20} class="play" /><Icon name="pause" size={20} class="pause" /></button>}
     </section>
 
     {shelf.length > 0 && <section class="alt" id="games">
@@ -65,6 +73,58 @@ const plain = about.tagline.replace(/\*/g, '');
   </div>
 </Shell>
 <script>
+  // The bar is clear over the opening picture and turns to glass as soon as the page moves
+  const bar = document.querySelector('header.clear');
+  if (bar) {
+    const turn = () => bar.classList.toggle('clear', scrollY < 8);
+    addEventListener('scroll', turn, { passive: true });
+    turn();
+  }
+
+  // Opening pictures: one slow fade into the next. Each is fetched just before its turn.
+  const scenes = document.querySelector<HTMLElement>('.scenes');
+  const rest = scenes?.querySelector('template');
+  if (scenes && rest) {
+    const STAY = 6000, FADE = 2000;
+    const button = document.querySelector<HTMLButtonElement>('.still')!;
+    const all = [scenes.querySelector('picture')!, ...rest.content.querySelectorAll('picture')];
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    let on = !calm.matches, seen = true, now = 0, timer = 0, busy = false;
+    const ready = (p: HTMLElement) => { const i = p.querySelector('img')!; i.loading = 'eager'; return i.decode(); };
+    const wait = () => {
+      clearTimeout(timer);
+      if (on && seen && !document.hidden && !busy) timer = window.setTimeout(next, STAY);
+    };
+    const next = async () => {
+      busy = true;
+      const old = all[now];
+      now = (now + 1) % all.length;
+      const fresh = all[now];
+      fresh.style.opacity = '0';
+      scenes.append(fresh);
+      try {
+        await ready(fresh);
+        await fresh.animate([{ opacity: 0 }, { opacity: 1 }], { duration: FADE, easing: 'ease-in-out' }).finished;
+        fresh.style.opacity = '';
+        old.remove();
+      } catch {
+        // A picture that does not load is left out
+        fresh.remove();
+        all.splice(now, 1);
+        now = all.indexOf(old);
+      }
+      busy = false;
+      if (all.length > 1) wait(); else button.hidden = true;
+    };
+    const show = () => { button.classList.toggle('on', on); button.setAttribute('aria-label', on ? 'Pause' : 'Play'); };
+    button.hidden = false;
+    button.addEventListener('click', () => { on = !on; show(); wait(); });
+    calm.addEventListener('change', () => { if (calm.matches) { on = false; show(); wait(); } });
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; wait(); }).observe(scenes);
+    document.addEventListener('visibilitychange', wait);
+    show();
+  }
+
   const shelf = document.querySelector<HTMLElement>('.covers');
   if (shelf) {
     const calm = matchMedia('(prefers-reduced-motion: reduce)');

@@ -215,10 +215,38 @@ const sections = (v) => Promise.all(list(v).map(async (x) => ({
   title: text(x.title), subtitle: text(x.subtitle), text: text(x.text), image: await save(await load(text(x.image)), { width: 1800 }), caption: text(x.caption), icon: text(x.icon),
   links: list(x.links).map((l) => ({ name: text(l.name), url: safeUrl(l.url) })).filter((l) => l.name && l.url),
 }))).then((all) => all.filter((x) => x.title || x.text));
+// The opening pictures take turns, so they share the same amount of light and none of them has glaring whites.
+// That keeps the title readable and the change gentle on the eyes.
+const linear = Float32Array.from({ length: 256 }, (_, i) => { const v = i / 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; });
+const encoded = Uint8Array.from({ length: 4097 }, (_, i) => { const v = i / 4096; return Math.round(255 * (v <= 0.0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - 0.055)); });
+async function opening(x) {
+  const data = await load(text(x.image));
+  if (!data) return null;
+  try {
+    const { data: px, info } = await sharp(data).rotate().resize({ width: 2560, height: 1240, fit: 'outside', withoutEnlargement: true }).removeAlpha().toColourspace('srgb').raw().toBuffer({ resolveWithObject: true });
+    const { width, height, channels } = info, light = (i, g = 1) => g * (0.2126 * linear[px[i]] + 0.7152 * linear[px[i + 1]] + 0.0722 * linear[px[i + 2]]);
+    let sum = 0;
+    for (let i = 0; i < px.length; i += channels) sum += light(i);
+    const gain = Math.min(1.7, Math.max(0.2, 0.085 / (sum / (width * height))));
+    for (let i = 0; i < px.length; i += channels) {
+      const y = light(i, gain), k = gain * (y > 0.3 ? (0.3 + (y - 0.3) * 0.35) / y : 1);
+      for (let c = 0; c < 3; c++) px[i + c] = encoded[Math.min(4096, Math.round(linear[px[i + c]] * k * 4096))];
+    }
+    const even = await sharp(px, { raw: { width, height, channels } }).png({ compressionLevel: 1 }).toBuffer();
+    const focus = x.focus == null || x.focus === '' || !Number.isFinite(Number(x.focus)) ? 50 : Math.min(100, Math.max(0, Number(x.focus)));
+    // Upright screens get only the part they show
+    const part = Math.min(width, Math.round(height * 0.75));
+    const tall = await sharp(even).extract({ left: Math.round((width - part) * focus / 100), top: 0, width: part, height }).png({ compressionLevel: 1 }).toBuffer();
+    const pair = { wide: await save(even, {}, 80), tall: await save(tall, {}, 80), focus };
+    return pair.wide && pair.tall ? pair : null;
+  } catch (e) { warn(`opening picture skipped: ${e.message}`); return null; }
+}
+
 let aboutFile = {};
 try { aboutFile = JSON.parse(readFileSync('content/about.json', 'utf8')); } catch (e) { warn(`about.json could not be read: ${e.message}`); }
 const about = {
   title: text(aboutFile.title) || 'Perfect System', tagline: text(aboutFile.tagline), button: text(aboutFile.button), gamesTitle: text(aboutFile.gamesTitle), gamesText: text(aboutFile.gamesText), footer: text(aboutFile.footer),
+  covers: (await Promise.all(list(aboutFile.covers).map(opening))).filter(Boolean),
   lists: await Promise.all(list(aboutFile.lists).map(async (x) => ({ title: text(x.title), text: text(x.text),
     mods: await Promise.all(list(x.mods).map(async (m) => ({ name: text(m.name), text: text(m.text), image: await save(await load(text(m.image)), { width: 900 }) }))) }))),
   questionsTitle: text(aboutFile.questionsTitle), questions: list(aboutFile.questions).map((q) => ({ title: text(q.title), text: text(q.text) })).filter((q) => q.title),

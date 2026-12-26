@@ -9,7 +9,7 @@ import '../styles/site.css';
 import site from '../generated/site.json';
 import Icon from './Icon.astro';
 
-const { title, description, path, image, style, vars, own, series, game } = Astro.props;
+const { title, description, path, image, style, vars, own, series, game, clear } = Astro.props;
 const all = site.series as any[];
 const link = (s: any, g: any) => `/${s.slug}/${g.slug}/`;
 const ratio = (l: any) => l.w / l.h;
@@ -36,7 +36,7 @@ const canonical = Astro.site && new URL(path, Astro.site).href;
 </head>
 <body class:list={[style, own && 'own-font']} style={vars}>
 <a class="skip" href="#content">Skip to content</a>
-<header class:list={[series && 'two']}>
+<header class:list={[series && 'two', clear && 'clear']}>
   <div class="top">
     <a class="brand" href="/">Perfect System</a>
     <nav class="series strip" aria-label="Series">

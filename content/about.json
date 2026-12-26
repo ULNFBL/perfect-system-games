@@ -2,6 +2,32 @@
   "title": "Perfect System",
   "tagline": "A curated setup to achieve **the definitive experience** of videogames, and the way I'd recommend everyone looking to play these games for the first time... or their 20th time.",
   "button": "",
+  "covers": [
+    {
+      "image": "/uploads/about/cover-biohazard-re4.jpg",
+      "focus": 16
+    },
+    {
+      "image": "/uploads/about/cover-sonic-adventure.jpg",
+      "focus": 58
+    },
+    {
+      "image": "/uploads/about/cover-devil-may-cry-5.jpg",
+      "focus": 50
+    },
+    {
+      "image": "/uploads/about/cover-village.jpg",
+      "focus": 46
+    },
+    {
+      "image": "/uploads/about/cover-biohazard-4.jpg",
+      "focus": 50
+    },
+    {
+      "image": "/uploads/about/cover-biohazard-re3.jpg",
+      "focus": 44
+    }
+  ],
   "gamesTitle": "The Definitive Experience",
   "gamesText": "Mods, fixes, quality of life tweaks, ports...\nAll crafted out of love for these games by countless people.\nAll compiled into a quick and easy guide.",
   "lists": [

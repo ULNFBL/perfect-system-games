@@ -1,0 +1,5 @@
+---
+// One picture of the opening: a wide version, and only the part that upright screens show
+const { cover, first } = Astro.props;
+---
+<picture><source media="(max-aspect-ratio:3/4)" srcset={cover.tall.src} width={cover.tall.w} height={cover.tall.h}><img src={cover.wide.src} width={cover.wide.w} height={cover.wide.h} alt="" style={`--at:${cover.focus}%`} fetchpriority={first ? 'high' : undefined}></picture>
