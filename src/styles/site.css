@@ -215,14 +215,9 @@ body .card:has(a:focus-visible),body .row:has(a:focus-visible){outline:2px solid
 .pill:focus-visible{outline-offset:3px}
 #games{scroll-margin-top:calc(var(--bar) - 104px)}
 .landing>#games{padding-inline:0}
-.filter{display:flex;gap:4px;width:fit-content;max-width:calc(100% - var(--side)*2);margin:48px auto 0;padding:4px;border-radius:26px;background:#232327;overflow-x:auto;scrollbar-width:none}
-.filter button{flex:none;min-height:44px;padding:0 18px;border-radius:22px;background:transparent;font-size:.9375rem;font-weight:600;white-space:nowrap;transition:background-color .2s,color .2s}
-.filter button:hover{background:#ffffff14}
-.filter button[aria-pressed=true]{background:#fff;color:#0c0c0e}
-.filter button[aria-pressed=true]:focus-visible{outline-color:#0c0c0e;outline-offset:-4px}
 .covers{margin:44px 0 0;overflow-x:auto;scrollbar-width:none}
 .covers ul{display:flex;justify-content:safe center;gap:25px;width:max-content;min-width:100%;margin:0;padding:4px var(--side);list-style:none}
-.covers::-webkit-scrollbar,.filter::-webkit-scrollbar{display:none}
+.covers::-webkit-scrollbar{display:none}
 .covers li{flex:none;width:clamp(377px,22.3vw,460px)}
 .covers a{display:block;border-radius:10px}
 .covers a:focus-visible{outline-offset:2px}
@@ -482,8 +477,6 @@ a.file:hover .tag{filter:brightness(1.4)}
   .landing .minor{font-size:1.3125rem}
   .landing :where(.intro,#games)>.prose{font-size:1.1875rem;line-height:1.42}
   .landing :where(.intro,#games)>.prose{margin-top:18px}
-  .filter{gap:2px;margin-top:36px}
-  .filter button{padding:0 10px;font-size:.875rem}
   .covers{margin-top:32px}
   .covers ul{gap:16px}
   .covers li{width:min(78vw,320px)}

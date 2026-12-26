@@ -18,12 +18,8 @@ const plain = about.tagline.replace(/\*/g, '');
     {shelf.length > 0 && <section class="alt" id="games">
       {about.gamesTitle && <h2>{about.gamesTitle}</h2>}
       <Prose text={about.gamesText} />
-      {all.length > 1 && <div class="filter" role="group" aria-label="Series">
-        <button type="button" aria-pressed="true" data-series="">All</button>
-        {all.map((s) => <button type="button" aria-pressed="false" data-series={s.slug}>{s.name}</button>)}
-      </div>}
       <div class="covers"><ul>
-        {shelf.map((g) => <li data-of={g.s.slug}><a href={g.href}>
+        {shelf.map((g) => <li><a href={g.href}>
           <img src={g.wide.src} width={g.wide.w} height={g.wide.h} alt={g.title} loading="lazy" draggable="false">
         </a></li>)}
       </ul></div>
@@ -73,7 +69,6 @@ const plain = about.tagline.replace(/\*/g, '');
   if (shelf) {
     const calm = matchMedia('(prefers-reduced-motion: reduce)');
     const row = shelf.querySelector('ul')!;
-    const tabs = [...document.querySelectorAll<HTMLButtonElement>('[data-series]')];
     const items = [...row.children] as HTMLElement[];
     const play = document.querySelector<HTMLButtonElement>('[data-play]')!;
     const steps = play.parentElement!;
@@ -117,12 +112,11 @@ const plain = about.tagline.replace(/\*/g, '');
       if (loop && seen && !document.hidden) { last = performance.now(); frame = requestAnimationFrame(tick); }
     };
     const fit = (start = false) => {
-      const shown = items.filter((i) => !i.hidden);
       const at = turn ? (x - turn) / turn : 0;
       const gap = parseFloat(getComputedStyle(row).columnGap);
-      const width = shown.length * (shown[0].offsetWidth + gap);
+      const width = items.length * (items[0].offsetWidth + gap);
       loop = width - gap > shelf.clientWidth;
-      for (const set of [before, after]) set.forEach((c, i) => { c.hidden = !loop || items[i].hidden; });
+      for (const set of [before, after]) set.forEach((c) => { c.hidden = !loop; });
       steps.hidden = !loop;
       if (loop && (start || width !== turn || x < width)) { turn = width; x = start ? turn : turn * (1 + at); round(); }
       if (!loop) { turn = 0; x = 0; }
@@ -142,11 +136,6 @@ const plain = about.tagline.replace(/\*/g, '');
     shelf.addEventListener('wheel', (e) => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey) hand(1200); }, { passive: true });
     play.addEventListener('click', () => { on = !on; show(); });
     calm.addEventListener('change', () => { if (calm.matches) { on = false; show(); } });
-    tabs.forEach((b) => b.addEventListener('click', () => {
-      tabs.forEach((t) => t.setAttribute('aria-pressed', String(t === b)));
-      items.forEach((i) => { i.hidden = !!b.dataset.series && i.dataset.of !== b.dataset.series; });
-      fit(true);
-    }));
     new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); }).observe(shelf);
     document.addEventListener('visibilitychange', run);
     show();
