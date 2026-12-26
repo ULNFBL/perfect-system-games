@@ -1,5 +1,7 @@
 {
   "name": "Resident Evil",
   "order": 1,
-  "style": "typewriter"
+  "style": "typewriter",
+  "logo": "/uploads/resident-evil-logo-svg.webp",
+  "look": {}
 }
