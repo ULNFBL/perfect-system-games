@@ -83,7 +83,8 @@ const plain = about.tagline.replace(/\*/g, '');
     const end = () => shelf.scrollWidth - shelf.clientWidth;
     const step = () => (items.find((x) => !x.hidden)?.offsetWidth ?? 282) + 18;
     const slide = (by: number) => {
-      const left = by > 0 && shelf.scrollLeft > end() - 4 ? 0 : shelf.scrollLeft + by * step();
+      const at = shelf.scrollLeft > end() - 4 && by < 0 ? Math.ceil(shelf.scrollLeft / step()) : Math.round(shelf.scrollLeft / step());
+      const left = by > 0 && shelf.scrollLeft > end() - 4 ? 0 : (at + by) * step();
       shelf.scrollTo({ left, behavior: calm.matches ? 'auto' : 'smooth' });
     };
     // It moves by itself only while nobody is using it, it can be seen, and motion is welcome
