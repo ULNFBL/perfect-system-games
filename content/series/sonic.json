@@ -4,7 +4,6 @@
   "style": "clean",
   "logoWidth": 80,
   "look": {
-    "font": "Commissioner",
-    "weight": "700"
+    "font": ""
   }
 }
