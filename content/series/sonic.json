@@ -5,5 +5,8 @@
   "logoWidth": 80,
   "look": {
     "font": ""
+  },
+  "border": {
+    "width": 0
   }
 }
