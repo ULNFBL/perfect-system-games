@@ -251,7 +251,7 @@ body .card:has(a:focus-visible),body .row:has(a:focus-visible){outline:2px solid
 .small li img{flex:none;width:148px;height:98px;border-radius:8px}
 .small li div{position:static;padding:0;background:none}
 .needs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:44px 40px;margin-top:52px}
-.needs img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:14px;background:#101214}
+.needs img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:50% 80%;border-radius:14px;background:#101214}
 .needs h3{margin:20px 0 12px}
 .asks{margin-top:40px}
 .asks details{border-bottom:1px solid #ffffff29}
