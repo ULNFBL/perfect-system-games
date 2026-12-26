@@ -2,6 +2,7 @@
   "name": "SONIC",
   "order": 2,
   "style": "clean",
+  "logo": "/uploads/sonic-logo-freelogovectors-net.png",
   "look": {
     "font": "Commissioner",
     "weight": "900"
