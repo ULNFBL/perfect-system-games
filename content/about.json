@@ -47,20 +47,22 @@
   "before": [
     {
       "title": "Knowing how to read",
+      "text": "Modding is not hard. Long gone are the days when you needed to be tech savvy to get around things.\n\nYou just need to read the instructions given in each mod page, which are mostly dragging and dropping the files into either the mod manager or the game's folder.\n\nSome mods, especially for the older games, may need some more work, but, once again, you just need to read the instructions (or follow a YouTube tutorial).",
       "image": "/uploads/about/chris-cant-read.jpg",
-      "text": "Modding is not hard. Long gone are the days when you needed to be tech savvy to get around things.\n\nYou just need to read the instructions given in each mod page, which are mostly dragging and dropping the files into either the mod manager or the game's folder.\n\nSome mods, especially for the older games, may need some more work, but, once again, you just need to read the instructions (or follow a YouTube tutorial)."
+      "links": []
     },
     {
       "title": "Absolute basic computer stuff",
+      "text": "Do you know how to type with your keyboard, download stuff from the internet, and move a file around your PC? If so, you're all set.\n\nMod managers make this unbelievably easy. If you need to find the game's folder, go to your Steam library, right-click your game, then Manage, then Browse local files.",
       "image": "/uploads/about/leon-computer.jpg",
-      "text": "Do you know how to type with your keyboard, download stuff from the internet, and move a file around your PC? If so, you're all set.\n\nMod managers make this unbelievably easy. If you need to find the game's folder, go to your Steam library, right-click your game, then Manage, then Browse local files."
+      "links": []
     }
   ],
   "questionsTitle": "Questions → Answers",
   "questions": [
     {
       "title": "What is *Perfect System*?",
-      "text": "*Perfect System* is my own way of creating the ideal experience of each game, **without sacrificing or changing its original essence** (be it tone, art style, gameplay, etc.) with mods, fixes, codes, ports, and more."
+      "text": "*Perfect System* is my own way of creating the ideal experience of each game, **without sacrificing or changing its original essence** (be it tone, art style, gameplay, etc.) with mods, fixes, codes, ports, and more.\nThis project was inspired by Tracker_TD's *Sonic Perfect System Collection*, as implied by the completely plundered name."
     },
     {
       "title": "What constitutes Essential mods?",
@@ -73,10 +75,6 @@
     {
       "title": "Is this the definitive guide?",
       "text": "This guide may never truly become the be-all and end-all of modding, despite the name. New mods come out every day, some projects get updates, the community spirals in and out of drama and whatnot. That is the nature of modding."
-    },
-    {
-      "title": "Where does the name come from?",
-      "text": "This project was inspired by Tracker_TD's Sonic Perfect System Collection, as implied by the completely plundered name."
     }
   ],
   "footer": "A fan project, unaffiliated with Capcom, SEGA or any other publisher. All games and artwork belong to their owners."
