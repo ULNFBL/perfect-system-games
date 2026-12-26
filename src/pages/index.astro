@@ -4,7 +4,7 @@ import Shell from '../components/Shell.astro';
 import Icon from '../components/Icon.astro';
 import Prose from '../components/Prose.astro';
 const about = site.about as any, all = site.series as any[];
-const shelf = all.flatMap((s) => s.games.filter((g: any) => g.cover).map((g: any) => ({ ...g, s, href: `/${s.slug}/${g.slug}/` })));
+const shelf = all.flatMap((s) => s.games.filter((g: any) => g.wide).map((g: any) => ({ ...g, s, href: `/${s.slug}/${g.slug}/` })));
 const plain = about.tagline.replace(/\*/g, '');
 ---
 <Shell title="Perfect System" description={plain} path="/" style="clean" vars="--ground:#0c0c0e;--tile:#1f1f23;--accent:#e6b319">
@@ -24,13 +24,10 @@ const plain = about.tagline.replace(/\*/g, '');
       </div>}
       <div class="covers"><ul>
         {shelf.map((g) => <li data-of={g.s.slug}><a href={g.href}>
-          <img src={g.cover.src} srcset={g.coverLarge ? `${g.cover.src} ${g.cover.w}w, ${g.coverLarge.src} ${g.coverLarge.w}w` : undefined} sizes="(max-width:640px) 220px, 282px" width="282" height="423" alt="" loading="lazy" draggable="false">
-          <b>{g.title}</b><span>{g.s.name}</span>
+          <img src={g.wide.src} width={g.wide.w} height={g.wide.h} alt={g.title} loading="lazy" draggable="false">
         </a></li>)}
       </ul></div>
       <div class="steps">
-        <button type="button" data-go="-1" aria-label="Previous games"><Icon name="left" size={20} /></button>
-        <button type="button" data-go="1" aria-label="Next games"><Icon name="right" size={20} /></button>
         <button type="button" data-play aria-label="Play"><Icon name="play" size={20} class="play" /><Icon name="pause" size={20} class="pause" /></button>
       </div>
     </section>}
@@ -91,9 +88,9 @@ const plain = about.tagline.replace(/\*/g, '');
     row.prepend(...before);
     row.append(...after);
 
-    const SPEED = 36, SLOW = 8; // pixels per second, and with the pointer over the covers
+    const SPEED = 24, SLOW = 6; // pixels per second, and with the pointer over the pictures
     let on = !calm.matches, over = false, inside = false, seen = false, touching = false, handsOn = 0;
-    let loop = false, turn = 0, step = 300, x = 0, speed = 0, push = 0, last = 0, frame = 0;
+    let loop = false, turn = 0, x = 0, speed = 0, last = 0, frame = 0;
 
     const place = () => {
       // The whole pixels are scrolled and the rest is drawn, so a slow movement does not tremble
@@ -105,14 +102,12 @@ const plain = about.tagline.replace(/\*/g, '');
     const tick = (now: number) => {
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
-      if (touching || now < handsOn) { x = shelf.scrollLeft; speed = 0; push = 0; }
+      if (touching || now < handsOn) { x = shelf.scrollLeft; speed = 0; }
       else {
         const goal = !on || inside ? 0 : over ? SLOW : SPEED;
         speed += (goal - speed) * Math.min(1, dt * 3.5);
         if (!goal && speed < 0.5) speed = 0;
-        const part = Math.abs(push) < 0.5 ? push : push * (1 - Math.exp(-dt * 6));
-        push -= part;
-        if (speed || part) { x += speed * dt + part; round(); place(); }
+        if (speed) { x += speed * dt; round(); place(); }
         else { x = shelf.scrollLeft; row.style.transform = ''; }
       }
       frame = requestAnimationFrame(tick);
@@ -124,13 +119,13 @@ const plain = about.tagline.replace(/\*/g, '');
     const fit = (start = false) => {
       const shown = items.filter((i) => !i.hidden);
       const at = turn ? (x - turn) / turn : 0;
-      step = shown[0].offsetWidth + 18;
-      const width = shown.length * step;
-      loop = width - 18 > shelf.clientWidth;
+      const gap = parseFloat(getComputedStyle(row).columnGap);
+      const width = shown.length * (shown[0].offsetWidth + gap);
+      loop = width - gap > shelf.clientWidth;
       for (const set of [before, after]) set.forEach((c, i) => { c.hidden = !loop || items[i].hidden; });
       steps.hidden = !loop;
-      if (loop && (start || width !== turn || x < width)) { turn = width; x = start ? turn : turn * (1 + at); round(); push = 0; }
-      if (!loop) { turn = 0; x = 0; push = 0; }
+      if (loop && (start || width !== turn || x < width)) { turn = width; x = start ? turn : turn * (1 + at); round(); }
+      if (!loop) { turn = 0; x = 0; }
       place();
       run();
     };
@@ -145,13 +140,6 @@ const plain = about.tagline.replace(/\*/g, '');
     shelf.addEventListener('touchstart', () => { touching = true; }, { passive: true });
     for (const end of ['touchend', 'touchcancel']) shelf.addEventListener(end, () => { touching = false; hand(2200); }, { passive: true });
     shelf.addEventListener('wheel', (e) => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey) hand(1200); }, { passive: true });
-    document.querySelectorAll<HTMLButtonElement>('[data-go]').forEach((b) => b.addEventListener('click', () => {
-      // To the next whole cover, wherever it was
-      const by = Number(b.dataset.go), from = x + push;
-      const to = (by > 0 ? Math.floor(from / step + 0.3) + 1 : Math.ceil(from / step - 0.3) - 1) * step;
-      handsOn = 0;
-      if (calm.matches) { x = to; round(); place(); } else push = to - x;
-    }));
     play.addEventListener('click', () => { on = !on; show(); });
     calm.addEventListener('change', () => { if (calm.matches) { on = false; show(); } });
     tabs.forEach((b) => b.addEventListener('click', () => {

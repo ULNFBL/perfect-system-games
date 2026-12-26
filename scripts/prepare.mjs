@@ -133,20 +133,23 @@ const STEAM = 'https://shared.steamstatic.com/store_item_assets/steam/apps';
 // Steam keeps its pictures by language. Newer games also hide them behind a code that only its catalogue knows.
 const seriesFiles = readAll('series');
 const languageOf = (slug) => (seriesFiles.find((s) => s.slug === slug)?.steamLanguage === 'japanese' ? 'japanese' : '');
-const covers = {};
+const covers = {}, wides = {};
 async function askSteam(ids, language) {
   const query = { ids: ids.map((appid) => ({ appid: Number(appid) })), context: { language: language || 'english', country_code: 'US' }, data_request: { include_assets: true } };
   try {
     const res = await fetch('https://api.steampowered.com/IStoreBrowseService/GetItems/v1?input_json=' + encodeURIComponent(JSON.stringify(query)), { signal: AbortSignal.timeout(12000) });
     for (const item of (await res.json()).response?.store_items || []) {
-      const a = item.assets, name = a?.library_capsule_2x || a?.library_capsule;
-      if (name) covers[`${item.appid}${language}`] = 'https://shared.steamstatic.com/store_item_assets/' + a.asset_url_format.replace('${FILENAME}', name).split('?')[0];
+      const a = item.assets, at = (name) => name && 'https://shared.steamstatic.com/store_item_assets/' + a.asset_url_format.replace('${FILENAME}', name).split('?')[0];
+      covers[`${item.appid}${language}`] = at(a?.library_capsule_2x || a?.library_capsule);
+      wides[`${item.appid}${language}`] = at(a?.main_capsule);
     }
   } catch (e) { warn(`Steam covers: ${e.message}`); }
 }
 const steamId = (v) => text(v).match(/\d+/)?.[0];
 async function first(urls) { for (const u of urls.filter(Boolean)) { const d = await download(u); if (d) return d; } return null; }
 const steamCover = (id, language) => first([covers[id + language], language && `${STEAM}/${id}/library_600x900_${language}_2x.jpg`, `${STEAM}/${id}/library_600x900_2x.jpg`]);
+// The official landscape picture, which already carries the logo
+const steamWide = (id, language) => first([wides[id + language], language && `${STEAM}/${id}/capsule_616x353_${language}.jpg`, `${STEAM}/${id}/capsule_616x353.jpg`]);
 const steamLogo = (id, language) => first([language && `${STEAM}/${id}/logo_${language}_2x.png`, language && `${STEAM}/${id}/logo_${language}.png`, `${STEAM}/${id}/logo_2x.png`, `${STEAM}/${id}/logo.png`]);
 
 const guideFiles = readAll('guides');
@@ -167,12 +170,13 @@ for (const g of readAll('games').sort(byOrder)) {
   const id = steamId(g.steam), language = languageOf(text(g.series));
   const pick = async (own, name) => (await load(text(own))) || (id ? download(`${STEAM}/${id}/${name}`) : null);
   const [hero, logo, cover] = await Promise.all([pick(g.hero, 'library_hero.jpg'), (async () => (await load(text(g.logo))) || (id ? steamLogo(id, language) : null))(), (async () => (await load(text(g.cover))) || (id ? steamCover(id, language) : null))()]);
+  const wide = (await load(text(g.wide))) || (id ? await steamWide(id, language) : null) || hero;
   let auto = { ground: '#0d0d0d', tile: '#1f1f1f', accent: '#e6b319' };
   try { auto = await gameColors(cover, hero); } catch (e) { warn(`colours: ${e.message}`); }
   const own = g.colors || {};
   games.push({
     slug: g.slug, title: text(g.title), series: text(g.series), version: text(g.version), intro: text(g.intro),
-    cover: await save(cover, { width: 400, height: 600, fit: 'cover' }), coverLarge: await save(cover, { width: 600, height: 900, fit: 'cover' }),
+    cover: await save(cover, { width: 400, height: 600, fit: 'cover' }), wide: await save(wide, { width: 924, height: 530, fit: 'cover' }, 86),
     hero: await save(hero, { width: 1920 }), logo: await saveLogo(logo, { width: 760, height: 420, fit: 'inside' }), tone: tone(g.logoTone), bar: null, raw: logo,
     logoWidth: Number(g.logoWidth) || 0, look: g.look, border: g.border,
     colors: { ground: hexColor(own.ground) || auto.ground, tile: hexColor(own.tile) || auto.tile, accent: hexColor(own.accent) || auto.accent },

@@ -221,16 +221,13 @@ body .card:has(a:focus-visible),body .row:has(a:focus-visible){outline:2px solid
 .filter button[aria-pressed=true]{background:#fff;color:#0c0c0e}
 .filter button[aria-pressed=true]:focus-visible{outline-color:#0c0c0e;outline-offset:-4px}
 .covers{margin:44px 0 0;overflow-x:auto;scrollbar-width:none}
-.covers ul{display:flex;justify-content:safe center;gap:18px;width:max-content;min-width:100%;margin:0;padding:4px max(var(--side),calc((100vw - 980px)/2));list-style:none}
+.covers ul{display:flex;justify-content:safe center;gap:25px;width:max-content;min-width:100%;margin:0;padding:4px var(--side);list-style:none}
 .covers::-webkit-scrollbar,.filter::-webkit-scrollbar{display:none}
-.covers li{flex:none;width:282px}
-.covers a{display:block;border-radius:14px;font-size:1.0625rem;line-height:1.375rem}
-.covers a:hover{text-decoration:none}
+.covers li{flex:none;width:clamp(377px,22.3vw,460px)}
+.covers a{display:block;border-radius:10px}
 .covers a:focus-visible{outline-offset:2px}
-.covers img{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:14px;background:var(--tile);transition:filter .2s}
+.covers img{width:100%;height:auto;aspect-ratio:616/353;object-fit:cover;border-radius:10px;background:var(--tile);transition:filter .2s}
 .covers a:hover img{filter:brightness(1.12)}
-.covers b{display:block;margin-top:12px;font-weight:600}
-.covers span{display:block;font-size:.9375rem;line-height:1.25rem;color:#ffffff9e}
 .steps{display:flex;justify-content:flex-end;gap:10px;margin-top:24px;padding:0 max(var(--side),calc((100% - 980px)/2))}
 .steps button{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:#232327}
 .steps button:hover{background:#34343a}
@@ -488,7 +485,8 @@ a.file:hover .tag{filter:brightness(1.4)}
   .filter{gap:2px;margin-top:36px}
   .filter button{padding:0 10px;font-size:.875rem}
   .covers{margin-top:32px}
-  .covers li{width:220px}
+  .covers ul{gap:16px}
+  .covers li{width:min(78vw,320px)}
   .kind{padding:30px 26px}
   .small li{height:auto;gap:14px;padding:12px}
   .small li img{width:96px;height:64px}

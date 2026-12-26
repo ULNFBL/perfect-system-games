@@ -374,7 +374,8 @@ content:
           - { name: link, label: Texto del enlace, type: string }
       - { name: hero, label: Imagen ancha propia, type: image, description: "Opcional. Reemplaza la de Steam. Medida ideal: 1920x620" }
       - { name: logo, label: Logo propio, type: image, description: "Opcional. SVG o PNG con fondo transparente. Reemplaza el de Steam" }
-      - { name: cover, label: Portada propia, type: image, description: "Opcional. No se muestra, solo sirve para elegir los colores" }
+      - { name: wide, label: Imagen horizontal propia, type: image, description: "Opcional. Es la que se desliza en el About. Vacío usa la oficial de Steam. Medida ideal: 1232x706, con el logo incluido" }
+      - { name: cover, label: Portada propia, type: image, description: "Opcional. Es la portada vertical de la guía, y de ella salen los colores" }
       - name: logoTone
         label: Color del logo
         description: "Opcional. Vacío: el que diga la saga"
