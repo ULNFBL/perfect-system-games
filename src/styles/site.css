@@ -31,7 +31,7 @@ button{padding:0;border:0;color:inherit;font:inherit;cursor:pointer}
 /* Header */
 header{position:relative;background:#0a0a0a;color:#fff}
 .top{display:grid;grid-template-columns:minmax(max-content,1fr) minmax(0,auto) minmax(0,1fr);align-items:center;gap:0 24px;padding:0 var(--side)}
-.brand{justify-self:start;font-size:calc(14px*var(--scale));font-family:var(--display);font-weight:var(--weight);color:var(--ink)}
+.brand{justify-self:start;font-size:14px;font-family:var(--display);font-weight:var(--weight);color:var(--ink)}
 .typewriter .brand{padding-top:3px}
 .series{position:relative;display:flex;justify-content:safe center;gap:28px;min-width:0;overflow-x:auto;scrollbar-width:none;--l:0px;--r:0px;
   -webkit-mask-image:linear-gradient(to right,transparent,#000 var(--l),#000 calc(100% - var(--r)),transparent);mask-image:linear-gradient(to right,transparent,#000 var(--l),#000 calc(100% - var(--r)),transparent)}

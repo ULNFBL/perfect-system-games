@@ -3,9 +3,5 @@
   "order": 3,
   "style": "clean",
   "logo": "/uploads/devil-may-cry-logo.png",
-  "look": {
-    "font": "",
-    "weight": "700",
-    "size": 120
-  }
+  "look": {}
 }

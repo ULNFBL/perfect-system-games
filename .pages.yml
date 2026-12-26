@@ -190,7 +190,7 @@ content:
         default: clean
         options:
           values:
-            - { value: clean, label: "Limpio (como Sonic)" }
+            - { value: clean, label: "Limpio" }
             - { value: typewriter, label: "Máquina de escribir (como Resident Evil)" }
       - { name: logo, label: Logo, type: image, description: "Opcional. SVG, PNG o WebP con fondo transparente. Reemplaza el nombre en la barra de arriba" }
       - name: logoTone
