@@ -208,7 +208,7 @@ for (const g of games) if (!series.some((s) => s.slug === g.series)) warn(`${g.t
 
 // The page that opens first, and the guide of each series
 const sections = (v) => Promise.all(list(v).map(async (x) => ({
-  title: text(x.title), text: text(x.text), image: await save(await load(text(x.image)), { width: 900 }), caption: text(x.caption), icon: text(x.icon),
+  title: text(x.title), text: text(x.text), image: await save(await load(text(x.image)), { width: 1800 }), caption: text(x.caption), icon: text(x.icon),
   links: list(x.links).map((l) => ({ name: text(l.name), url: safeUrl(l.url) })).filter((l) => l.name && l.url),
 }))).then((all) => all.filter((x) => x.title || x.text));
 let aboutFile = {};
