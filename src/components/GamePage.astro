@@ -89,7 +89,7 @@ const tab = (s: any) => s.look.font && `font-family:${quote(s.look.font)};font-w
       {game.essentials.map((group: any) => <div class="group">
         {group.name && <h3><Icon name={group.icon} size={15} />{group.name}</h3>}
         <div class="cards">
-          {group.items.map((m: any) => <article class="card">
+          {group.items.map((m: any) => <article class:list={['card', !m.url && 'off']}>
             <div class="frame">
               {m.image ? <div class="art"><img src={m.image.src} width={m.image.w} height={m.image.h} alt="" loading="lazy"><img src={m.image.src} width={m.image.w} height={m.image.h} alt="" loading="lazy"></div> : <div class="blank"><Icon name="download" size={44} /></div>}
               <div class:list={['caption', m.image && 'over']}><h4><ModName mod={m} /></h4><p>{m.text}</p></div>
@@ -103,7 +103,7 @@ const tab = (s: any) => s.look.font && `font-family:${quote(s.look.font)};font-w
       {game.optional.map((group: any) => <div class="group tight">
         {group.name && <h3><Icon name={group.icon} size={15} />{group.name}</h3>}
         <div class="rows">
-          {group.items.map((m: any) => <article class="row">
+          {group.items.map((m: any) => <article class:list={['row', !m.url && 'off']}>
             <span class="thumb">{m.image ? <img src={m.image.src} width={m.image.w} height={m.image.h} alt="" loading="lazy"> : <Icon name={group.icon} size={20} />}</span>
             <div><h4><ModName mod={m} /></h4><p>{m.text}</p></div>
           </article>)}

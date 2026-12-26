@@ -102,6 +102,9 @@ h4{font-family:var(--display);font-weight:var(--title);letter-spacing:var(--trac
 body .card:has(a:focus-visible),body .row:has(a:focus-visible){outline:2px solid #fff;outline-offset:2px}
 .card:has(a):hover h4 a,.row:has(a):hover h4 a{text-decoration:underline;text-underline-offset:3px}
 
+/* Mods without a link */
+.off{opacity:.55;cursor:default}
+
 /* Optional */
 .rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:7px 14px}
 .row{position:relative;display:flex;align-items:center;gap:11px;padding:6px;border-radius:var(--small);background-color:var(--tile)}
