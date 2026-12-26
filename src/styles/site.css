@@ -208,7 +208,7 @@ body .card:has(a:focus-visible),body .row:has(a:focus-visible){outline:2px solid
 .landing .intro h1{font-size:5rem;line-height:1}
 .landing .minor{font:600 1.5rem/1.2 var(--text);letter-spacing:-.01em}
 .landing .prose{font-size:inherit;line-height:inherit}
-.landing :where(.intro,#games)>.prose{max-width:740px;margin:24px auto 0;font-size:1.3125rem;line-height:1.42;font-weight:500;text-align:center;text-wrap:pretty}
+.landing :where(.intro,#games)>.prose{max-width:740px;margin:24px auto 0;font-size:1.25rem;line-height:1.42;font-weight:500;text-align:center;text-wrap:pretty}
 .landing .intro>.prose{max-width:633px}
 .pill{display:flex;align-items:center;width:fit-content;min-height:44px;margin:30px auto 0;padding:0 22px;border-radius:22px;background:#fff;color:#0c0c0e;font-weight:600}
 .pill:hover{background:#e4e4e6;text-decoration:none}
@@ -475,7 +475,7 @@ a.file:hover .tag{filter:brightness(1.4)}
   .landing .intro h1{font-size:3.75rem}
   .landing h2:not(.minor){font-size:2.5rem}
   .landing .minor{font-size:1.3125rem}
-  .landing :where(.intro,#games)>.prose{font-size:1.1875rem;line-height:1.42}
+  .landing :where(.intro,#games)>.prose{font-size:1.125rem;line-height:1.42}
   .landing :where(.intro,#games)>.prose{margin-top:18px}
   .covers{margin-top:32px}
   .covers ul{gap:16px}
