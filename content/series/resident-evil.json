@@ -2,11 +2,10 @@
   "name": "Resident Evil",
   "order": 1,
   "style": "typewriter",
-  "logo": "/uploads/resident-evil-logo-svg.webp",
   "logoTone": "invert",
+  "steamLanguage": "japanese",
   "look": {},
   "border": {
     "width": 1.5
-  },
-  "steamLanguage": "japanese"
+  }
 }
