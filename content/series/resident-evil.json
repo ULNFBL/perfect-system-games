@@ -4,7 +4,12 @@
   "style": "typewriter",
   "logoTone": "invert",
   "steamLanguage": "japanese",
-  "look": {},
+  "look": {
+    "font": "Special Elite",
+    "weight": "400",
+    "head": 46,
+    "size": 100
+  },
   "border": {
     "width": 1.5
   }

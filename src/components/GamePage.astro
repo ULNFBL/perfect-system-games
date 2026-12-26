@@ -1,4 +1,5 @@
 ---
+import { lookVars } from '../lib/look-vars';
 import site from '../generated/site.json';
 import Shell from './Shell.astro';
 import Icon from './Icon.astro';
@@ -16,8 +17,7 @@ const logoWidth = game.logo && (game.logoWidth || Math.min(340, Math.round(Math.
 const title = `${game.title} | Perfect System`;
 const description = game.intro || `Recommended mods and settings for ${game.title}.`;
 const { ground, tile, accent } = game.colors;
-const quote = (f: string) => `'${f === 'Inter' ? 'Inter Variable' : f}','Inter Variable',sans-serif`;
-const { font, weight, size, body, caps } = game.look;
+const { font } = game.look;
 // No border unless the form asks for one. What it leaves empty comes from the style.
 const paper = series.style === 'typewriter';
 const { width, color: edgeColor, opacity } = game.border;
@@ -26,14 +26,10 @@ const edgeAlpha = Math.round((opacity ?? (edgeColor || paper ? 100 : 18)) * 2.55
 const vars = [
   edge > 0 && `--edge:${edge}px;--edge-color:${edgeColor || (paper ? '#8d8c86' : '#ffffff')}${edgeAlpha}`,
   `--ground:${ground};--tile:${tile};--accent:${accent}`,
-  font && `--display:${quote(font)};--weight:${weight || 700};--title:${weight || 700};--track:0`,
-  !font && weight && `--weight:${weight};--title:${weight}`,
-  size && `--scale:${size / 100}`,
-  caps && '--caps:uppercase',
-  body && `--text:${quote(body)}`,
+  lookVars(game.look, series.style),
 ].filter(Boolean).join(';');
 ---
-<Shell title={title} description={description} path={link(series, game)} image={game.hero?.src} style={series.style} vars={vars} own={!!font} series={series} game={game}>
+<Shell title={title} description={description} path={link(series, game)} image={game.hero?.src} style={series.style} vars={vars} own={!!font && font !== 'Special Elite'} series={series} game={game}>
   <section class:list={['hero', !game.hero && 'bare']}>
     {game.hero && <div class="under-bar" aria-hidden="true"><img src={game.hero.src} alt=""></div>}
     {game.hero && <img class="wide" src={game.hero.src} width={game.hero.w} height={game.hero.h} alt="" fetchpriority="high">}

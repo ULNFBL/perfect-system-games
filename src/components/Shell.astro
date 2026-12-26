@@ -16,8 +16,6 @@ const ratio = (l: any) => l.w / l.h;
 // Logos weigh the same to the eye whatever their shape
 const size = (l: any) => { const h = Math.min(32, 116 / ratio(l), Math.sqrt(2500 / ratio(l))); return { width: Math.round(h * ratio(l)), height: Math.round(h) }; };
 const mark = (s: any) => { const l = s.logo, w = s.logoWidth || Math.min(ratio(l) > 2 ? 28 : 36, 150 / ratio(l)) * ratio(l); return { width: Math.round(w), height: Math.round(w / ratio(l)) }; };
-const quote = (f: string) => `'${f === 'Inter' ? 'Inter Variable' : f}','Inter Variable',sans-serif`;
-const tab = (s: any) => s.look.font && `font-family:${quote(s.look.font)};font-weight:${s.look.weight || 700};padding-top:0;${s.look.size ? `font-size:${s.look.size / 100}rem;` : ''}${s.look.caps ? 'text-transform:uppercase' : ''}`;
 const canonical = Astro.site && new URL(path, Astro.site).href;
 ---
 <!doctype html>
@@ -43,7 +41,7 @@ const canonical = Astro.site && new URL(path, Astro.site).href;
     <a class="brand" href="/">Perfect System</a>
     <nav class="series strip" aria-label="Series">
       <a href="/" aria-current={path === '/' ? 'page' : undefined}>About</a>
-      {all.map((s) => <a style={tab(s) || undefined} href={s.guide ? `/${s.slug}/` : link(s, s.games[0])} aria-current={s === series ? 'true' : undefined}>{s.logo ? <span class={s.tone}><img src={s.logo.src} alt={s.name} {...mark(s)}></span> : s.name}</a>)}
+      {all.map((s) => <a href={s.guide ? `/${s.slug}/` : link(s, s.games[0])} aria-current={s === series ? 'true' : undefined}>{s.logo ? <span class={s.tone}><img src={s.logo.src} alt={s.name} {...mark(s)}></span> : s.name}</a>)}
     </nav>
   </div>
   {series && <div class="games">

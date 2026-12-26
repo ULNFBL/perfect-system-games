@@ -11,6 +11,8 @@ export function look(own, parent = {}) {
     // A new font does not inherit the weight and size that were tuned for another one
     weight: between(own.weight, 100, 900) || (font ? 0 : parent.weight || 0),
     size: between(own.size, 50, 200) || (font ? 0 : parent.size || 0),
+    // The section titles have a size of their own, in pixels
+    head: between(own.head, 14, 90) || (font ? 0 : parent.head || 0),
     body: family(own.body) || parent.body || '',
     caps: own.caps === 'yes' ? true : own.caps === 'no' ? false : !!parent.caps,
   };

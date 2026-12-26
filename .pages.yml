@@ -24,7 +24,7 @@ components:
   look:
     type: object
     fields:
-      - { name: font, label: Tipografía de títulos, type: string, description: "El nombre tal como aparece en [fonts.google.com](https://fonts.google.com), por ejemplo: Teko" }
+      - { name: font, label: Tipografía de títulos, type: string, description: "El nombre tal como aparece en [fonts.google.com](https://fonts.google.com), por ejemplo: Teko. La recomendada para Resident Evil es **Special Elite**. Vacío usa la del estilo: Special Elite en Resident Evil, Inter en Limpio" }
       - name: weight
         label: Grosor
         type: select
@@ -37,7 +37,8 @@ components:
             - { value: "600", label: Seminegrita }
             - { value: "700", label: Negrita }
             - { value: "900", label: Extra negrita }
-      - { name: size, label: Tamaño de los títulos (%), type: number, description: "Vacío es 100. Las letras angostas suelen verse mejor con 120 o 130" }
+      - { name: head, label: "Tamaño de Essentials, Optional y demás secciones (px)", type: number, description: "El original del estilo Resident Evil es **46** (en celular se reduce solo, a 34). El de Limpio es 17 (22 en celular). Vacío usa el original" }
+      - { name: size, label: Tamaño de los nombres de los mods (%), type: number, description: "El original es **100**. Las letras angostas suelen verse mejor con 120 o 130. Si dejas vacío el campo de arriba, también cambia las secciones" }
       - name: caps
         label: Mayúsculas
         type: select
@@ -416,7 +417,7 @@ content:
         options:
           values:
             - { value: clean, label: "Limpio" }
-            - { value: typewriter, label: "Máquina de escribir (como Resident Evil)" }
+            - { value: typewriter, label: "Resident Evil" }
       - { name: logo, label: Logo, type: image, description: "Opcional. SVG, PNG o WebP con fondo transparente. Reemplaza el nombre en la barra de arriba" }
       - name: logoTone
         label: Color del logo de la saga
@@ -451,7 +452,7 @@ content:
           placeholder: En inglés
           values:
             - { value: japanese, label: "En japonés" }
-      - { name: look, label: Tipografía, component: look, description: "Se aplica a todos los juegos de la saga" }
+      - { name: look, label: Tipografía, component: look, description: "Se aplica a la guía y a todos los juegos de la saga" }
       - { name: border, label: Borde de las tarjetas, component: border, description: "Se aplica a todos los juegos de la saga" }
 
   - name: categories
