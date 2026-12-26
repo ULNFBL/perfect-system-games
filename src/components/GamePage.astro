@@ -23,12 +23,13 @@ const canonical = Astro.site && new URL(link(series, game), Astro.site).href;
 const { ground, tile, accent } = game.colors;
 const quote = (f: string) => `'${f === 'Inter' ? 'Inter Variable' : f}','Inter Variable',sans-serif`;
 const { font, weight, size, body, caps } = game.look;
-const { width: edge, color: edgeColor, opacity: edgeOpacity } = game.border;
-const plain = series.style === 'typewriter' ? '#8d8c86' : '#ffffff';
+// No border unless the form asks for one. What it leaves empty comes from the style.
+const paper = series.style === 'typewriter';
+const { width, color: edgeColor, opacity } = game.border;
+const edge = width ?? (edgeColor || opacity !== null ? (paper ? 2 : 1) : 0);
+const edgeAlpha = Math.round((opacity ?? (edgeColor || paper ? 100 : 18)) * 2.55).toString(16).padStart(2, '0');
 const vars = [
-  edge !== null && `--edge:${edge}px`,
-  edge === 0 && '--edge-color:transparent',
-  edge !== 0 && (edgeColor || edgeOpacity !== null) && `--edge-color:${edgeColor || plain}${Math.round((edgeOpacity ?? 100) * 2.55).toString(16).padStart(2, '0')}`,
+  edge > 0 && `--edge:${edge}px;--edge-color:${edgeColor || (paper ? '#8d8c86' : '#ffffff')}${edgeAlpha}`,
   `--ground:${ground};--tile:${tile};--accent:${accent}`,
   font && `--display:${quote(font)};--weight:${weight || 700};--title:${weight || 700};--track:0`,
   !font && weight && `--weight:${weight};--title:${weight}`,

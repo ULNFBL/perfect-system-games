@@ -18,9 +18,9 @@ components:
   border:
     type: object
     fields:
-      - { name: width, label: Grosor (px), type: number, description: "0 lo quita. Lo normal es 1 en el estilo Limpio y 2 en Máquina de escribir. Acepta 1.5" }
+      - { name: width, label: Grosor (px), type: number, description: "Vacío o 0: sin borde. Uno delgado es 1. Acepta 1.5" }
       - { name: color, label: Color, type: color, description: "Vacío: blanco o gris, según el estilo" }
-      - { name: opacity, label: Intensidad (%), type: number, description: "100 es sólido. El borde del estilo Limpio usa 18" }
+      - { name: opacity, label: Intensidad (%), type: number, description: "100 es sólido, 18 es muy ligero" }
   look:
     type: object
     fields:
