@@ -51,7 +51,7 @@ const canonical = Astro.site && new URL(path, Astro.site).href;
       {series.guide && <a class="to-guide" href={`/${series.slug}/`} aria-current={!game ? 'page' : undefined}><Icon name="map" size={18} /><span>Guide</span></a>}
       {series.games.map((g: any) => (
         <a href={link(series, g)} aria-label={g.title} aria-current={g === game ? 'page' : undefined}>
-          {g.bar ? <Fragment><img class="off-logo" src={g.bar.off} alt="" {...size(g.bar)}><img class:list={['on-logo', g.tone]} src={g.bar.on} alt="" {...size(g.bar)}></Fragment> : <span>{g.title}</span>}
+          {g.bar ? <img src={g.bar.off} alt="" {...size(g.bar)}> : <span>{g.title}</span>}
         </a>
       ))}
     </div></nav>
