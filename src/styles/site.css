@@ -79,18 +79,19 @@ h4{font-family:var(--display);font-weight:var(--title);letter-spacing:var(--trac
 /* Essentials */
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:20px}
 .card{position:relative;aspect-ratio:5/4;display:flex;background:var(--tile);border-radius:var(--radius)}
-.frame{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden;border-radius:inherit}
+.frame{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden;border-radius:inherit;clip-path:inset(0 round var(--radius))}
 /* The picture, and below it its own reflection, so the blur has something to continue with */
 .art{position:absolute;inset:0;transform-origin:50% 0;transition:transform .5s cubic-bezier(.23,1,.32,1)}
 .art img{width:100%;height:72%;object-fit:cover}
-.art img+img{transform:scaleY(-1)}
+/* Dark by itself: a light picture would show through the smoothed edge of the corners */
+.art img+img{transform:scaleY(-1);filter:brightness(.45)}
 .card:has(a):hover .art{transform:scale(1.04)}
 .blank{position:absolute;inset:0 0 38%;display:flex;align-items:center;justify-content:center;color:var(--accent)}
 .caption{position:relative;margin-top:auto;padding:44px 12px 12px;display:flex;flex-direction:column;align-items:flex-start}
 .over::before,.over::after{content:"";position:absolute;z-index:-1;inset:0 -1px -1px}
 .over{z-index:0}
 .over::before{-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);-webkit-mask-image:linear-gradient(transparent,#000 46px);mask-image:linear-gradient(transparent,#000 46px)}
-.over::after{background:linear-gradient(transparent,#0000009e 46px,#000000b8)}
+.over::after{background:linear-gradient(transparent,#0000009e 46px,#00000099)}
 .caption h4{font-size:calc(15px*var(--scale));line-height:1.2;color:var(--plate-ink)}
 .caption p{min-height:32px;margin-top:3px;font-size:13px;line-height:16px;font-weight:500;color:var(--dim)}
 
