@@ -88,7 +88,8 @@ async function mods(items, size) {
       }
       if (!data) warn(`no automatic picture for ${m.name}`);
     }
-    return { name: text(m.name), text: text(m.text), url, category: text(m.category), image: await save(data, size) };
+    return { name: text(m.name), text: text(m.text), url, category: text(m.category),
+      settings: list(m.settings).map((x) => ({ name: text(x.name), value: text(x.value) })).filter((x) => x.name || x.value), comment: text(m.comment), image: await save(data, size) };
   }));
   for (const m of done) {
     // A mod whose category was deleted joins the ones without a title

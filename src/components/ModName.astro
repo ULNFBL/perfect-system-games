@@ -1,4 +1,4 @@
 ---
 const { mod } = Astro.props;
 ---
-{mod.url ? <a href={mod.url} target="_blank" rel="noopener">{mod.name}</a> : mod.name}
+{mod.url ? <a href={mod.url} target="_blank" rel="noopener">{mod.name}</a> : <Fragment>{mod.name}<span class="unseen">, no link yet</span></Fragment>}

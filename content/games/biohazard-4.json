@@ -29,7 +29,22 @@
       "url": "https://github.com/emoose/re4_tweaks",
       "image": "/uploads/biohazard-4/re4-tweaks.jpg",
       "file": "",
-      "category": ""
+      "category": "",
+      "settings": [
+        {
+          "name": "Display",
+          "value": "Vulkan, SmallerHUD, Smaller Action Prompts. OverrideLaserColor is optional."
+        },
+        {
+          "name": "Gameplay",
+          "value": "AshleyJPCameraAngles, RifleScreenShake."
+        },
+        {
+          "name": "Misc",
+          "value": "SkipIntroLogos, SkipMenuFades, ViolenceLevelOverride \"2\"."
+        }
+      ],
+      "comment": "Then hit Save, bottom left."
     },
     {
       "name": "Perfect System Reshade",
@@ -94,27 +109,6 @@
       "title": "Reshade",
       "icon": "eye",
       "text": "To use Depth Buffer (Ambient Occlusion, Depth of Field), turn off Anti-Aliasing and motion blur in the game menu.",
-      "link": "",
-      "url": ""
-    },
-    {
-      "title": "re4_tweaks, Display",
-      "icon": "monitor",
-      "text": "Vulkan, SmallerHUD, Smaller Action Prompts. OverrideLaserColor is optional.",
-      "link": "",
-      "url": ""
-    },
-    {
-      "title": "re4_tweaks, Gameplay",
-      "icon": "gamepad",
-      "text": "AshleyJPCameraAngles, RifleScreenShake.",
-      "link": "",
-      "url": ""
-    },
-    {
-      "title": "re4_tweaks, Misc",
-      "icon": "gear",
-      "text": "SkipIntroLogos, SkipMenuFades, ViolenceLevelOverride \"2\". Then hit Save, bottom left.",
       "link": "",
       "url": ""
     }

@@ -85,6 +85,16 @@ content:
             description: "Opcional. Separa un grupo con su propio título"
             type: reference
             options: { collection: categories, value: "{basename}", label: "{fields.name}", search: fields.name }
+          - name: settings
+            label: Ajustes recomendados
+            description: "Opcional. Agrega el botón Settings al mod. Cada renglón es una sección u opción del mod y lo que hay que poner"
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: "{name}" }
+            fields:
+              - { name: name, label: Sección u opción, type: string, description: "Corto. Ejemplo: Display" }
+              - { name: value, label: Valor, type: text, description: "Ejemplo: Vulkan, SmallerHUD" }
+          - { name: comment, label: Comentario, type: text, description: "Opcional. Aparece debajo de los ajustes, o solo si no hay ajustes" }
           - { name: image, label: Imagen propia, type: image, description: "Opcional. Vacía: se busca sola en la página del mod" }
           - { name: file, label: Archivo propio, type: file, options: { media: files }, description: "Opcional. Para compartir un archivo tuyo, como un preset. Solo se usa si no hay enlace" }
       - name: optional
@@ -102,6 +112,16 @@ content:
             description: "Título del grupo donde aparece"
             type: reference
             options: { collection: categories, value: "{basename}", label: "{fields.name}", search: fields.name }
+          - name: settings
+            label: Ajustes recomendados
+            description: "Opcional. Agrega el botón Settings al mod. Cada renglón es una sección u opción del mod y lo que hay que poner"
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: "{name}" }
+            fields:
+              - { name: name, label: Sección u opción, type: string, description: "Corto. Ejemplo: Display" }
+              - { name: value, label: Valor, type: text, description: "Ejemplo: Vulkan, SmallerHUD" }
+          - { name: comment, label: Comentario, type: text, description: "Opcional. Aparece debajo de los ajustes, o solo si no hay ajustes" }
           - { name: image, label: Imagen propia, type: image, description: "Opcional. Vacía: se busca sola en la página del mod" }
           - { name: file, label: Archivo propio, type: file, options: { media: files }, description: "Opcional. Para compartir un archivo tuyo, como un preset. Solo se usa si no hay enlace" }
       - name: notes

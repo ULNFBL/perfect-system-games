@@ -6,6 +6,7 @@ import site from '../generated/site.json';
 import Icon from './Icon.astro';
 import Heading from './Heading.astro';
 import ModName from './ModName.astro';
+import Settings from './Settings.astro';
 
 const { slug } = Astro.props;
 const all = site.series as any[];
@@ -37,7 +38,7 @@ const vars = [
   caps && '--caps:uppercase',
   body && `--text:${quote(body)}`,
 ].filter(Boolean).join(';');
-const tab = (s: any) => s.look.font && `font-family:${quote(s.look.font)};font-weight:${s.look.weight || 700};padding-top:0;${s.look.size ? `font-size:${Math.round(16 * s.look.size / 100)}px;` : ''}${s.look.caps ? 'text-transform:uppercase' : ''}`;
+const tab = (s: any) => s.look.font && `font-family:${quote(s.look.font)};font-weight:${s.look.weight || 700};padding-top:0;${s.look.size ? `font-size:${s.look.size / 100}rem;` : ''}${s.look.caps ? 'text-transform:uppercase' : ''}`;
 ---
 <!doctype html>
 <html lang="en">
@@ -87,26 +88,28 @@ const tab = (s: any) => s.look.font && `font-family:${quote(s.look.font)};font-w
   <div class="body">
     {game.essentials.length > 0 && <section>
       <Heading>Essentials</Heading>
-      {game.essentials.map((group: any) => <div class="group">
+      {game.essentials.map((group: any, a: number) => <div class="group">
         {group.name && <h3><Icon name={group.icon} size={15} />{group.name}</h3>}
         <div class="cards">
-          {group.items.map((m: any) => <article class:list={['card', !m.url && 'off']}>
+          {group.items.map((m: any, b: number) => <article class:list={['card', !m.url && 'off']}>
             <div class="frame">
               {m.image ? <div class="art"><img src={m.image.src} width={m.image.w} height={m.image.h} alt="" loading="lazy"><img src={m.image.src} width={m.image.w} height={m.image.h} alt="" loading="lazy"></div> : <div class="blank"><Icon name="download" size={44} /></div>}
               <div class:list={['caption', m.image && 'over']}><h4><ModName mod={m} /></h4><p>{m.text}</p></div>
             </div>
+            <Settings mod={m} id={`e${a}-${b}`} />
           </article>)}
         </div>
       </div>)}
     </section>}
     {game.optional.length > 0 && <section>
       <Heading>Optional</Heading>
-      {game.optional.map((group: any) => <div class="group tight">
+      {game.optional.map((group: any, a: number) => <div class="group tight">
         {group.name && <h3><Icon name={group.icon} size={15} />{group.name}</h3>}
         <div class="rows">
-          {group.items.map((m: any) => <article class:list={['row', !m.url && 'off']}>
+          {group.items.map((m: any, b: number) => <article class:list={['row', !m.url && 'off']}>
             <span class="thumb">{m.image ? <img src={m.image.src} width={m.image.w} height={m.image.h} alt="" loading="lazy"> : <Icon name={group.icon} size={20} />}</span>
             <div><h4><ModName mod={m} /></h4><p>{m.text}</p></div>
+            <Settings mod={m} id={`o${a}-${b}`} />
           </article>)}
         </div>
       </div>)}
@@ -146,6 +149,31 @@ const tab = (s: any) => s.look.font && `font-family:${quote(s.look.font)};font-w
   series.addEventListener('scroll', fade, { passive: true });
   new ResizeObserver(fade).observe(series);
   arrows.forEach((b) => b.addEventListener('click', () => rail.scrollBy({ left: Number(b.dataset.slide) * rail.clientWidth * 0.7, behavior: calm.matches ? 'auto' : 'smooth' })));
+  // The popover points at its button without covering the mod: above, beside, or above after a short scroll
+  const wide = matchMedia('(min-width:641px)');
+  const place = (pop: HTMLElement) => {
+    const button = document.querySelector<HTMLElement>(`[popovertarget="${pop.id}"]`)!;
+    pop.removeAttribute('data-side');
+    pop.style.cssText = '';
+    if (!wide.matches) return;
+    const b = button.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight, gap = 12, edge = 12;
+    const vw = document.documentElement.clientWidth, middle = b.left + b.width / 2;
+    let side = 'above';
+    if (b.top - gap - h < edge) {
+      if (b.right + gap + w <= vw - edge) side = 'beside';
+      else if (button.closest('.row') && b.bottom + gap + h <= innerHeight - edge) side = 'below';
+    }
+    const x = side === 'beside' ? b.right + gap : Math.min(Math.max(edge, middle - w / 2), vw - edge - w);
+    const y = side === 'above' ? b.top - gap - h : side === 'below' ? b.bottom + gap : Math.max(edge, Math.min(b.top - 18, innerHeight - edge - h));
+    pop.dataset.side = side;
+    pop.style.left = `${x + scrollX}px`;
+    pop.style.top = `${y + scrollY}px`;
+    pop.style.setProperty('--at', `${side === 'beside' ? b.top + b.height / 2 - y : middle - x}px`);
+    if (y < edge) scrollBy({ top: y - edge, behavior: calm.matches ? 'auto' : 'smooth' });
+  };
+  const pops = [...document.querySelectorAll<HTMLElement>('.pop')];
+  pops.forEach((p) => p.addEventListener('beforetoggle', (e) => { if ((e as ToggleEvent).newState === 'open') requestAnimationFrame(() => { place(p); p.focus({ preventScroll: true }); }); }));
+  addEventListener('resize', () => pops.filter((p) => p.matches(':popover-open')).forEach(place));
   rail.addEventListener('scroll', check, { passive: true });
   new ResizeObserver(check).observe(rail);
 </script>
