@@ -14,8 +14,8 @@ const all = site.series as any[];
 const link = (s: any, g: any) => `/${s.slug}/${g.slug}/`;
 const ratio = (l: any) => l.w / l.h;
 // Logos weigh the same to the eye whatever their shape
-const size = (l: any) => { const h = Math.min(32, 116 / ratio(l), Math.sqrt(2500 / ratio(l))); return { width: Math.round(h * ratio(l)), height: Math.round(h) }; };
-const mark = (s: any) => { const l = s.logo, w = s.logoWidth || Math.min(ratio(l) > 2 ? 28 : 36, 150 / ratio(l)) * ratio(l); return { width: Math.round(w), height: Math.round(w / ratio(l)) }; };
+const size = (l: any) => { const h = Math.min(26, 92 / ratio(l), Math.sqrt(1600 / ratio(l))); return { width: Math.round(h * ratio(l)), height: Math.round(h) }; };
+const mark = (s: any) => { const l = s.logo, w = s.logoWidth || Math.min(ratio(l) > 2 ? 22 : 28, 116 / ratio(l)) * ratio(l); return { width: Math.round(w), height: Math.round(w / ratio(l)) }; };
 const canonical = Astro.site && new URL(path, Astro.site).href;
 ---
 <!doctype html>
@@ -46,7 +46,7 @@ const canonical = Astro.site && new URL(path, Astro.site).href;
   </div>
   {series && <div class="games">
     <nav class="rail strip" aria-label="Games"><div>
-      {series.guide && <a class="to-guide" href={`/${series.slug}/`} aria-current={!game ? 'page' : undefined}><Icon name="map" size={18} /><span>Guide</span></a>}
+      {series.guide && <a class="to-guide" href={`/${series.slug}/`} aria-current={!game ? 'page' : undefined}><Icon name="map" size={16} /><span>Guide</span></a>}
       {series.games.map((g: any) => (
         <a href={link(series, g)} aria-label={g.title} aria-current={g === game ? 'page' : undefined}>
           {g.bar ? <img src={g.bar.off} alt="" {...size(g.bar)}> : <span>{g.title}</span>}

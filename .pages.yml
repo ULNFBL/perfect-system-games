@@ -37,7 +37,7 @@ components:
             - { value: "600", label: Seminegrita }
             - { value: "700", label: Negrita }
             - { value: "900", label: Extra negrita }
-      - { name: head, label: "Tamaño de Essentials, Optional y demás secciones (px)", type: number, description: "El original del estilo Resident Evil es **46** (en celular se reduce solo, a 34). El de Limpio es 17 (22 en celular). Vacío usa el original" }
+      - { name: head, label: "Tamaño de Essentials, Optional y demás secciones (px)", type: number, description: "El original del estilo Resident Evil es **46** (en celular se reduce solo, a 34). El de Limpio es 24 (22 en celular). Vacío usa el original" }
       - { name: size, label: Tamaño de los nombres de los mods (%), type: number, description: "El original es **100**. Las letras angostas suelen verse mejor con 120 o 130. Si dejas vacío el campo de arriba, también cambia las secciones" }
       - name: caps
         label: Mayúsculas

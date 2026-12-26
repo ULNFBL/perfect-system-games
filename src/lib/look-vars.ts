@@ -8,7 +8,7 @@ export const lookVars = ({ font, weight, size, head, caps, body }: any, style: s
     !font && weight && `--weight:${weight};--title:${weight}`,
     size && `--scale:${size / 100}`,
     // On a phone the big titles shrink and the small ones grow. The scale is undone: this size is final.
-    head && `--h2-pc:${head / 16 / ((size || 100) / 100)}rem;--h2-phone:${(head * (style === 'typewriter' ? 34 / 46 : 22 / 17)) / 16 / ((size || 100) / 100)}rem`,
+    head && `--h2-pc:${head / 16 / ((size || 100) / 100)}rem;--h2-phone:${(head * (style === 'typewriter' ? 34 / 46 : 22 / 24)) / 16 / ((size || 100) / 100)}rem`,
     caps && '--caps:uppercase',
     body && `--text:${quote(body)}`,
   ].filter(Boolean).join(';');
