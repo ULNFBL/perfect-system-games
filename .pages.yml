@@ -4,7 +4,7 @@ media:
     label: Imágenes
     input: public/uploads
     output: /uploads
-    extensions: [jpg, jpeg, png, webp, avif, gif]
+    extensions: [jpg, jpeg, png, webp, avif, gif, svg]
     rename: safe
   - name: files
     label: Archivos
@@ -142,8 +142,19 @@ content:
           - { name: url, label: Enlace, type: string }
           - { name: link, label: Texto del enlace, type: string }
       - { name: hero, label: Imagen ancha propia, type: image, description: "Opcional. Reemplaza la de Steam. Medida ideal: 1920x620" }
-      - { name: logo, label: Logo propio, type: image, description: "Opcional. PNG con fondo transparente. Reemplaza el de Steam" }
+      - { name: logo, label: Logo propio, type: image, description: "Opcional. SVG o PNG con fondo transparente. Reemplaza el de Steam" }
       - { name: cover, label: Portada propia, type: image, description: "Opcional. No se muestra, solo sirve para elegir los colores" }
+      - name: logoTone
+        label: Color del logo
+        description: "Opcional. Vacío: el que diga la saga"
+        type: select
+        options:
+          placeholder: El de la saga
+          values:
+            - { value: original, label: "Original" }
+            - { value: invert, label: "Invertido (negro a blanco)" }
+            - { value: gray, label: "Grises (conserva los detalles)" }
+            - { value: white, label: "Blanco liso (para logos de un solo color)" }
       - { name: logoWidth, label: Ancho del logo, type: number, description: "Opcional, en pixeles. Vacío: automático" }
       - name: colors
         label: Colores propios
@@ -174,7 +185,29 @@ content:
           values:
             - { value: clean, label: "Limpio (como Sonic)" }
             - { value: typewriter, label: "Máquina de escribir (como Resident Evil)" }
-      - { name: logo, label: Logo, type: image, description: "Opcional. PNG o WebP con fondo transparente. Reemplaza el nombre en la barra de arriba" }
+      - { name: logo, label: Logo, type: image, description: "Opcional. SVG, PNG o WebP con fondo transparente. Reemplaza el nombre en la barra de arriba" }
+      - name: logoTone
+        label: Color del logo de la saga
+        description: "Opcional"
+        type: select
+        options:
+          placeholder: Original
+          values:
+            - { value: original, label: "Original" }
+            - { value: invert, label: "Invertido (negro a blanco)" }
+            - { value: gray, label: "Grises (conserva los detalles)" }
+            - { value: white, label: "Blanco liso (para logos de un solo color)" }
+      - name: gamesTone
+        label: Color de los logos de los juegos
+        description: "Opcional. Se aplica a todos los juegos de esta saga"
+        type: select
+        options:
+          placeholder: Original
+          values:
+            - { value: original, label: "Original" }
+            - { value: invert, label: "Invertido (negro a blanco)" }
+            - { value: gray, label: "Grises (conserva los detalles)" }
+            - { value: white, label: "Blanco liso (para logos de un solo color)" }
       - { name: logoWidth, label: Ancho del logo, type: number, description: "Opcional, en pixeles. Vacío: automático" }
       - { name: look, label: Tipografía, component: look, description: "Se aplica a todos los juegos de la saga" }
 

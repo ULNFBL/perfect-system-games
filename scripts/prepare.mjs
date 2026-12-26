@@ -47,6 +47,23 @@ async function save(data, options, quality = 82) {
   } catch (e) { warn(`picture skipped: ${e.message}`); return null; }
 }
 
+// Vector logos stay sharp at any size. Heavy ones are turned into a large picture instead.
+async function saveLogo(data, options) {
+  const head = data ? data.subarray(0, 3000).toString('utf8') : '';
+  if (!/<svg[\s>]/i.test(head)) return save(data, options, 90);
+  try {
+    const { width, height } = await sharp(data).metadata();
+    if (data.length <= 100000) {
+      const name = createHash('sha1').update(data).digest('hex').slice(0, 14) + '.svg';
+      writeFileSync(join(OUT, name), data);
+      return { src: `/img/${name}`, w: width, h: height };
+    }
+    const density = Math.min(2400, Math.max(72, Math.round((72 * 1200) / width)));
+    return save(await sharp(data, { density }).png().toBuffer(), options, 90);
+  } catch (e) { warn(`logo skipped: ${e.message}`); return null; }
+}
+const tone = (v) => (['gray', 'white', 'invert', 'original'].includes(v) ? v : '');
+
 const categories = Object.fromEntries(readAll('categories').map((c) => [c.slug, c]));
 
 async function mods(items, size) {
@@ -91,7 +108,7 @@ for (const g of readAll('games').sort(byOrder)) {
   const own = g.colors || {};
   games.push({
     slug: g.slug, title: text(g.title), series: text(g.series), version: text(g.version), intro: text(g.intro),
-    hero: await save(hero, { width: 1920 }), logo: await save(logo, { width: 760, height: 420, fit: 'inside' }, 90),
+    hero: await save(hero, { width: 1920 }), logo: await saveLogo(logo, { width: 760, height: 420, fit: 'inside' }), tone: tone(g.logoTone),
     logoWidth: Number(g.logoWidth) || 0, look: g.look,
     colors: { ground: hexColor(own.ground) || auto.ground, tile: hexColor(own.tile) || auto.tile, accent: hexColor(own.accent) || auto.accent },
     essentials: await mods(g.essentials, { width: 640, height: 390, fit: 'cover' }),
@@ -104,6 +121,7 @@ for (const g of readAll('games').sort(byOrder)) {
 async function seriesLogo(src) {
   let data = await load(text(src));
   if (!data) return null;
+  if (/<svg[\s>]/i.test(data.subarray(0, 3000).toString('utf8'))) return saveLogo(data, { width: 600, height: 160, fit: 'inside' });
   try { if ((await sharp(data).metadata()).hasAlpha) data = await sharp(data).trim().png().toBuffer(); } catch { /* keep the original */ }
   return save(data, { width: 600, height: 160, fit: 'inside' }, 90);
 }
@@ -115,6 +133,8 @@ for (const s of series) {
   const own = readAll('series').find((x) => x.slug === s.slug);
   s.logo = await seriesLogo(own.logo);
   s.logoWidth = Number(own.logoWidth) || 0;
+  s.tone = tone(own.logoTone);
+  for (const g of s.games) g.tone ||= tone(own.gamesTone);
 }
 // What a game leaves empty comes from its series
 for (const s of series) for (const g of s.games) g.look = look(g.look, s.look);
