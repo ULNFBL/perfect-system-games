@@ -4,13 +4,13 @@ html{background:#0a0a0a;color-scheme:dark}
 body{
   overflow-wrap:anywhere;
   --side:40px;--text:'Inter Variable',sans-serif;--scale:1;--caps:none;--ink:#fff;--display:'Inter Variable',sans-serif;--weight:700;--title:550;--track:-.01em;--dim:#ffffffb8;
-  --edge:1px;--edge-color:#ffffff2e;--h2:17px;--row:13px;--radius:14px;--small:7px;--arrow:var(--accent);--plate-ink:#fff;--plate-arrow:var(--accent);
+  --edge:1px;--edge-color:#ffffff2e;--h2:17px;--row:13px;--radius:14px;--small:7px;--arrow:var(--accent);--plate-ink:#fff;
   margin:0;min-height:100vh;overflow-x:hidden;background-color:var(--ground);color:var(--ink);
   font:400 14px/1.5 var(--text);font-optical-sizing:auto;font-synthesis-weight:none;-webkit-font-smoothing:antialiased;
 }
 body.typewriter{
   --ink:#eaeae2;--display:'Special Elite',monospace;--weight:400;--title:400;--track:0;--dim:#eaeae2c2;
-  --edge:2px;--edge-color:#8d8c86;--h2:21px;--row:14px;--radius:0px;--small:0px;--arrow:#f0525f;--plate-ink:#0d0d0c;--plate-arrow:#a30d1b;
+  --edge:2px;--edge-color:#8d8c86;--h2:21px;--row:14px;--radius:0px;--small:0px;--arrow:#f0525f;--plate-ink:#0d0d0c;
   background-image:url(/texture/asphalt.webp);background-size:1080px;
 }
 h1,h2,h3,h4,p{margin:0}
@@ -21,7 +21,6 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
 button{padding:0;border:0;color:inherit;font:inherit;cursor:pointer}
 :focus-visible{outline:2px solid currentColor;outline-offset:-2px}
 [hidden]{display:none!important}
-.keep{white-space:nowrap}
 .go{display:inline-block;vertical-align:-1px;color:var(--arrow)}
 
 /* Logo tones. The black halo of a logo disappears on the dark bars. */
@@ -85,7 +84,7 @@ h4{font-family:var(--display);font-weight:var(--title);letter-spacing:var(--trac
 .art{position:absolute;inset:0;transform-origin:50% 0;transition:transform .5s cubic-bezier(.23,1,.32,1)}
 .art img{width:100%;height:72%;object-fit:cover}
 .art img+img{transform:scaleY(-1)}
-.card:hover .art{transform:scale(1.04)}
+.card:has(a):hover .art{transform:scale(1.04)}
 .blank{position:absolute;inset:0 0 38%;display:flex;align-items:center;justify-content:center;color:var(--accent)}
 .caption{position:relative;margin-top:auto;padding:44px 12px 12px;display:flex;flex-direction:column;align-items:flex-start}
 .over::before,.over::after{content:"";position:absolute;z-index:-1;inset:0 -1px -1px}
@@ -93,14 +92,19 @@ h4{font-family:var(--display);font-weight:var(--title);letter-spacing:var(--trac
 .over::before{-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);-webkit-mask-image:linear-gradient(transparent,#000 46px);mask-image:linear-gradient(transparent,#000 46px)}
 .over::after{background:linear-gradient(transparent,#0000009e 46px,#000000b8)}
 .caption h4{font-size:calc(15px*var(--scale));line-height:1.2;color:var(--plate-ink)}
-.caption .go{color:var(--plate-arrow)}
-.clean .over .go{color:#fff}
 .caption p{min-height:32px;margin-top:3px;font-size:13px;line-height:16px;font-weight:500;color:var(--dim)}
+
+/* The whole box is the link. The one in a card grows upwards from the caption and the frame cuts it. */
+.card a::after,.row a::after{content:"";position:absolute;inset:0}
+.card a::after{top:-999px}
+.card a:focus-visible,.row a:focus-visible{outline:none}
+body .card:has(a:focus-visible),body .row:has(a:focus-visible){outline:2px solid #fff;outline-offset:2px}
+.card:has(a):hover h4 a,.row:has(a):hover h4 a{text-decoration:underline;text-underline-offset:3px}
 
 /* Optional */
 .rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:7px 14px}
 .row{position:relative;display:flex;align-items:center;gap:11px;padding:6px;border-radius:var(--small);background-color:var(--tile)}
-.row:hover{background-color:#ffffff14}
+.row:has(a):hover{background-color:#ffffff14}
 .row>div{min-width:0}
 .row h4{margin:1px 0;font-size:calc(var(--row)*var(--scale));line-height:1.15}
 .row p{font-size:12px;line-height:15px;color:var(--dim)}
@@ -128,7 +132,7 @@ h4{font-family:var(--display);font-weight:var(--title);letter-spacing:var(--trac
 .typewriter .caption h4{margin:0 0 1px -4px;padding:6px 11px 3px 8px;background:url(/texture/paper.webp) 0 0/100% 100% no-repeat}
 .typewriter .rows{gap:3px 26px}
 .typewriter .row{background-color:transparent}
-.typewriter .row:hover{background-color:#ffffff14}
+.typewriter .row:has(a):hover{background-color:#ffffff14}
 .typewriter .row::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:7px;background:url(/texture/lh.webp) 30% 50%/1400px 7px repeat-x;opacity:.4;pointer-events:none}
 .typewriter .extra{background:transparent}
 
