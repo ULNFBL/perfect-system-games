@@ -2,6 +2,6 @@
   "name": "Devil May Cry",
   "order": 3,
   "style": "clean",
-  "logo": "/uploads/devil-may-cry-logo.png",
-  "look": {}
+  "look": {},
+  "border": {}
 }
