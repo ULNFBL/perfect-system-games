@@ -75,28 +75,39 @@ content:
     format: json
     fields:
       - { name: title, label: Título, type: string }
-      - { name: tagline, label: Frase de abajo, type: text }
-      - { name: text, label: Texto, type: text, description: "Deja un renglón vacío entre párrafos. **Así** va en negritas" }
-      - { name: signature, label: Firma, type: string }
+      - { name: tagline, label: Frase de abajo, type: text, description: "**Así** va en negritas y *así* en cursiva" }
+      - { name: button, label: Botón, type: string }
+      - { name: gamesTitle, label: "Juegos: título", type: string }
+      - { name: gamesText, label: "Juegos: texto", type: text }
       - name: lists
         label: Qué es cada lista
+        description: "La primera se ve con imágenes grandes; las demás, en filas"
         type: object
         list:
           collapsible: { collapsed: true, summary: "{title}" }
         fields:
           - { name: title, label: Título, type: string }
           - { name: text, label: Texto, type: text }
-          - name: icon
-            label: Ícono
-            type: select
-            options:
-              values:
-                - { value: star, label: "Estrella" }
-                - { value: puzzle, label: "Pieza" }
-                - { value: info, label: "Información" }
-                - { value: gift, label: "Regalo" }
+          - name: mods
+            label: Mods de ejemplo
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: "{name}" }
+            fields:
+              - { name: name, label: Nombre, type: string }
+              - { name: text, label: Descripción, type: string }
+              - { name: image, label: Imagen, type: image }
       - { name: beforeTitle, label: Título de los requisitos, type: string }
       - { name: before, label: Requisitos, component: topic }
+      - { name: questionsTitle, label: Título de las preguntas, type: string }
+      - name: questions
+        label: Preguntas
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: "{title}" }
+        fields:
+          - { name: title, label: Pregunta, type: string }
+          - { name: text, label: Respuesta, type: text, description: "Deja un renglón vacío entre párrafos. **Así** va en negritas y *así* en cursiva. Para una lista, empieza cada renglón con - o con 1." }
       - { name: footer, label: Aviso al pie de todas las páginas, type: text }
 
   - name: guides

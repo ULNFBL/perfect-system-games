@@ -1,7 +1,7 @@
 ---
-// Paragraphs are separated by an empty line. **Bold** marks what matters, and lines that begin with "- " or "1. " make a list.
-const { text } = Astro.props;
-const safe = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+// Paragraphs are separated by an empty line. **Bold** marks what matters, *slanted* sets a name apart, and lines that begin with "- " or "1. " make a list.
+const { text, inline } = Astro.props;
+const safe = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(\S(?:.*?\S)?)\*/g, '<em>$1</em>');
 const html = String(text || '').split(/\n\s*\n/).filter((b) => b.trim()).map((b) => {
   const lines = b.trim().split('\n');
   for (const [mark, tag] of [[/^- /, 'ul'], [/^\d+\. /, 'ol']] as [RegExp, string][])
@@ -9,4 +9,4 @@ const html = String(text || '').split(/\n\s*\n/).filter((b) => b.trim()).map((b)
   return `<p>${lines.map(safe).join('<br>')}</p>`;
 }).join('');
 ---
-<div class="prose" set:html={html} />
+{inline ? <Fragment set:html={safe(String(text || ''))} /> : <div class="prose" set:html={html} />}

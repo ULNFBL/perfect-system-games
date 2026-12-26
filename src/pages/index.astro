@@ -1,35 +1,116 @@
 ---
 import site from '../generated/site.json';
 import Shell from '../components/Shell.astro';
-import Heading from '../components/Heading.astro';
 import Icon from '../components/Icon.astro';
 import Prose from '../components/Prose.astro';
-import Topics from '../components/Topics.astro';
-import Cover from '../components/Cover.astro';
 const about = site.about as any, all = site.series as any[];
-const covers = all.flatMap((s) => s.games).filter((g: any) => g.cover);
-const wall = covers.length ? Array.from({ length: 24 }, (_, i) => covers[(i * 5 + Math.floor(i / covers.length)) % covers.length]) : [];
+const shelf = all.flatMap((s) => s.games.filter((g: any) => g.cover).map((g: any) => ({ ...g, s, href: `/${s.slug}/${g.slug}/` })));
+const plain = about.tagline.replace(/\*/g, '');
 ---
-<Shell title="Perfect System" description={about.tagline} path="/" style="clean" vars="--ground:#0c0c0e;--tile:#1c1c1f;--accent:#e6b319">
-  <section class="welcome">
-    <div class="wall" aria-hidden="true"><div>{wall.map((g: any) => <img src={g.cover.src} width="200" height="300" alt="">)}</div></div>
-    <div class="about">
+<Shell title="Perfect System" description={plain} path="/" style="clean" vars="--ground:#0c0c0e;--tile:#1f1f23;--accent:#e6b319">
+  <div class="landing">
+    <section class="intro">
       <h1>{about.title}</h1>
-      {about.tagline && <p>{about.tagline}</p>}
-    </div>
-  </section>
-  <div class="body home">
-    <section class="story"><Heading>About</Heading><div class="columns"><Prose text={about.text} />{about.signature && <p class="signature">{about.signature}</p>}</div></section>
-    {about.lists.length > 0 && <section><div class="kinds">{about.lists.map((x: any) => <article><h3>{x.icon && <Icon name={x.icon} size={18} />}{x.title}</h3><Prose text={x.text} /></article>)}</div></section>}
-    <section><Heading>Games</Heading>
-      <div class="library">{all.map((s) => <section class="set-of" style={`--count:${s.games.length + (s.guide ? 1 : 0)}`}>
-        <h3>{s.name}</h3>
-        <div class="shelf">
-          {s.guide && <a class="cover guide-card" href={`/${s.slug}/`}><span class="face"><Icon name="map" size={34} /></span><span class="under"><b>Guide</b></span></a>}
-          {s.games.map((g: any) => <Cover item={{ title: g.title, image: g.cover, href: `/${s.slug}/${g.slug}/` }} />)}
-        </div>
-      </section>)}</div>
+      <Prose text={about.tagline} />
+      {about.button && <a class="pill" href="#games">{about.button}</a>}
     </section>
-    {about.before.items.length > 0 && <section><Heading>{about.before.title}</Heading><Topics items={about.before.items} /></section>}
+
+    {shelf.length > 0 && <section class="alt" id="games">
+      {about.gamesTitle && <h2>{about.gamesTitle}</h2>}
+      <Prose text={about.gamesText} />
+      {all.length > 1 && <div class="filter" role="group" aria-label="Series">
+        <button type="button" aria-pressed="true" data-series="">All</button>
+        {all.map((s) => <button type="button" aria-pressed="false" data-series={s.slug}>{s.name}</button>)}
+      </div>}
+      <ul class="covers" tabindex="-1">
+        {shelf.map((g) => <li data-of={g.s.slug}><a href={g.href}>
+          <img src={g.cover.src} srcset={g.coverLarge ? `${g.cover.src} ${g.cover.w}w, ${g.coverLarge.src} ${g.coverLarge.w}w` : undefined} sizes="(max-width:640px) 220px, 282px" width="282" height="423" alt="" loading="lazy" draggable="false">
+          <b>{g.title}</b><span>{g.s.name}</span>
+        </a></li>)}
+      </ul>
+      <div class="steps">
+        <button type="button" data-go="-1" aria-label="Previous games"><Icon name="left" size={20} /></button>
+        <button type="button" data-go="1" aria-label="Next games"><Icon name="right" size={20} /></button>
+        <button type="button" data-play aria-label="Play"><Icon name="play" size={20} class="play" /><Icon name="pause" size={20} class="pause" /></button>
+      </div>
+    </section>}
+
+    {about.lists.length > 0 && <section>
+      <div class="pair">
+        {about.lists.map((x: any, i: number) => <article class:list={['kind', i > 0 && 'small']}>
+          <h2 class="minor">{x.title}</h2>
+          <Prose text={x.text} />
+          {x.mods.length > 0 && <ul>{x.mods.map((m: any) => <li>
+            {m.image && <img src={m.image.src} width={m.image.w} height={m.image.h} alt="" loading="lazy">}
+            <div><b>{m.name}</b><span>{m.text}</span></div>
+          </li>)}</ul>}
+        </article>)}
+      </div>
+    </section>}
+
+    {about.before.items.length > 0 && <section class="alt">
+      <h2>{about.before.title}</h2>
+      <div class="needs">
+        {about.before.items.map((x: any) => <article>
+          {x.image && <img src={x.image.src} width={x.image.w} height={x.image.h} alt="" loading="lazy">}
+          <h3 class="minor">{x.title}</h3>
+          <Prose text={x.text} />
+          {x.links.length > 0 && <p class="links">{x.links.map((l: any) => <a href={l.url} target="_blank" rel="noopener">{l.name}&nbsp;<Icon name="up" size={11} class="go" /></a>)}</p>}
+        </article>)}
+      </div>
+    </section>}
+
+    {about.questions.length > 0 && <section>
+      <h2>{about.questionsTitle}</h2>
+      <div class="asks">
+        {about.questions.map((q: any, i: number) => <details open={i === 0}>
+          <summary><h3><Prose text={q.title} inline /></h3><Icon name="down" size={22} /></summary>
+          <Prose text={q.text} />
+        </details>)}
+      </div>
+    </section>}
   </div>
 </Shell>
+<script>
+  const shelf = document.querySelector<HTMLElement>('.covers');
+  if (shelf) {
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    const tabs = [...document.querySelectorAll<HTMLButtonElement>('[data-series]')];
+    const items = [...shelf.querySelectorAll<HTMLElement>('[data-of]')];
+    const [back, next] = document.querySelectorAll<HTMLButtonElement>('[data-go]');
+    const play = document.querySelector<HTMLButtonElement>('[data-play]')!;
+    const steps = back.parentElement!;
+    const end = () => shelf.scrollWidth - shelf.clientWidth;
+    const step = () => (items.find((x) => !x.hidden)?.offsetWidth ?? 282) + 18;
+    const slide = (by: number) => {
+      const left = by > 0 && shelf.scrollLeft > end() - 4 ? 0 : shelf.scrollLeft + by * step();
+      shelf.scrollTo({ left, behavior: calm.matches ? 'auto' : 'smooth' });
+    };
+    // It moves by itself only while nobody is using it, it can be seen, and motion is welcome
+    let on = !calm.matches, busy = false, seen = false;
+    const show = () => { play.classList.toggle('on', on); play.setAttribute('aria-label', on ? 'Pause' : 'Play'); };
+    const fit = () => { steps.hidden = end() < 4; };
+    setInterval(() => { if (on && !busy && seen && !document.hidden && end() > 4) slide(1); }, 3500);
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; }, { threshold: 0.4 }).observe(shelf);
+    shelf.addEventListener('pointerenter', () => { busy = true; });
+    shelf.addEventListener('pointerleave', () => { busy = false; });
+    shelf.addEventListener('focusin', () => { busy = true; });
+    shelf.addEventListener('focusout', () => { busy = false; });
+    // Once a person moves it by hand, it stays where they left it
+    const stop = () => { on = false; show(); };
+    shelf.addEventListener('touchstart', stop, { passive: true });
+    shelf.addEventListener('wheel', (e) => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) stop(); }, { passive: true });
+    back.addEventListener('click', () => { stop(); slide(-1); });
+    next.addEventListener('click', () => { stop(); slide(1); });
+    play.addEventListener('click', () => { on = !on; show(); if (on) slide(1); });
+    calm.addEventListener('change', () => { if (calm.matches) stop(); });
+    tabs.forEach((b) => b.addEventListener('click', () => {
+      tabs.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      items.forEach((x) => { x.hidden = !!b.dataset.series && x.dataset.of !== b.dataset.series; });
+      shelf.scrollTo({ left: 0 });
+      fit();
+    }));
+    new ResizeObserver(fit).observe(shelf);
+    show(); fit();
+  }
+</script>

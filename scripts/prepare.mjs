@@ -172,7 +172,7 @@ for (const g of readAll('games').sort(byOrder)) {
   const own = g.colors || {};
   games.push({
     slug: g.slug, title: text(g.title), series: text(g.series), version: text(g.version), intro: text(g.intro),
-    cover: await save(cover, { width: 400, height: 600, fit: 'cover' }),
+    cover: await save(cover, { width: 400, height: 600, fit: 'cover' }), coverLarge: await save(cover, { width: 600, height: 900, fit: 'cover' }),
     hero: await save(hero, { width: 1920 }), logo: await saveLogo(logo, { width: 760, height: 420, fit: 'inside' }), tone: tone(g.logoTone), bar: null, raw: logo,
     logoWidth: Number(g.logoWidth) || 0, look: g.look, border: g.border,
     colors: { ground: hexColor(own.ground) || auto.ground, tile: hexColor(own.tile) || auto.tile, accent: hexColor(own.accent) || auto.accent },
@@ -214,8 +214,11 @@ const sections = (v) => Promise.all(list(v).map(async (x) => ({
 let aboutFile = {};
 try { aboutFile = JSON.parse(readFileSync('content/about.json', 'utf8')); } catch (e) { warn(`about.json could not be read: ${e.message}`); }
 const about = {
-  title: text(aboutFile.title) || 'Perfect System', tagline: text(aboutFile.tagline), text: text(aboutFile.text), signature: text(aboutFile.signature), footer: text(aboutFile.footer),
-  lists: await sections(aboutFile.lists), before: { title: text(aboutFile.beforeTitle) || 'Before you start', items: await sections(aboutFile.before) },
+  title: text(aboutFile.title) || 'Perfect System', tagline: text(aboutFile.tagline), button: text(aboutFile.button), gamesTitle: text(aboutFile.gamesTitle), gamesText: text(aboutFile.gamesText), footer: text(aboutFile.footer),
+  lists: await Promise.all(list(aboutFile.lists).map(async (x) => ({ title: text(x.title), text: text(x.text),
+    mods: await Promise.all(list(x.mods).map(async (m) => ({ name: text(m.name), text: text(m.text), image: await save(await load(text(m.image)), { width: 900 }) }))) }))),
+  questionsTitle: text(aboutFile.questionsTitle), questions: list(aboutFile.questions).map((q) => ({ title: text(q.title), text: text(q.text) })).filter((q) => q.title),
+  before: { title: text(aboutFile.beforeTitle) || 'Before you start', items: await sections(aboutFile.before) },
 };
 for (const s of series) {
   const g = guideFiles.find((x) => text(x.series) === s.slug && x.draft !== true);
