@@ -350,6 +350,9 @@ footer{padding:22px var(--side) 34px;font-size:.8125rem;line-height:1.125rem;col
   .pop dl>div{padding:12px 0}
   .pop p{padding-top:12px}
   html:has(.pop:popover-open){overflow:hidden}
+  /* A tap outside only closes the sheet */
+  html:has(.pop:popover-open) body{pointer-events:none}
+  .pop{pointer-events:auto}
 }
 @media (prefers-reduced-motion:reduce){.art{transition:none}@view-transition{navigation:none}}
 @media (max-width:1000px){
