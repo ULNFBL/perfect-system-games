@@ -5,6 +5,272 @@
   "version": "PC, 2004 version",
   "intro": "Pariah695's picks, sorted the Perfect System way.",
   "steam": "71250",
+  "essentials": [
+    {
+      "name": "Mod Manager",
+      "url": "https://sadxmodinstaller.unreliable.network/",
+      "text": "Installs the mod manager and a base set of mods. Start here.",
+      "category": "",
+      "image": "/uploads/sonic-adventure/topbanner.jpg",
+      "file": ""
+    },
+    {
+      "name": "HD FMVs",
+      "url": "https://gamebanana.com/mods/49951",
+      "text": "The prerendered videos, upscaled with AI to full 1080p.",
+      "category": "",
+      "image": "/uploads/sonic-adventure/hd-fmvs.jpg",
+      "file": ""
+    },
+    {
+      "name": "Better Cutscenes",
+      "url": "https://gamebanana.com/mods/470664",
+      "text": "Fixes pauses, timing, lip sync and movement in the story scenes.",
+      "category": "",
+      "image": "/uploads/sonic-adventure/better-cutscenes.jpg",
+      "file": ""
+    },
+    {
+      "name": "Cutscene Fix",
+      "url": "https://gamebanana.com/mods/9537",
+      "text": "Amy and Gamma's flashbacks are no longer stretched in 16:9.",
+      "category": "",
+      "image": "/uploads/sonic-adventure/cutscene-fix.jpg",
+      "file": ""
+    },
+    {
+      "name": "Retranslation",
+      "url": "https://gamebanana.com/mods/609741",
+      "text": "New subtitles, translated from the original Japanese script.",
+      "category": "for-the-japanese-voices",
+      "image": "/uploads/sonic-adventure/retranslation.jpg",
+      "file": ""
+    },
+    {
+      "name": "Eggman NPCs",
+      "url": "https://gamebanana.com/mods/309946",
+      "text": "Townsfolk say Eggman in place of Robotnik.",
+      "category": "for-the-japanese-voices",
+      "image": "/uploads/sonic-adventure/eggman-npcs.jpg",
+      "file": ""
+    },
+    {
+      "name": "Extra Subtitles",
+      "url": "https://gamebanana.com/mods/499212",
+      "text": "Adds text to the voice lines that never had any.",
+      "category": "for-the-japanese-voices",
+      "image": "/uploads/sonic-adventure/extra-subtitles.jpg",
+      "file": ""
+    }
+  ],
+  "optional": [
+    {
+      "name": "Better Movesets",
+      "url": "https://gamebanana.com/mods/49973",
+      "text": "New moves and upgrades for Sonic, Tails, Knuckles and Amy.",
+      "category": "gameplay-tweaks",
+      "image": "/uploads/sonic-adventure/better-movesets.jpg",
+      "file": ""
+    },
+    {
+      "name": "Better Tails AI",
+      "url": "https://gamebanana.com/mods/49943",
+      "text": "Tails follows you almost everywhere and keeps up.",
+      "category": "gameplay-tweaks",
+      "image": "/uploads/sonic-adventure/better-tails-ai.jpg",
+      "file": ""
+    },
+    {
+      "name": "Fast Chaos 4",
+      "url": "https://gamebanana.com/mods/342912",
+      "text": "Cuts the health of the slowest boss in the game.",
+      "category": "gameplay-tweaks",
+      "image": "/uploads/sonic-adventure/fast-chaos-4.jpg",
+      "file": ""
+    },
+    {
+      "name": "Sky Chase Skip",
+      "url": "https://gamebanana.com/mods/49988",
+      "text": "One button and the shooter section is over.",
+      "category": "gameplay-tweaks",
+      "image": "/uploads/sonic-adventure/sky-chase-skip.jpg",
+      "file": ""
+    },
+    {
+      "name": "Faster Amy",
+      "url": "https://gamebanana.com/mods/648378",
+      "text": "More speed, without breaking her jump.",
+      "category": "gameplay-tweaks",
+      "image": "/uploads/sonic-adventure/faster-amy.jpg",
+      "file": ""
+    },
+    {
+      "name": "Amy Final Egg Redux",
+      "url": "https://gamebanana.com/mods/676415",
+      "text": "No more waiting for elevators in her last stage.",
+      "category": "gameplay-tweaks",
+      "image": "/uploads/sonic-adventure/amy-final-egg-redux.jpg",
+      "file": ""
+    },
+    {
+      "name": "No Fishing",
+      "url": "https://gamebanana.com/mods/49993",
+      "text": "Big grabs Froggy with his bare hands.",
+      "category": "gameplay-tweaks",
+      "image": "/uploads/sonic-adventure/no-fishing.jpg",
+      "file": ""
+    },
+    {
+      "name": "Edit Gamma Timers",
+      "url": "https://gamebanana.com/mods/49994",
+      "text": "Choose the starting time of each Gamma stage.",
+      "category": "gameplay-tweaks",
+      "image": "/uploads/sonic-adventure/edit-gamma-timers.jpg",
+      "file": ""
+    },
+    {
+      "name": "Physics Swap",
+      "url": "https://gamebanana.com/mods/49920",
+      "text": "Give any character the physics of another.",
+      "category": "gameplay-tweaks",
+      "image": "/uploads/sonic-adventure/physics-swap.jpg",
+      "file": ""
+    },
+    {
+      "name": "Hint Disabler",
+      "url": "https://gamebanana.com/mods/364693",
+      "text": "Turns off Tikal and the hint monitors.",
+      "category": "gameplay-tweaks",
+      "image": "/uploads/sonic-adventure/hint-disabler.jpg",
+      "file": ""
+    },
+    {
+      "name": "Quick Restart",
+      "url": "https://gamebanana.com/mods/321856",
+      "text": "Restarts the whole stage, as in Adventure 2.",
+      "category": "gameplay-tweaks",
+      "image": "/uploads/sonic-adventure/quick-restart.jpg",
+      "file": ""
+    },
+    {
+      "name": "Emblem Challenge",
+      "url": "https://gamebanana.com/mods/322761",
+      "text": "Hidden emblems to find in place of the ABC missions.",
+      "category": "gameplay-tweaks",
+      "image": "/uploads/sonic-adventure/emblem-challenge.jpg",
+      "file": ""
+    },
+    {
+      "name": "Modern Life System",
+      "url": "https://gamebanana.com/mods/289502",
+      "text": "Infinite lives, no counter.",
+      "category": "gameplay-tweaks",
+      "image": "/uploads/sonic-adventure/modern-life-system.jpg",
+      "file": ""
+    },
+    {
+      "name": "No Jungle Maze",
+      "url": "https://gamebanana.com/mods/149557",
+      "text": "Removes the trees from the Mystic Ruins jungle.",
+      "category": "gameplay-tweaks",
+      "image": "/uploads/sonic-adventure/no-jungle-maze.jpg",
+      "file": ""
+    },
+    {
+      "name": "Chao Editor",
+      "url": "https://gamebanana.com/tools/6874",
+      "text": "Edit your Chao while the game is running.",
+      "category": "gameplay-tweaks",
+      "image": "/uploads/sonic-adventure/chao-editor.jpg",
+      "file": ""
+    },
+    {
+      "name": "Fixes, Adds & Beta Restores",
+      "url": "https://gamebanana.com/mods/49976",
+      "text": "Restores cut content and fixes a long list of bugs.",
+      "category": "customization",
+      "image": "/uploads/sonic-adventure/fixes-adds-beta-restores.jpg",
+      "file": ""
+    },
+    {
+      "name": "DX Animation Fixes",
+      "url": "https://gamebanana.com/mods/607505",
+      "text": "Cleaner gameplay animations for the DX models.",
+      "category": "customization",
+      "image": "/uploads/sonic-adventure/dx-animation-fixes.jpg",
+      "file": ""
+    },
+    {
+      "name": "Disable Upgrade Models",
+      "url": "https://gamebanana.com/mods/49928",
+      "text": "Hides the upgrades the characters wear.",
+      "category": "customization",
+      "image": "/uploads/sonic-adventure/disable-upgrade-models.jpg",
+      "file": ""
+    },
+    {
+      "name": "No Super Question Mark",
+      "url": "https://gamebanana.com/mods/313900",
+      "text": "Shows the real model on the character select screen.",
+      "category": "customization",
+      "image": "/uploads/sonic-adventure/no-super-question-mark.jpg",
+      "file": ""
+    },
+    {
+      "name": "Autodemo Windy Valley",
+      "url": "https://gamebanana.com/mods/149547",
+      "text": "The beta version of the stage, playable.",
+      "category": "bonus",
+      "image": "/uploads/sonic-adventure/autodemo-windy-valley.jpg",
+      "file": ""
+    },
+    {
+      "name": "Classic Characters",
+      "url": "https://gamebanana.com/mods/707189",
+      "text": "Character models based on the 1998 beta.",
+      "category": "bonus",
+      "image": "/uploads/sonic-adventure/classic-characters.jpg",
+      "file": ""
+    },
+    {
+      "name": "Multiplayer",
+      "url": "https://gamebanana.com/mods/460975",
+      "text": "Split screen for up to four players.",
+      "category": "bonus",
+      "image": "/uploads/sonic-adventure/multiplayer.jpg",
+      "file": ""
+    }
+  ],
+  "notes": [
+    {
+      "title": "Source",
+      "text": "These recommendations come from Pariah695's spreadsheet.",
+      "icon": "link",
+      "url": "https://docs.google.com/spreadsheets/d/1Uk5U8jY_RPZF9m_gmPfSOfCngAOSAxy393dsQVPoOyQ/edit?gid=0#gid=0",
+      "link": "Open the spreadsheet"
+    },
+    {
+      "title": "Load order",
+      "text": "Mod order matters. Pariah shares a screenshot of the full load order, from March 2024.",
+      "icon": "list",
+      "url": "https://i.imgur.com/JXNLiLM.png",
+      "link": "See the load order"
+    },
+    {
+      "title": "Compatibility",
+      "text": "No Jungle Maze is not compatible with the Dreamcast version of Mystic Ruins.",
+      "icon": "warning",
+      "url": "",
+      "link": ""
+    },
+    {
+      "title": "Japanese voices",
+      "text": "Retranslation and Eggman NPCs are meant to be used with the Japanese voices.",
+      "icon": "microphone",
+      "url": "",
+      "link": ""
+    }
+  ],
   "hero": "/uploads/sonic-adventure/hero.jpg",
   "logo": "/uploads/sonic-adventure/logo.png",
   "cover": "/uploads/sonic-adventure/cover.jpg",
@@ -14,270 +280,7 @@
     "tile": "",
     "accent": ""
   },
-  "essentials": [
-    {
-      "name": "Mod Manager",
-      "text": "Installs the mod manager and a base set of mods. Start here.",
-      "url": "https://sadxmodinstaller.unreliable.network/",
-      "image": "",
-      "file": "",
-      "category": ""
-    },
-    {
-      "name": "HD FMVs",
-      "text": "The prerendered videos, upscaled with AI to full 1080p.",
-      "url": "https://gamebanana.com/mods/49951",
-      "image": "/uploads/sonic-adventure/hd-fmvs.jpg",
-      "file": "",
-      "category": ""
-    },
-    {
-      "name": "Better Cutscenes",
-      "text": "Fixes pauses, timing, lip sync and movement in the story scenes.",
-      "url": "https://gamebanana.com/mods/470664",
-      "image": "/uploads/sonic-adventure/better-cutscenes.jpg",
-      "file": "",
-      "category": ""
-    },
-    {
-      "name": "Cutscene Fix",
-      "text": "Amy and Gamma's flashbacks are no longer stretched in 16:9.",
-      "url": "https://gamebanana.com/mods/9537",
-      "image": "/uploads/sonic-adventure/cutscene-fix.jpg",
-      "file": "",
-      "category": ""
-    },
-    {
-      "name": "Retranslation",
-      "text": "New subtitles, translated from the original Japanese script.",
-      "url": "https://gamebanana.com/mods/609741",
-      "image": "/uploads/sonic-adventure/retranslation.jpg",
-      "file": "",
-      "category": "for-the-japanese-voices"
-    },
-    {
-      "name": "Eggman NPCs",
-      "text": "Townsfolk say Eggman in place of Robotnik.",
-      "url": "https://gamebanana.com/mods/309946",
-      "image": "/uploads/sonic-adventure/eggman-npcs.jpg",
-      "file": "",
-      "category": "for-the-japanese-voices"
-    },
-    {
-      "name": "Extra Subtitles",
-      "text": "Adds text to the voice lines that never had any.",
-      "url": "https://gamebanana.com/mods/499212",
-      "image": "/uploads/sonic-adventure/extra-subtitles.jpg",
-      "file": "",
-      "category": "for-the-japanese-voices"
-    }
-  ],
-  "optional": [
-    {
-      "name": "Better Movesets",
-      "text": "New moves and upgrades for Sonic, Tails, Knuckles and Amy.",
-      "url": "https://gamebanana.com/mods/49973",
-      "image": "/uploads/sonic-adventure/better-movesets.jpg",
-      "file": "",
-      "category": "gameplay-tweaks"
-    },
-    {
-      "name": "Better Tails AI",
-      "text": "Tails follows you almost everywhere and keeps up.",
-      "url": "https://gamebanana.com/mods/49943",
-      "image": "/uploads/sonic-adventure/better-tails-ai.jpg",
-      "file": "",
-      "category": "gameplay-tweaks"
-    },
-    {
-      "name": "Fast Chaos 4",
-      "text": "Cuts the health of the slowest boss in the game.",
-      "url": "https://gamebanana.com/mods/342912",
-      "image": "/uploads/sonic-adventure/fast-chaos-4.jpg",
-      "file": "",
-      "category": "gameplay-tweaks"
-    },
-    {
-      "name": "Sky Chase Skip",
-      "text": "One button and the shooter section is over.",
-      "url": "https://gamebanana.com/mods/49988",
-      "image": "/uploads/sonic-adventure/sky-chase-skip.jpg",
-      "file": "",
-      "category": "gameplay-tweaks"
-    },
-    {
-      "name": "Faster Amy",
-      "text": "More speed, without breaking her jump.",
-      "url": "https://gamebanana.com/mods/648378",
-      "image": "/uploads/sonic-adventure/faster-amy.jpg",
-      "file": "",
-      "category": "gameplay-tweaks"
-    },
-    {
-      "name": "Amy Final Egg Redux",
-      "text": "No more waiting for elevators in her last stage.",
-      "url": "https://gamebanana.com/mods/676415",
-      "image": "/uploads/sonic-adventure/amy-final-egg-redux.jpg",
-      "file": "",
-      "category": "gameplay-tweaks"
-    },
-    {
-      "name": "No Fishing",
-      "text": "Big grabs Froggy with his bare hands.",
-      "url": "https://gamebanana.com/mods/49993",
-      "image": "/uploads/sonic-adventure/no-fishing.jpg",
-      "file": "",
-      "category": "gameplay-tweaks"
-    },
-    {
-      "name": "Edit Gamma Timers",
-      "text": "Choose the starting time of each Gamma stage.",
-      "url": "https://gamebanana.com/mods/49994",
-      "image": "/uploads/sonic-adventure/edit-gamma-timers.jpg",
-      "file": "",
-      "category": "gameplay-tweaks"
-    },
-    {
-      "name": "Physics Swap",
-      "text": "Give any character the physics of another.",
-      "url": "https://gamebanana.com/mods/49920",
-      "image": "/uploads/sonic-adventure/physics-swap.jpg",
-      "file": "",
-      "category": "gameplay-tweaks"
-    },
-    {
-      "name": "Hint Disabler",
-      "text": "Turns off Tikal and the hint monitors.",
-      "url": "https://gamebanana.com/mods/364693",
-      "image": "/uploads/sonic-adventure/hint-disabler.jpg",
-      "file": "",
-      "category": "gameplay-tweaks"
-    },
-    {
-      "name": "Quick Restart",
-      "text": "Restarts the whole stage, as in Adventure 2.",
-      "url": "https://gamebanana.com/mods/321856",
-      "image": "/uploads/sonic-adventure/quick-restart.jpg",
-      "file": "",
-      "category": "gameplay-tweaks"
-    },
-    {
-      "name": "Emblem Challenge",
-      "text": "Hidden emblems to find in place of the ABC missions.",
-      "url": "https://gamebanana.com/mods/322761",
-      "image": "/uploads/sonic-adventure/emblem-challenge.jpg",
-      "file": "",
-      "category": "gameplay-tweaks"
-    },
-    {
-      "name": "Modern Life System",
-      "text": "Infinite lives, no counter.",
-      "url": "https://gamebanana.com/mods/289502",
-      "image": "/uploads/sonic-adventure/modern-life-system.jpg",
-      "file": "",
-      "category": "gameplay-tweaks"
-    },
-    {
-      "name": "No Jungle Maze",
-      "text": "Removes the trees from the Mystic Ruins jungle.",
-      "url": "https://gamebanana.com/mods/149557",
-      "image": "/uploads/sonic-adventure/no-jungle-maze.jpg",
-      "file": "",
-      "category": "gameplay-tweaks"
-    },
-    {
-      "name": "Chao Editor",
-      "text": "Edit your Chao while the game is running.",
-      "url": "https://gamebanana.com/tools/6874",
-      "image": "/uploads/sonic-adventure/chao-editor.jpg",
-      "file": "",
-      "category": "gameplay-tweaks"
-    },
-    {
-      "name": "Fixes, Adds & Beta Restores",
-      "text": "Restores cut content and fixes a long list of bugs.",
-      "url": "https://gamebanana.com/mods/49976",
-      "image": "/uploads/sonic-adventure/fixes-adds-beta-restores.jpg",
-      "file": "",
-      "category": "customization"
-    },
-    {
-      "name": "DX Animation Fixes",
-      "text": "Cleaner gameplay animations for the DX models.",
-      "url": "https://gamebanana.com/mods/607505",
-      "image": "/uploads/sonic-adventure/dx-animation-fixes.jpg",
-      "file": "",
-      "category": "customization"
-    },
-    {
-      "name": "Disable Upgrade Models",
-      "text": "Hides the upgrades the characters wear.",
-      "url": "https://gamebanana.com/mods/49928",
-      "image": "/uploads/sonic-adventure/disable-upgrade-models.jpg",
-      "file": "",
-      "category": "customization"
-    },
-    {
-      "name": "No Super Question Mark",
-      "text": "Shows the real model on the character select screen.",
-      "url": "https://gamebanana.com/mods/313900",
-      "image": "/uploads/sonic-adventure/no-super-question-mark.jpg",
-      "file": "",
-      "category": "customization"
-    },
-    {
-      "name": "Autodemo Windy Valley",
-      "text": "The beta version of the stage, playable.",
-      "url": "https://gamebanana.com/mods/149547",
-      "image": "/uploads/sonic-adventure/autodemo-windy-valley.jpg",
-      "file": "",
-      "category": "bonus"
-    },
-    {
-      "name": "Classic Characters",
-      "text": "Character models based on the 1998 beta.",
-      "url": "https://gamebanana.com/mods/707189",
-      "image": "/uploads/sonic-adventure/classic-characters.jpg",
-      "file": "",
-      "category": "bonus"
-    },
-    {
-      "name": "Multiplayer",
-      "text": "Split screen for up to four players.",
-      "url": "https://gamebanana.com/mods/460975",
-      "image": "/uploads/sonic-adventure/multiplayer.jpg",
-      "file": "",
-      "category": "bonus"
-    }
-  ],
-  "notes": [
-    {
-      "title": "Source",
-      "icon": "link",
-      "text": "These recommendations come from Pariah695's spreadsheet.",
-      "link": "Open the spreadsheet",
-      "url": "https://docs.google.com/spreadsheets/d/1Uk5U8jY_RPZF9m_gmPfSOfCngAOSAxy393dsQVPoOyQ/edit?gid=0#gid=0"
-    },
-    {
-      "title": "Load order",
-      "icon": "list",
-      "text": "Mod order matters. Pariah shares a screenshot of the full load order, from March 2024.",
-      "link": "See the load order",
-      "url": "https://i.imgur.com/JXNLiLM.png"
-    },
-    {
-      "title": "Compatibility",
-      "icon": "warning",
-      "text": "No Jungle Maze is not compatible with the Dreamcast version of Mystic Ruins.",
-      "link": "",
-      "url": ""
-    },
-    {
-      "title": "Japanese voices",
-      "icon": "microphone",
-      "text": "Retranslation and Eggman NPCs are meant to be used with the Japanese voices.",
-      "link": "",
-      "url": ""
-    }
-  ]
+  "look": {},
+  "border": {},
+  "draft": false
 }
