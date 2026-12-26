@@ -41,7 +41,7 @@ const canonical = Astro.site && new URL(path, Astro.site).href;
     <a class="brand" href="/">Perfect System</a>
     <nav class="series strip" aria-label="Series">
       <a href="/" aria-current={path === '/' ? 'page' : undefined}>About</a>
-      {all.map((s) => <a class={s.style} style={tab(s) || undefined} href={s.guide ? `/${s.slug}/` : link(s, s.games[0])} aria-current={s === series ? 'true' : undefined}>{s.logo ? <span class={s.tone}><img src={s.logo.src} alt={s.name} {...mark(s)}></span> : s.name}</a>)}
+      {all.map((s) => <a style={tab(s) || undefined} href={s.guide ? `/${s.slug}/` : link(s, s.games[0])} aria-current={s === series ? 'true' : undefined}>{s.logo ? <span class={s.tone}><img src={s.logo.src} alt={s.name} {...mark(s)}></span> : s.name}</a>)}
     </nav>
   </div>
   {series && <div class="games">

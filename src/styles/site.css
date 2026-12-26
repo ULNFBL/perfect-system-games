@@ -50,7 +50,6 @@ header{position:sticky;z-index:20;top:0;color:#fff;background:#0a0a0ab3;-webkit-
 .strip a[aria-current]{color:#fff;background:#ffffff26}
 .strip a:active{background:#ffffff33}
 .strip a:focus-visible{outline:2px solid #fff;outline-offset:-2px}
-.series a.typewriter{font-family:'Special Elite',monospace;font-weight:400;padding-top:3px}
 .series img{opacity:.68;filter:grayscale(1)}
 .series a:hover img,.series a[aria-current] img{opacity:1;filter:none}
 .games{position:relative;height:var(--bar);padding:0 calc(var(--side) - 16px)}
