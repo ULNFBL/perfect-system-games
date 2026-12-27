@@ -3,7 +3,7 @@ html{background:#0a0a0a;color-scheme:dark}
 @view-transition{navigation:auto}
 body{
   overflow-wrap:anywhere;
-  --side:max(40px,calc((100vw - 1600px)/2),env(safe-area-inset-left),env(safe-area-inset-right));--bar:44px;--text:'Inter Variable',sans-serif;--scale:1;--caps:none;--ink:#fff;--display:'Inter Variable',sans-serif;--weight:700;--title:550;--track:-.01em;--dim:#ffffffb8;
+  --side:max(40px,calc((100vw - 1600px)/2),env(safe-area-inset-left),env(safe-area-inset-right));--bar:44px;--text:'Inter Variable',sans-serif;--scale:1;--caps:none;--ink:#fff;--display:'Inter Variable',sans-serif;--weight:700;--title:700;--track:-.01em;--dim:#ffffffb8;
   --edge:0px;--edge-color:transparent;--h2:var(--h2-pc,1.5rem);--row:1.0625rem;--radius:14px;--small:7px;--arrow:var(--accent);--plate-ink:#fff;
   margin:0;min-height:100vh;overflow-x:clip;background-color:var(--ground);color:var(--ink);
   font:400 .875rem/1.5 var(--text);font-optical-sizing:auto;font-synthesis:none;-webkit-font-smoothing:antialiased;
