@@ -6,9 +6,7 @@
   "steamLanguage": "japanese",
   "look": {
     "font": "Special Elite",
-    "weight": "400",
-    "head": 46,
-    "size": 100
+    "weight": "400"
   },
   "border": {
     "width": 1.5

@@ -7,6 +7,7 @@ import sharp from 'sharp';
 import { gameColors } from '../src/lib/color.mjs';
 import { download, findImage } from '../src/lib/remote.mjs';
 import { fontLink, look } from '../src/lib/fonts.mjs';
+import { clean } from '../src/lib/sizes.mjs';
 
 const OUT = 'public/img';
 rmSync(OUT, { recursive: true, force: true });
@@ -272,5 +273,7 @@ for (const s of series) {
     end: { text: text(g.endText), image: await save(await load(text(g.endImage)), { width: 700 }) },
   };
 }
-writeFileSync('src/generated/site.json', JSON.stringify({ about, series, fonts }, null, 1));
+let sizes = {};
+try { if (existsSync('content/sizes.json')) sizes = clean(JSON.parse(readFileSync('content/sizes.json', 'utf8'))); } catch (e) { warn(`sizes.json could not be read: ${e.message}`); }
+writeFileSync('src/generated/site.json', JSON.stringify({ about, series, fonts, sizes }, null, 1));
 console.log(`Ready: ${games.length} games, ${readdirSync(OUT).length} pictures`);

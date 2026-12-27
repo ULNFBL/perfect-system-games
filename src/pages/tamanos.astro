@@ -1,0 +1,233 @@
+---
+// A private helper to try letter sizes on the real pages. It changes nothing by itself: it is not linked, and what is typed stays in this browser.
+import '@fontsource-variable/inter/opsz.css';
+import site from '../generated/site.json';
+import { sizes } from '../lib/sizes.mjs';
+const saved = (site as any).sizes;
+---
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Tamaños de letra | Perfect System</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Tamaños de letra</h1>
+    <p>Cambia un número y míralo al momento en la página. Nada se guarda en la web hasta que me mandes los cambios.</p>
+  </header>
+  <div class="table">
+    <div class="cols" aria-hidden="true"><span></span><span>PC</span><span>Celular</span><span></span></div>
+    {sizes.map((g) => <section>
+      <h2>{g.group}</h2>
+      {g.items.map((x: any) => <div class="row" data-id={x.id}>
+        <button type="button" class="name" title="Mostrar en la página">{x.label}{x.note && <small>{x.note}</small>}</button>
+        {['pc', 'phone'].map((d) => x[d] ? <span class="num" data-d={d}>
+          <button type="button" data-by="-1" aria-label="Menos" tabindex="-1">−</button><input type="number" min="8" max="300" step="1" inputmode="decimal" aria-label={`${x.label}, ${d === 'pc' ? 'PC' : 'celular'}`}><button type="button" data-by="1" aria-label="Más" tabindex="-1">+</button>
+        </span> : <span class="num none">—</span>)}
+        <button type="button" class="undo" aria-label={`Deshacer ${x.label}`} title="Deshacer" hidden><svg viewBox="0 0 256 256" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M224,128a96,96,0,0,1-94.71,96H128A95.38,95.38,0,0,1,62.1,197.8a8,8,0,0,1,11-11.63A80,80,0,1,0,71.43,71.39a3.07,3.07,0,0,1-.26.25L44.59,96H72a8,8,0,0,1,0,16H24a8,8,0,0,1-8-8V56a8,8,0,0,1,16,0V85.8L60.25,60A96,96,0,0,1,224,128Z"/></svg></button>
+      </div>)}
+    </section>)}
+  </div>
+  <footer>
+    <span id="count" role="status"></span>
+    <button type="button" id="reset">Deshacer todo</button>
+    <button type="button" id="copy" class="main">Copiar cambios</button>
+  </footer>
+</main>
+<aside>
+  <nav>
+    <div class="pick" id="pages">
+      <button type="button" data-url="/">About</button><button type="button" data-url="/resident-evil/">Guide</button><button type="button" data-url="/resident-evil/biohazard-4/">Biohazard 4</button><button type="button" data-url="/sonic/sonic-adventure/">Sonic</button><button type="button" data-url="/devil-may-cry/devil-may-cry-5/">DMC 5</button>
+    </div>
+    <div class="pick" id="devices"><button type="button" data-d="pc">PC</button><button type="button" data-d="phone">Celular</button></div>
+  </nav>
+  <div id="stage"><iframe title="Vista previa" src="/"></iframe></div>
+</aside>
+<script is:inline type="application/json" id="saved" set:html={JSON.stringify(saved)}></script>
+<script>
+  import { each, clean, css } from '../lib/sizes.mjs';
+  const $ = <T extends HTMLElement>(q: string) => document.querySelector<T>(q)!;
+  const saved = JSON.parse($('#saved').textContent!);
+  const KEY = 'perfect-system-sizes';
+  const items: any[] = each;
+  const base = (x: any, d: string) => saved[x.id]?.[d] ?? x[d];
+  let draft: any = {};
+  try { draft = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch {}
+  let device = 'pc', url = '/', wanted: any = null;
+  const frame = $<HTMLIFrameElement>('iframe'), stage = $('#stage');
+
+  // What is typed here on top of what the site already has
+  const all = () => {
+    const v: any = {};
+    for (const x of items) for (const d of ['pc', 'phone']) if (x[d]) (v[x.id] ||= {})[d] = draft[x.id]?.[d] ?? base(x, d);
+    return clean(v);
+  };
+  const changes = () => items.flatMap((x) => ['pc', 'phone'].filter((d) => x[d] && draft[x.id]?.[d] != null && draft[x.id][d] !== base(x, d)).map((d) => ({ x, d, v: draft[x.id][d], was: base(x, d) })));
+
+  const paint = () => {
+    const doc = frame.contentDocument;
+    if (!doc?.head) return;
+    doc.getElementById('sizes')?.remove();
+    let s = doc.getElementById('try');
+    if (!s) { s = doc.createElement('style'); s.id = 'try'; doc.head.append(s); }
+    s.textContent = css(all()) + '\n.shown-size{outline:2px solid #ffd60a!important;outline-offset:6px;border-radius:2px}';
+  };
+  const fit = () => {
+    const w = device === 'pc' ? 1440 : 390, W = stage.clientWidth, H = stage.clientHeight;
+    const k = device === 'pc' ? W / w : Math.min(1, H / 844, W / w);
+    frame.style.width = w + 'px';
+    frame.style.height = (device === 'pc' ? H / k : 844) + 'px';
+    frame.style.transform = `scale(${k})`;
+    frame.style.left = Math.max(0, (W - w * k) / 2) + 'px';
+  };
+  const fill = () => {
+    for (const x of items) {
+      const row = $(`[data-id="${x.id}"]`);
+      let touched = false;
+      for (const d of ['pc', 'phone']) {
+        const box = row.querySelector(`[data-d="${d}"]`), input = box?.querySelector('input');
+        if (!input) continue;
+        const v = draft[x.id]?.[d] ?? base(x, d), off = v !== base(x, d);
+        if (document.activeElement !== input) input.value = String(v);
+        box!.classList.toggle('changed', off);
+        touched ||= off;
+      }
+      row.querySelector<HTMLElement>('.undo')!.hidden = !touched;
+    }
+    const n = changes().length;
+    $('#count').textContent = n ? `${n} ${n === 1 ? 'cambio' : 'cambios'}` : 'Sin cambios';
+    for (const q of ['#copy', '#reset']) $<HTMLButtonElement>(q).disabled = !n;
+    document.querySelectorAll<HTMLElement>('#pages button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.url === url)));
+    document.querySelectorAll<HTMLElement>('#devices button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.d === device)));
+  };
+  const update = () => {
+    try { localStorage.setItem(KEY, JSON.stringify(draft)); } catch {}
+    paint(); fill();
+  };
+  // Takes the preview to the text and frames it for a moment
+  let timer = 0;
+  const show = (x: any) => {
+    const doc = frame.contentDocument;
+    if (!doc) return;
+    doc.querySelectorAll('.shown-size').forEach((e) => e.classList.remove('shown-size'));
+    let found = [...doc.querySelectorAll<HTMLElement>(x.show || x.on)].filter((e) => !e.closest('[aria-hidden=true]'));
+    if (x.id === 'notesText') { try { (found[0]?.closest('[popover]') as any)?.showPopover(); } catch {} }
+    const visible = found.filter((e) => e.getClientRects().length);
+    if (!visible.length) return;
+    visible.forEach((e) => e.classList.add('shown-size'));
+    if (!visible.some((e) => { const r = e.getBoundingClientRect(); return r.top > 60 && r.bottom < frame.clientHeight; })) visible[0].scrollIntoView({ block: 'center' });
+    clearTimeout(timer);
+    timer = window.setTimeout(() => visible.forEach((e) => e.classList.remove('shown-size')), 1400);
+  };
+  const go = (to: string, x: any = null) => {
+    wanted = x;
+    if (to === url) { if (x) show(x); fill(); return; }
+    url = to; frame.src = to; fill();
+  };
+  const look = (x: any, d?: string) => {
+    if (d && d !== device) { device = d; fit(); }
+    const here = ['brand', 'bar', 'footer'].includes(x.id) || (x.id === 'reTitles' && url === '/resident-evil/') || (['modText', 'groups', 'notesButton', 'notesText', 'gameText'].includes(x.id) && url.split('/').length > 3);
+    go(here ? url : x.url, x);
+  };
+  const set = (x: any, d: string, v: number) => {
+    if (!(v >= 8 && v <= 300)) return;
+    (draft[x.id] ||= {})[d] = v;
+    if (v === base(x, d)) delete draft[x.id][d];
+    if (!Object.keys(draft[x.id]).length) delete draft[x.id];
+    update();
+  };
+
+  frame.addEventListener('load', () => {
+    const path = frame.contentWindow?.location.pathname;
+    if (path) url = path;
+    paint(); fill();
+    if (wanted) { const x = wanted; wanted = null; frame.contentDocument!.fonts.ready.then(() => show(x)); }
+  });
+  for (const x of items) {
+    const row = $(`[data-id="${x.id}"]`);
+    row.querySelector('.name')!.addEventListener('click', () => look(x));
+    row.querySelector('.undo')!.addEventListener('click', () => { delete draft[x.id]; update(); });
+    row.querySelectorAll<HTMLElement>('.num[data-d]').forEach((box) => {
+      const d = box.dataset.d!, input = box.querySelector('input')!;
+      input.addEventListener('focus', () => { input.select(); look(x, d); });
+      input.addEventListener('input', () => set(x, d, parseFloat(input.value)));
+      input.addEventListener('blur', () => fill());
+      box.querySelectorAll<HTMLElement>('[data-by]').forEach((b) => b.addEventListener('click', () => {
+        const v = Math.min(300, Math.max(8, (draft[x.id]?.[d] ?? base(x, d)) + Number(b.dataset.by)));
+        input.value = String(v);
+        look(x, d); set(x, d, v);
+      }));
+    });
+  }
+  $('#pages').addEventListener('click', (e) => { const u = (e.target as HTMLElement).dataset.url; if (u) go(u); });
+  $('#devices').addEventListener('click', (e) => { const d = (e.target as HTMLElement).dataset.d; if (d) { device = d; fit(); fill(); } });
+  $('#reset').addEventListener('click', () => { draft = {}; update(); });
+  $('#copy').addEventListener('click', async () => {
+    const say = 'Aplica estos tamaños de letra en la web:\n' + changes().map(({ x, d, v, was }) => `- ${x.group} · ${x.label} · ${d === 'pc' ? 'PC' : 'Celular'}: ${v} (antes ${was}) [${x.id}.${d}]`).join('\n');
+    const b = $('#copy');
+    try { await navigator.clipboard.writeText(say); b.textContent = 'Copiado'; setTimeout(() => { b.textContent = 'Copiar cambios'; }, 1800); }
+    catch { prompt('Copia este texto:', say); }
+  });
+  new ResizeObserver(fit).observe(stage);
+  fit(); fill();
+  if (frame.contentDocument?.readyState === 'complete') paint();
+</script>
+<style is:global>
+  *{box-sizing:border-box}
+  html{color-scheme:dark}
+  body{margin:0;height:100vh;height:100dvh;display:grid;grid-template-columns:minmax(440px,480px) minmax(0,1fr);background:#0c0c0e;color:#fff;font:400 .9375rem/1.35 'Inter Variable',sans-serif;-webkit-font-smoothing:antialiased}
+  button{border:0;padding:0;background:none;color:inherit;font:inherit;cursor:pointer}
+  button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:1px}
+  main{display:flex;flex-direction:column;min-height:0;border-right:1px solid #ffffff1f}
+  main>header{padding:22px 24px 16px}
+  h1{margin:0;font-size:1.375rem;line-height:1.2;font-weight:700;letter-spacing:-.01em}
+  main>header p{margin:6px 0 0;color:#ffffffb8}
+  .table{flex:1;min-height:0;overflow-y:auto;padding:0 24px 24px;scrollbar-width:thin}
+  .cols,.row{display:grid;grid-template-columns:minmax(0,1fr) 100px 100px 28px;align-items:center;gap:8px}
+  .cols{position:sticky;top:0;z-index:1;padding:8px 0;background:#0c0c0e;font-size:.8125rem;font-weight:600;color:#ffffffb8;text-align:center}
+  h2{margin:18px 0 4px;font-size:1.0625rem;line-height:1.3;font-weight:600}
+  .row{min-height:48px;border-top:1px solid #ffffff17}
+  .name{padding:6px 0;text-align:left}
+  .name:hover{text-decoration:underline;text-underline-offset:3px}
+  .name small{display:block;font-size:.8125rem;color:#ffffff99}
+  .num{display:flex;align-items:center;height:34px;border-radius:9px;background:#ffffff17}
+  .num.none{justify-content:center;background:none;color:#ffffff80}
+  .num button{flex:none;width:28px;height:34px;color:#ffffffb8;font-size:1.0625rem}
+  .num button:hover{color:#fff}
+  .num input{flex:1;min-width:0;width:0;height:34px;padding:0;border:0;border-radius:4px;background:none;color:#fff;font:600 .9375rem/1 'Inter Variable',sans-serif;font-variant-numeric:tabular-nums;text-align:center;appearance:textfield;-moz-appearance:textfield}
+  .num input::-webkit-inner-spin-button{appearance:none;-webkit-appearance:none;margin:0}
+  .num.changed{background:#ffd60a;color:#000}
+  .num.changed :is(input,button){color:#000}
+  .undo{display:flex;align-items:center;justify-content:center;width:28px;height:34px;color:#ffffffb8}
+  .undo:hover{color:#fff}
+  .undo[hidden]{display:none}
+  main>footer{display:flex;align-items:center;gap:8px;padding:14px 24px;border-top:1px solid #ffffff1f}
+  #count{margin-right:auto;color:#ffffffb8}
+  main>footer button{height:38px;padding:0 16px;border-radius:19px;background:#ffffff1f;font-weight:600}
+  main>footer .main{background:#fff;color:#000}
+  main>footer button:disabled{opacity:.4;cursor:default}
+  aside{display:flex;flex-direction:column;min-width:0;min-height:0}
+  aside nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding:14px 18px}
+  .pick{display:flex;padding:3px;border-radius:10px;background:#ffffff17}
+  .pick button{height:32px;padding:0 13px;border-radius:7px;font-size:.875rem;font-weight:600;color:#ffffffb8;white-space:nowrap}
+  .pick button[aria-pressed=true]{background:#ffffff2e;color:#fff}
+  #stage{position:relative;flex:1;min-height:0;margin:0 18px 18px;overflow:hidden;border-radius:12px;background:#161618}
+  iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0;background:#000}
+  @media (max-width:900px){
+    body{height:auto;grid-template-columns:minmax(0,1fr)}
+    aside{position:sticky;top:0;z-index:2;order:-1;height:46vh;background:#0c0c0e}
+    .pick{overflow-x:auto}
+    #stage{margin:0 12px 10px}
+    aside nav{flex-wrap:nowrap;padding:10px 12px}
+    main{border:0}.table{overflow:visible;padding-inline:16px}main>header{padding-inline:16px}
+    .cols{position:static}.cols,.row{grid-template-columns:minmax(0,1fr) 92px 92px 24px;gap:6px}
+    main>footer{position:sticky;bottom:0;padding-inline:16px;background:#0c0c0e}
+  }
+</style>
+</body>
+</html>

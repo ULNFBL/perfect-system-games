@@ -37,7 +37,7 @@ components:
             - { value: "600", label: Seminegrita }
             - { value: "700", label: Negrita }
             - { value: "900", label: Extra negrita }
-      - { name: head, label: "Tamaño de Essentials, Optional y demás secciones (px)", type: number, description: "El original del estilo Resident Evil es **46** (en celular se reduce solo, a 34). El de Limpio es 24 (22 en celular). Vacío usa el original" }
+      - { name: head, label: "Tamaño de Essentials, Optional y demás secciones (px)", type: number, description: "Solo para esta saga; si lo llenas, manda sobre Tamaños de letra. El original del estilo Resident Evil es **46** (en celular se reduce solo, a 34). El de Limpio es 24 (22 en celular). Vacío usa el original" }
       - { name: size, label: Tamaño de los nombres de los mods (%), type: number, description: "El original es **100**. Las letras angostas suelen verse mejor con 120 o 130. Si dejas vacío el campo de arriba, también cambia las secciones" }
       - name: caps
         label: Mayúsculas
@@ -120,6 +120,175 @@ content:
           - { name: title, label: Pregunta, type: string }
           - { name: text, label: Respuesta, type: text, description: "Deja un renglón vacío entre párrafos. **Así** va en negritas y *así* en cursiva. Para una lista, empieza cada renglón con - o con 1." }
       - { name: footer, label: Aviso al pie de todas las páginas, type: text }
+
+  - name: sizes
+    label: Tamaños de letra
+    type: file
+    path: content/sizes.json
+    format: json
+    description: "En píxeles. Vacío usa el original. Para verlos en vivo mientras los cambias: [abrir la tabla](https://perfect-system-games.pages.dev/tamanos/)"
+    fields:
+      - name: coverTitle
+        label: "About · “Perfect System” de la portada"
+        type: object
+        fields:
+          - { name: pc, label: "PC (original: 176)", type: number }
+          - { name: phone, label: "Celular (original: 88)", type: number }
+      - name: lead
+        label: "About · Textos de introducción"
+        type: object
+        fields:
+          - { name: pc, label: "PC (original: 20)", type: number }
+          - { name: phone, label: "Celular (original: 18)", type: number }
+      - name: aboutTitles
+        label: "About · Títulos de sección"
+        type: object
+        fields:
+          - { name: pc, label: "PC (original: 72)", type: number }
+          - { name: phone, label: "Celular (original: 40)", type: number }
+      - name: aboutSubtitles
+        label: "About · Essentials, Optional y requisitos"
+        type: object
+        fields:
+          - { name: pc, label: "PC (original: 24)", type: number }
+          - { name: phone, label: "Celular (original: 21)", type: number }
+      - name: questions
+        label: "About · Preguntas"
+        type: object
+        fields:
+          - { name: pc, label: "PC (original: 24)", type: number }
+          - { name: phone, label: "Celular (original: 19)", type: number }
+      - name: aboutText
+        label: "About · Párrafos y nombres de mods"
+        type: object
+        fields:
+          - { name: pc, label: "PC (original: 17)", type: number }
+          - { name: phone, label: "Celular (original: 17)", type: number }
+      - name: aboutSmall
+        label: "About · Descripción de los mods"
+        type: object
+        fields:
+          - { name: pc, label: "PC (original: 15)", type: number }
+          - { name: phone, label: "Celular (original: 15)", type: number }
+      - name: guideName
+        label: "Guide de Resident Evil · “Perfect System” bajo el logo"
+        type: object
+        fields:
+          - { name: pc, label: "PC (original: 38)", type: number }
+          - { name: phone, label: "Celular (original: 22)", type: number }
+      - name: guideSubtitles
+        label: "Guide de Resident Evil · Subtítulo bajo cada título"
+        type: object
+        fields:
+          - { name: pc, label: "PC (original: 15)", type: number }
+          - { name: phone, label: "Celular (original: 15)", type: number }
+      - name: guideText
+        label: "Guide de Resident Evil · Párrafos, listas y nombres de juegos"
+        type: object
+        fields:
+          - { name: pc, label: "PC (original: 17)", type: number }
+          - { name: phone, label: "Celular (original: 17)", type: number }
+      - name: guideTags
+        label: "Guide de Resident Evil · Etiquetas (Start, Classics, Spin-offs)"
+        type: object
+        fields:
+          - { name: pc, label: "PC (original: 17)", type: number }
+          - { name: phone, label: "Celular (original: 17)", type: number }
+      - name: guideMap
+        label: "Guide de Resident Evil · Años y notas del mapa"
+        type: object
+        fields:
+          - { name: pc, label: "PC (original: 15)", type: number }
+          - { name: phone, label: "Celular (original: 15)", type: number }
+      - name: guideCaption
+        label: "Guide de Resident Evil · Pie de foto"
+        type: object
+        fields:
+          - { name: pc, label: "PC (original: 15)", type: number }
+          - { name: phone, label: "Celular (original: 15)", type: number }
+      - name: guideEnd
+        label: "Guide de Resident Evil · “See you next game.”"
+        type: object
+        fields:
+          - { name: pc, label: "PC (original: 38)", type: number }
+          - { name: phone, label: "Celular (original: 30)", type: number }
+      - name: reTitles
+        label: "Resident Evil · Essentials, Optional y títulos de la Guide"
+        type: object
+        fields:
+          - { name: pc, label: "PC (original: 46)", type: number }
+          - { name: phone, label: "Celular (original: 34)", type: number }
+      - name: reMods
+        label: "Resident Evil · Nombre de cada mod"
+        type: object
+        fields:
+          - { name: pc, label: "PC (original: 17)", type: number }
+          - { name: phone, label: "Celular (original: 17)", type: number }
+      - name: cleanTitles
+        label: "Sonic y Devil May Cry · Essentials y Optional"
+        type: object
+        fields:
+          - { name: pc, label: "PC (original: 24)", type: number }
+          - { name: phone, label: "Celular (original: 22)", type: number }
+      - name: cleanMods
+        label: "Sonic y Devil May Cry · Nombre de cada mod"
+        type: object
+        fields:
+          - { name: pc, label: "PC (original: 17)", type: number }
+          - { name: phone, label: "Celular (original: 17)", type: number }
+      - name: gameText
+        label: "Todos los juegos · Versión y descripción del juego"
+        type: object
+        fields:
+          - { name: pc, label: "PC (original: 17)", type: number }
+          - { name: phone, label: "Celular (original: 17)", type: number }
+      - name: modText
+        label: "Todos los juegos · Descripción de cada mod"
+        type: object
+        fields:
+          - { name: pc, label: "PC (original: 15)", type: number }
+          - { name: phone, label: "Celular (original: 15)", type: number }
+      - name: groups
+        label: "Todos los juegos · Grupos (Characters, Gameplay Tweaks)"
+        type: object
+        fields:
+          - { name: pc, label: "PC (original: 15)", type: number }
+          - { name: phone, label: "Celular (original: 15)", type: number }
+      - name: notesButton
+        label: "Todos los juegos · Botón Notes"
+        type: object
+        fields:
+          - { name: pc, label: "PC (original: 13)", type: number }
+          - { name: phone, label: "Celular (original: 13)", type: number }
+      - name: notesText
+        label: "Todos los juegos · Texto de las notas"
+        type: object
+        fields:
+          - { name: pc, label: "PC (original: 15)", type: number }
+          - { name: phone, label: "Celular (original: 15)", type: number }
+      - name: gameTitle
+        label: "Todos los juegos · Nombre del juego sin logo"
+        type: object
+        fields:
+          - { name: pc, label: "PC (original: 44)", type: number }
+          - { name: phone, label: "Celular (original: 44)", type: number }
+      - name: brand
+        label: "En todas las páginas · “Perfect System” de la barra"
+        type: object
+        fields:
+          - { name: pc, label: "PC (original: 18)", type: number }
+      - name: bar
+        label: "En todas las páginas · Opciones de la barra"
+        type: object
+        fields:
+          - { name: pc, label: "PC (original: 13)", type: number }
+          - { name: phone, label: "Celular (original: 14)", type: number }
+      - name: footer
+        label: "En todas las páginas · Aviso al pie"
+        type: object
+        fields:
+          - { name: pc, label: "PC (original: 13)", type: number }
+          - { name: phone, label: "Celular (original: 13)", type: number }
 
   - name: guides
     label: Guías de saga

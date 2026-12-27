@@ -8,6 +8,7 @@ import '@fontsource/instrument-serif/400-italic.css';
 import '../styles/site.css';
 import site from '../generated/site.json';
 import Icon from './Icon.astro';
+import { css } from '../lib/sizes.mjs';
 
 const { title, description, path, image, style, vars, own, series, game, clear } = Astro.props;
 const all = site.series as any[];
@@ -16,6 +17,7 @@ const ratio = (l: any) => l.w / l.h;
 // Logos weigh the same to the eye whatever their shape
 const size = (l: any) => { const h = Math.min(26, 92 / ratio(l), Math.sqrt(1600 / ratio(l))); return { width: Math.round(h * ratio(l)), height: Math.round(h) }; };
 const mark = (s: any) => { const l = s.logo, w = s.logoWidth || Math.min(ratio(l) > 2 ? 22 : 28, 116 / ratio(l)) * ratio(l); return { width: Math.round(w), height: Math.round(w / ratio(l)) }; };
+const sizes = css((site as any).sizes);
 const canonical = Astro.site && new URL(path, Astro.site).href;
 ---
 <!doctype html>
@@ -33,6 +35,7 @@ const canonical = Astro.site && new URL(path, Astro.site).href;
 <meta property="og:title" content={title}>
 <meta property="og:description" content={description}>
 {image && Astro.site && <meta property="og:image" content={new URL(image, Astro.site).href}>}
+{sizes && <style is:inline id="sizes" set:html={sizes}></style>}
 </head>
 <body class:list={[style, own && 'own-font']} style={vars}>
 <a class="skip" href="#content">Skip to content</a>
