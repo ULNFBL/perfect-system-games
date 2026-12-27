@@ -33,6 +33,10 @@ const saved = (site as any).sizes;
       </div>)}
     </section>)}
   </div>
+  <div id="out" hidden>
+    <div><span id="told" role="status"></span><button type="button" id="close">Cerrar</button></div>
+    <textarea id="text" readonly rows="6" aria-label="Cambios"></textarea>
+  </div>
   <footer>
     <span id="count" role="status"></span>
     <button type="button" id="reset">Deshacer todo</button>
@@ -106,6 +110,7 @@ const saved = (site as any).sizes;
     document.querySelectorAll<HTMLElement>('#devices button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.d === device)));
   };
   const update = () => {
+    $('#out').hidden = true;
     try { localStorage.setItem(KEY, JSON.stringify(draft)); } catch {}
     paint(); fill();
   };
@@ -167,11 +172,19 @@ const saved = (site as any).sizes;
   $('#pages').addEventListener('click', (e) => { const u = (e.target as HTMLElement).dataset.url; if (u) go(u); });
   $('#devices').addEventListener('click', (e) => { const d = (e.target as HTMLElement).dataset.d; if (d) { device = d; fit(); fill(); } });
   $('#reset').addEventListener('click', () => { draft = {}; update(); });
+  $('#close').addEventListener('click', () => { $('#out').hidden = true; });
   $('#copy').addEventListener('click', async () => {
     const say = 'Aplica estos tamaños de letra en la web:\n' + changes().map(({ x, d, v, was }) => `- ${x.group} · ${x.label} · ${d === 'pc' ? 'PC' : 'Celular'}: ${v} (antes ${was}) [${x.id}.${d}]`).join('\n');
-    const b = $('#copy');
-    try { await navigator.clipboard.writeText(say); b.textContent = 'Copiado'; setTimeout(() => { b.textContent = 'Copiar cambios'; }, 1800); }
-    catch { prompt('Copia este texto:', say); }
+    const b = $('#copy'), out = $<HTMLTextAreaElement>('#text');
+    out.value = say;
+    $('#out').hidden = false;
+    out.focus(); out.select();
+    // Some browsers refuse the first way, so there is a second one, and the text stays in view for copying by hand
+    let done = false;
+    try { done = document.execCommand('copy'); } catch {}
+    if (!done) try { await navigator.clipboard.writeText(say); done = true; } catch {}
+    $('#told').textContent = done ? 'Copiado. Pégalo en el chat.' : 'Ya está seleccionado: cópialo con Ctrl+C y pégalo en el chat.';
+    if (done) { b.textContent = 'Copiado'; setTimeout(() => { b.textContent = 'Copiar cambios'; }, 1800); }
   });
   new ResizeObserver(fit).observe(stage);
   fit(); fill();
@@ -206,6 +219,12 @@ const saved = (site as any).sizes;
   .undo{display:flex;align-items:center;justify-content:center;width:28px;height:34px;color:#ffffffb8}
   .undo:hover{color:#fff}
   .undo[hidden]{display:none}
+  #out{padding:14px 24px 0;border-top:1px solid #ffffff1f}
+  #out[hidden]{display:none}
+  #out div{display:flex;justify-content:space-between;gap:12px;margin-bottom:8px;font-weight:600}
+  #close{color:#ffffffb8}
+  #text{display:block;width:100%;resize:vertical;padding:10px 12px;border:0;border-radius:9px;background:#ffffff17;color:#fff;font:400 .875rem/1.4 'Inter Variable',sans-serif}
+  #out:not([hidden])+footer{border-top:0!important}
   main>footer{display:flex;align-items:center;gap:8px;padding:14px 24px;border-top:1px solid #ffffff1f}
   #count{margin-right:auto;color:#ffffffb8}
   main>footer button{height:38px;padding:0 16px;border-radius:19px;background:#ffffff1f;font-weight:600}
