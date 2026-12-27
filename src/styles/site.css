@@ -117,7 +117,6 @@ h4{font-family:var(--display);font-weight:var(--title);letter-spacing:var(--trac
 .over::after{background:linear-gradient(transparent,#00000085 46px,#00000080)}
 .caption h4{font-size:calc(1.0625rem*var(--scale));line-height:1.2;color:var(--plate-ink)}
 .caption p{min-height:2.5rem;margin-top:3px;font-size:.9375rem;line-height:1.25rem;font-weight:500;color:var(--dim)}
-.over p{color:color-mix(in srgb,var(--ink) 88%,transparent)}
 
 /* The whole box is the link. The one in a card grows upwards from the caption and the frame cuts it. */
 .name{font:inherit;color:inherit;background:none;text-align:left;letter-spacing:inherit;text-transform:inherit}
