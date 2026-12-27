@@ -85,7 +85,7 @@ const plain = about.tagline.replace(/\*/g, '');
   const scenes = document.querySelector<HTMLElement>('.scenes');
   const rest = scenes?.querySelector('template');
   if (scenes && rest) {
-    const STAY = 6000, FADE = 2000;
+    const STAY = 3000, FADE = 2000;
     const button = document.querySelector<HTMLButtonElement>('.still')!;
     const all = [scenes.querySelector('picture')!, ...rest.content.querySelectorAll('picture')];
     const calm = matchMedia('(prefers-reduced-motion: reduce)');

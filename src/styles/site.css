@@ -107,16 +107,17 @@ h4{font-family:var(--display);font-weight:var(--title);letter-spacing:var(--trac
 .art{position:absolute;inset:0;transform-origin:50% 0;transition:transform .5s cubic-bezier(.23,1,.32,1)}
 .art img{width:100%;height:72%;object-fit:cover}
 /* Dark by itself: a light picture would show through the smoothed edge of the corners */
-.art img+img{transform:scaleY(-1);filter:brightness(.45)}
+.art img+img{transform:scaleY(-1);filter:brightness(.62)}
 .card:has(a):hover .art{transform:scale(1.04)}
 .blank{position:absolute;inset:0 0 38%;display:flex;align-items:center;justify-content:center;color:var(--dim)}
 .caption{position:relative;margin-top:auto;padding:44px 12px 12px;display:flex;flex-direction:column;align-items:flex-start}
 .over::before,.over::after{content:"";position:absolute;z-index:-1;inset:0 -1px -1px}
 .over{z-index:0}
-.over::before{-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);-webkit-mask-image:linear-gradient(transparent,#000 46px);mask-image:linear-gradient(transparent,#000 46px)}
-.over::after{background:linear-gradient(transparent,#0000009e 46px,#00000099)}
+.over::before{-webkit-backdrop-filter:blur(32px) saturate(1.7);backdrop-filter:blur(32px) saturate(1.7);-webkit-mask-image:linear-gradient(transparent,#000 46px);mask-image:linear-gradient(transparent,#000 46px)}
+.over::after{background:linear-gradient(transparent,#00000085 46px,#00000080)}
 .caption h4{font-size:calc(1.0625rem*var(--scale));line-height:1.2;color:var(--plate-ink)}
 .caption p{min-height:2.5rem;margin-top:3px;font-size:.9375rem;line-height:1.25rem;font-weight:500;color:var(--dim)}
+.over p{color:color-mix(in srgb,var(--ink) 88%,transparent)}
 
 /* The whole box is the link. The one in a card grows upwards from the caption and the frame cuts it. */
 .name{font:inherit;color:inherit;background:none;text-align:left;letter-spacing:inherit;text-transform:inherit}
@@ -149,10 +150,12 @@ body .card:has(a:focus-visible),body .row:has(a:focus-visible){outline:2px solid
 .thumb img{width:100%;height:100%;object-fit:cover}
 
 /* Extra information */
-.extra{position:relative;padding:24px var(--side) 46px;display:flex;flex-direction:column;gap:18px;background:var(--tile)}
-.notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:20px 32px}
-.note{display:flex;gap:10px}
-.note>svg{margin-top:1px;color:var(--dim)}
+.extra{position:relative;padding:24px var(--side) 46px;display:flex;flex-direction:column;gap:18px}
+/* One card per note: four across, or three when there are fewer */
+.notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));align-items:start;gap:16px}
+.notes:not(:has(>:nth-child(4))){grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr))}
+.note{display:flex;flex-direction:column;gap:12px;padding:18px 18px 20px;border-radius:var(--radius);background:var(--tile)}
+.note>svg{width:22px;height:22px;color:var(--dim)}
 .note h3{margin-bottom:2px;font-size:1.0625rem;line-height:1.375rem;font-weight:600}
 .note p{font-size:.9375rem;line-height:1.25rem;color:var(--dim);white-space:pre-line}
 .note a{position:relative;font-weight:600;color:var(--accent)}
@@ -347,7 +350,7 @@ footer{padding:22px var(--side) 34px;font-size:.8125rem;line-height:1.125rem;col
 .typewriter .row{background-color:transparent}
 .typewriter .row:has(a):hover{background-color:#ffffff14}
 .typewriter .row::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:7px;background:url(/texture/lh.webp) 30% 50%/1400px 7px repeat-x;opacity:.4;pointer-events:none}
-.typewriter .extra{background:transparent}
+.typewriter .note{border:1px solid #eaeae22e;border-radius:0;background:#ffffff0f}
 
 /* The guide of a typewriter series: a case file */
 .case{--line:#8d8c86;--soft:#eaeae2cc;position:relative;overflow:clip;font-size:1.0625rem;line-height:1.5}
