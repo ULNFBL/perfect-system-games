@@ -11,10 +11,10 @@
   "reTitles": { "pc": 28, "phone": 24 },
   "reMods": { "phone": 15 },
   "cleanTitles": { "phone": 20 },
-  "cleanMods": { "pc": 16, "phone": 16 },
+  "cleanMods": { "pc": 15, "phone": 15 },
   "gameText": { "pc": 16, "phone": 16 },
-  "modText": { "pc": 14, "phone": 14 },
-  "groups": { "pc": 14, "phone": 14 },
-  "notesText": { "pc": 14, "phone": 14 },
+  "modText": { "pc": 13, "phone": 13 },
+  "groups": { "pc": 13, "phone": 13 },
+  "notesText": { "pc": 13, "phone": 13 },
   "footer": { "pc": 12, "phone": 12 }
 }
