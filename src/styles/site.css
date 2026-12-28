@@ -83,10 +83,9 @@ html:not(.js) .mode,.mode .moon,.day .mode .sun{display:none}
 .under-bar{position:absolute;left:0;right:0;bottom:100%;height:calc(var(--bar)*2);overflow:hidden}
 .under-bar img{position:absolute;top:auto;bottom:0;width:100%;aspect-ratio:1920/619;min-height:380px;object-fit:cover;transform:scaleY(-1);filter:brightness(.8)}
 .hero .wide{width:100%;height:auto;aspect-ratio:1920/619;min-height:380px;object-fit:cover}
-/* Picture and shade dissolve into whatever the page has behind: black, white, grain or paper */
-.hero:not(.bare) .wide,.hero::after{--melt:linear-gradient(to top,transparent,#00000014 6%,#0000004d 15%,#000000b8 26%,#000 38%);-webkit-mask-image:var(--melt);mask-image:var(--melt)}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to right,color-mix(in srgb,var(--page) 95%,transparent),color-mix(in srgb,var(--page) 85%,transparent) 24%,transparent 54%)}
-.hero.bare::after{display:none}
+/* The picture dissolves into whatever the page has behind: black, white, grain or paper. One mask for both directions */
+.hero:not(.bare) .wide{--rise:linear-gradient(to top,transparent,#00000014 6%,#0000004d 15%,#000000b8 26%,#000 38%);--side:linear-gradient(to right,#0000000d,#00000026 24%,#000 54%);
+  -webkit-mask-image:var(--rise),var(--side);mask-image:var(--rise),var(--side);-webkit-mask-composite:source-in;mask-composite:intersect}
 .about{position:absolute;z-index:1;left:0;bottom:0;width:100%;max-width:calc(420px + var(--side));padding:0 var(--side) 28px;display:flex;flex-direction:column;gap:8px;font-size:1.0625rem;line-height:1.5625rem;text-wrap:balance}
 .about p:not(.version){color:var(--dim)}
 .bare .about{position:static;padding-top:40px}
@@ -495,8 +494,7 @@ a.file:hover .tag{filter:brightness(1.4)}
   .guide-top p{font-size:1.1875rem;line-height:1.6875rem}
   .row{padding:9px 8px}
   .hero .wide{min-height:420px;object-position:68% 50%}
-  .hero:not(.bare) .wide,.hero::after{--melt:linear-gradient(to top,transparent 6%,#0000000f 22%,#00000038 38%,#0000009e 56%,#000 76%)}
-  .hero::after{display:none}
+  .hero:not(.bare) .wide{--rise:linear-gradient(to top,transparent 6%,#0000000f 22%,#00000038 38%,#0000009e 56%,#000 76%);--side:linear-gradient(#000,#000)}
   .about h1{max-width:70%}
   .card{aspect-ratio:3/2}
   .card:has(.blank){aspect-ratio:auto;min-height:168px}
