@@ -23,11 +23,11 @@ export const sizes = [
   ] },
   { group: 'Resident Evil', url: '/resident-evil/biohazard-4/', items: [
     { id: 'reTitles', label: 'Essentials, Optional y títulos de la Guide', on: 'body.typewriter', show: 'main h2', pc: 46, phone: 34, titles: true },
-    { id: 'reMods', label: 'Nombre de cada mod', on: 'body.typewriter .caption h4,body.typewriter .row h4', pc: 17, phone: 17, scale: true },
+    { id: 'reMods', label: 'Nombre de cada mod', on: 'body.typewriter .caption .mod,body.typewriter .row .mod', pc: 17, phone: 17, scale: true },
   ] },
   { group: 'Sonic y Devil May Cry', url: '/sonic/sonic-adventure/', items: [
     { id: 'cleanTitles', label: 'Essentials y Optional', on: 'body.clean', show: 'main h2', pc: 24, phone: 22, titles: true },
-    { id: 'cleanMods', label: 'Nombre de cada mod', on: 'body.clean .caption h4,body.clean .row h4', pc: 17, phone: 17, scale: true },
+    { id: 'cleanMods', label: 'Nombre de cada mod', on: 'body.clean .caption .mod,body.clean .row .mod', pc: 17, phone: 17, scale: true },
   ] },
   { group: 'Todos los juegos', url: '/resident-evil/biohazard-4/', items: [
     { id: 'gameText', label: 'Versión y descripción del juego', on: '.hero .about p', pc: 17, phone: 17, line: text },

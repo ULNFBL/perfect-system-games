@@ -102,10 +102,15 @@ async function barLogo(data, how) {
       else v[i] = how === 'invert' ? 1 - Math.min(r, g, b) / 255 : how === 'white' ? 1 : Math.max(r, g, b) / 255;
     }
     const top = seen.sort((a, b) => a - b)[Math.floor(seen.length * 0.95)] || 1;
+    // A logo with a wide glow turns into a stain this small, so it is traced with a harder edge
+    let soft = 0, full = 0;
+    for (let i = 3; i < px.length; i += 4) { if (px[i] >= 200) full++; else if (px[i] > 12) soft++; }
+    const glow = soft > full * 0.8 && how !== 'invert' && how !== 'white';
+    const edge = (x) => { const k = Math.min(1, Math.max(0, (x - 0.36) / 0.34)); return k * k * (3 - 2 * k); };
     const one = Buffer.alloc(n * 4, 255);
     let x0 = info.width, y0 = info.height, x1 = -1, y1 = -1;
     for (let i = 0; i < n; i++) {
-      const solid = Math.min(1, Math.max(0, (v[i] / top - 0.14) / 0.86)) ** 0.6 * px[i * 4 + 3];
+      const solid = glow ? edge((v[i] / top) * (px[i * 4 + 3] / 255)) * 255 : Math.min(1, Math.max(0, (v[i] / top - 0.14) / 0.86)) ** 0.6 * px[i * 4 + 3];
       one[i * 4 + 3] = Math.round(solid);
       if (solid > 90) { const x = i % info.width, y = Math.floor(i / info.width); x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
     }

@@ -29,9 +29,10 @@ const canonical = Astro.site && new URL(path, Astro.site).href;
 <meta name="description" content={description}>
 <meta name="theme-color" content="#000000">
 <script is:inline>
-  // Before anything is painted: the mode this person chose. The site is dark unless they said otherwise.
+  // Before anything is painted: the mode this person chose here or, until they do, the one of their system
   document.documentElement.classList.add('js');
-  try { if (localStorage.getItem('mode') === 'light') { document.documentElement.classList.add('day'); document.querySelector('meta[name=theme-color]').content = '#ffffff'; } } catch {}
+  { let mode; try { mode = localStorage.getItem('mode'); } catch {}
+    if (mode ? mode === 'light' : matchMedia('(prefers-color-scheme: light)').matches) { document.documentElement.classList.add('day'); document.querySelector('meta[name=theme-color]').content = '#ffffff'; } }
 </script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 {(site.fonts as string[]).length > 0 && <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>}
@@ -79,7 +80,10 @@ const canonical = Astro.site && new URL(path, Astro.site).href;
     toggle.title = next;
     document.querySelector<HTMLMetaElement>('meta[name=theme-color]')!.content = light ? '#ffffff' : '#000000';
   };
-  const chosen = () => { try { return localStorage.getItem('mode') === 'light'; } catch { return root.classList.contains('day'); } };
+  const system = matchMedia('(prefers-color-scheme: light)');
+  const saved = () => { try { return localStorage.getItem('mode'); } catch { return null; } };
+  const chosen = () => { const mode = saved(); return mode ? mode === 'light' : system.matches; };
+  system.addEventListener('change', () => { if (!saved()) setMode(system.matches); });
   setMode(root.classList.contains('day'));
   toggle.addEventListener('click', () => {
     const light = !root.classList.contains('day');
@@ -88,7 +92,7 @@ const canonical = Astro.site && new URL(path, Astro.site).href;
     else setMode(light);
   });
   // Other tabs, and pages the browser kept from before, follow along
-  addEventListener('storage', (e) => { if (e.key === 'mode') setMode(chosen()); });
+  addEventListener('storage', (e) => { if (e.key === 'mode' || e.key === null) setMode(chosen()); });
   addEventListener('pageshow', (e) => { if (e.persisted) setMode(chosen()); });
   const center = (box: HTMLElement) => {
     const current = box.querySelector<HTMLElement>('[aria-current]');

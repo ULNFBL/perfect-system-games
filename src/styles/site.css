@@ -51,14 +51,14 @@ header{position:sticky;z-index:20;top:0;color:#fff;background:#000c;-webkit-back
 .strip a[aria-current]{color:#fff}
 .strip a:active{color:#fff}
 .strip a:focus-visible{outline:2px solid #fff;outline-offset:-2px}
-.series img{opacity:.6;filter:brightness(0) invert(1);transition:opacity .2s}
+.series img{opacity:.75;filter:brightness(0) invert(1);transition:opacity .2s}
 .series a:hover img{opacity:.9}
 .series a[aria-current] img{opacity:1}
 .games{position:relative;height:var(--bar);padding:0 calc(var(--side) - 14px)}
 .rail{scroll-snap-type:x proximity;scroll-padding:0 60px}
 .rail>div{display:flex;gap:4px;margin:0 auto}
 .rail a{scroll-snap-align:center;gap:8px}
-.rail img{opacity:.6;transition:opacity .2s}
+.rail img{opacity:.75;transition:opacity .2s}
 .rail a:hover img{opacity:.9}
 /* The shadow thickens the see-through parts of a logo, so all of it reaches white */
 .rail a[aria-current] img{opacity:1;filter:brightness(0) invert(1) drop-shadow(0 0 0 #fff)}
@@ -101,9 +101,9 @@ h2{font-family:var(--display);font-weight:var(--weight);font-size:calc(var(--h2)
 .rule{flex:1;height:7px}
 .group{display:flex;flex-direction:column;gap:10px}
 .group.tight{gap:6px}
-.group h3{display:flex;align-items:center;gap:7px;font-size:.9375rem;line-height:1.25rem;font-weight:600;color:var(--dim)}
-h2,h4,.about h1{text-transform:var(--caps)}
-h4{font-family:var(--display);font-weight:var(--title);letter-spacing:var(--track)}
+.group>h3{display:flex;align-items:center;gap:7px;font-size:.9375rem;line-height:1.25rem;font-weight:600;color:var(--dim)}
+h2,.mod,.about h1{text-transform:var(--caps)}
+.mod{font-family:var(--display);font-weight:var(--title);letter-spacing:var(--track)}
 
 /* Essentials */
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:20px}
@@ -121,7 +121,7 @@ h4{font-family:var(--display);font-weight:var(--title);letter-spacing:var(--trac
 .over{z-index:0}
 .over::before{-webkit-backdrop-filter:blur(32px) saturate(1.7);backdrop-filter:blur(32px) saturate(1.7);-webkit-mask-image:linear-gradient(transparent,#000 46px);mask-image:linear-gradient(transparent,#000 46px)}
 .over::after{background:linear-gradient(transparent,#00000085 46px,#00000080)}
-.caption h4{font-size:calc(1.0625rem*var(--scale));line-height:1.2;color:var(--plate-ink)}
+.caption .mod{font-size:calc(1.0625rem*var(--scale));line-height:1.2;color:var(--plate-ink)}
 .caption p{min-height:2.5rem;margin-top:3px;font-size:.9375rem;line-height:1.25rem;font-weight:500;color:var(--dim)}
 
 /* The whole box is the link. The one in a card grows upwards from the caption and the frame cuts it. */
@@ -132,13 +132,13 @@ h4{font-family:var(--display);font-weight:var(--title);letter-spacing:var(--trac
 .pop a{font-weight:600;color:var(--point)}
 .card a:focus-visible,.row a:focus-visible{outline:none}
 body .card:has(a:focus-visible),body .row:has(a:focus-visible){outline:2px solid #fff;outline-offset:2px}
-.card:hover:not(:has(.set:hover)) h4 :is(a,.name),.row:hover:not(:has(.set:hover)) h4 :is(a,.name){text-decoration:underline;text-underline-offset:3px}
+.card:hover:not(:has(.set:hover)) .mod :is(a,.name),.row:hover:not(:has(.set:hover)) .mod :is(a,.name){text-decoration:underline;text-underline-offset:3px}
 
 /* Mods without a link */
 .off{cursor:default}
 .off :is(.art,.blank,.thumb>*){filter:grayscale(.7) brightness(.5)}
-.off :is(h4,p){color:color-mix(in srgb,var(--ink) 64%,transparent)}
-.typewriter .off .caption h4{color:var(--plate-ink);filter:brightness(.72)}
+.off :is(.mod,p){color:color-mix(in srgb,var(--ink) 64%,transparent)}
+.typewriter .off .caption .mod{color:var(--plate-ink);filter:brightness(.72)}
 .unseen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* Pressed */
@@ -149,7 +149,7 @@ body .card:has(a:focus-visible),body .row:has(a:focus-visible){outline:2px solid
 .row{position:relative;display:flex;align-items:center;gap:11px;padding:6px;border-radius:var(--small);background-color:var(--panel)}
 .row:has(a,.name):hover{background-color:#ffffff14}
 .row>div{min-width:0}
-.row h4{margin:1px 0;font-size:calc(var(--row)*var(--scale));line-height:1.15}
+.row .mod{margin:1px 0;font-size:calc(var(--row)*var(--scale));line-height:1.15}
 .row p{font-size:.9375rem;line-height:1.25rem;color:var(--dim)}
 .thumb{flex:none;width:68px;height:42px;overflow:hidden;border-radius:var(--small);background:var(--panel);color:var(--dim);display:flex;align-items:center;justify-content:center}
 .thumb img{width:100%;height:100%;object-fit:cover}
@@ -242,6 +242,7 @@ header.clear .series a:not([aria-current]) img{opacity:.8}
 .pill{display:flex;align-items:center;width:fit-content;min-height:44px;margin:30px auto 0;padding:0 22px;border-radius:22px;background:#fff;color:#000;font-weight:600}
 .pill:hover{background:#e4e4e6;text-decoration:none}
 .pill:focus-visible{outline-offset:3px}
+#games:focus{outline:none}
 #games{scroll-margin-top:calc(var(--bar) - 104px)}
 .landing>#games{padding-inline:0}
 .covers{margin:44px 0 0;overflow-x:auto;scrollbar-width:none}
@@ -352,7 +353,7 @@ footer{padding:22px var(--side) 34px;font-size:.8125rem;line-height:1.125rem;col
 .typewriter .head::before{content:"";position:absolute;left:-14px;top:calc(50% - 6px);width:5px;height:5px;border-radius:50%;background:#e70013}
 .typewriter .card{outline:var(--edge) solid var(--edge-color);outline-offset:-1px;box-shadow:6px 6px 0 -1px #0d0d0c,6px 6px 0 0 color-mix(in srgb,var(--edge-color) 50%,transparent)}
 .typewriter .card::after{content:"";position:absolute;right:-15px;top:-12px;width:7px;height:calc(100% + 30px);background:url(/texture/lv.webp) 0 0/7px 100% no-repeat;opacity:.6;pointer-events:none}
-.typewriter .caption h4{margin:0 0 1px -4px;padding:6px 11px 3px 8px;background:url(/texture/paper.webp) 0 0/100% 100% no-repeat}
+.typewriter .caption .mod{margin:0 0 1px -4px;padding:6px 11px 3px 8px;background:url(/texture/paper.webp) 0 0/100% 100% no-repeat}
 .typewriter .rows{gap:3px 26px}
 .typewriter .row{background-color:transparent}
 .typewriter .row:has(a):hover{background-color:#ffffff14}
@@ -477,7 +478,7 @@ a.file:hover .tag{filter:brightness(1.4)}
 }
 
 /* The paper label was tuned for Special Elite */
-.typewriter.own-font .caption h4{padding:4px 11px 4px 8px}
+.typewriter.own-font .caption .mod{padding:4px 11px 4px 8px}
 
 @media (max-width:640px){
   body{--side:max(20px,env(safe-area-inset-left),env(safe-area-inset-right));--h2:var(--h2-phone,1.375rem)}
@@ -560,7 +561,7 @@ a.file:hover .tag{filter:brightness(1.4)}
   .branch ol{display:flex;flex-direction:column;gap:10px;margin-top:10px}
   .branch .face{width:52px}
 }
-@media (prefers-contrast:more){header.clear{background:#000}body,body.typewriter{--dim:var(--ink)}.strip a{color:#fff}.strip img{opacity:1}header{background:#000}.strip a[aria-current]{box-shadow:inset 0 0 0 2px #fff}.pop dd,.pop p{color:#fff}.pop{box-shadow:0 0 0 1px #fff}.off p,.clean .off h4{color:var(--ink)}}
+@media (prefers-contrast:more){header.clear{background:#000}body,body.typewriter{--dim:var(--ink)}.strip a{color:#fff}.strip img{opacity:1}header{background:#000}.strip a[aria-current]{box-shadow:inset 0 0 0 2px #fff}.pop dd,.pop p{color:#fff}.pop{box-shadow:0 0 0 1px #fff}.off p,.clean .off .mod{color:var(--ink)}}
 @media (prefers-reduced-transparency:reduce){header.clear{background:#000}header{background:#000;-webkit-backdrop-filter:none;backdrop-filter:none}.card .set{background:#1c1c1e;-webkit-backdrop-filter:none;backdrop-filter:none}.over::after{background:linear-gradient(transparent,#000000e0 46px)}}
 @media (max-aspect-ratio:1/1){.scenes img{object-position:var(--at) 50%}}
 @media (max-height:480px) and (min-width:601px){.landing>.opening{padding-block:calc(var(--bar) + 8px) 60px}.landing .opening>.prose{margin-top:10px;font-size:1rem}}
@@ -584,7 +585,8 @@ a.file:hover .tag{filter:brightness(1.4)}
 .day .games button:hover{background:#d2d2d8}
 .day .row:has(a,.name):hover{background-color:color-mix(in srgb,var(--panel) 82%,var(--point))}
 .day .typewriter .row:has(a):hover{background-color:#17150f12}
-.day body .card:has(a:focus-visible),.day body .row:has(a:focus-visible),.day a.cover:focus-visible{outline-color:var(--ink)}
+.day body :is(.card,.row):has(a:focus-visible),.day a.cover:focus-visible{outline-color:#1d1d1f}
+.day body.typewriter :is(.card,.row):has(a:focus-visible),.day .typewriter a.cover:focus-visible{outline-color:#17150f}
 .day .off :is(.thumb>*,.blank){filter:grayscale(.7) opacity(.5)}
 .day .row .set{background:#00000014;color:var(--ink)}
 .day .row .set:hover{background:#00000024}

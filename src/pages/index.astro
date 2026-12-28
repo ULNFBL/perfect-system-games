@@ -74,6 +74,29 @@ const plain = about.tagline.replace(/\*/g, '');
   </div>
 </Shell>
 <script>
+  // The arrow glides to the games. Any scroll, touch or key of the person takes over at once
+  const games = document.getElementById('games');
+  if (games) {
+    let frame = 0;
+    const stop = () => cancelAnimationFrame(frame);
+    for (const e of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListener(e, stop, { passive: true });
+    document.querySelectorAll('.opening a[href="#games"], .intro a[href="#games"]').forEach((a) => a.addEventListener('click', (e) => {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      e.preventDefault();
+      stop();
+      const from = scrollY, way = Math.round(games.getBoundingClientRect().top - document.querySelector('header')!.offsetHeight);
+      let begin = 0;
+      const step = (now: number) => {
+        begin ||= now;
+        const k = Math.min(1, (now - begin) / 1000);
+        scrollTo({ top: from + way * (k < 0.5 ? 4 * k ** 3 : 1 - (2 - 2 * k) ** 3 / 2), behavior: 'instant' });
+        if (k < 1) frame = requestAnimationFrame(step);
+        else { games.tabIndex = -1; games.focus({ preventScroll: true }); }
+      };
+      frame = requestAnimationFrame(step);
+    }));
+  }
+
   // The bar is clear over the opening picture and turns to glass as soon as the page moves
   const bar = document.querySelector('header.clear');
   if (bar) {

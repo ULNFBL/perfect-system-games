@@ -13,7 +13,7 @@
   "cleanTitles": { "phone": 20 },
   "cleanMods": { "pc": 15, "phone": 15 },
   "gameText": { "pc": 16, "phone": 16 },
-  "modText": { "pc": 13, "phone": 13 },
+  "modText": { "pc": 13, "phone": 14 },
   "groups": { "pc": 13, "phone": 13 },
   "notesText": { "pc": 13, "phone": 13 },
   "footer": { "pc": 12, "phone": 12 }

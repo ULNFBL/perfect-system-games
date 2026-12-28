@@ -41,31 +41,31 @@ const vars = [
   <div class="body">
     {game.essentials.length > 0 && <section>
       <Heading>Essentials</Heading>
-      {game.essentials.map((group: any, a: number) => <div class="group">
+      {game.essentials.map((group: any, a: number) => { const Name = group.name ? 'h4' : 'h3'; return <div class="group">
         {group.name && <h3><Icon name={group.icon} size={15} />{group.name}</h3>}
         <div class="cards">
           {group.items.map((m: any, b: number) => <article class:list={['card', !m.url && !m.links && 'off']}>
             <div class="frame">
               {m.image ? <div class="art"><img src={m.image.src} width={m.image.w} height={m.image.h} alt="" loading="lazy"><img src={m.image.src} width={m.image.w} height={m.image.h} alt="" loading="lazy"></div> : <div class="blank"><Icon name={m.icon || group.icon} size={38} /></div>}
-              <div class:list={['caption', m.image && 'over']}><h4><ModName mod={m} id={`e${a}-${b}`} /></h4><p>{m.text}</p></div>
+              <div class:list={['caption', m.image && 'over']}><Name class="mod"><ModName mod={m} id={`e${a}-${b}`} /></Name><p>{m.text}</p></div>
             </div>
             <Settings mod={m} id={`e${a}-${b}`} />
           </article>)}
         </div>
-      </div>)}
+      </div>; })}
     </section>}
     {game.optional.length > 0 && <section>
       <Heading>Optional</Heading>
-      {game.optional.map((group: any, a: number) => <div class="group tight">
+      {game.optional.map((group: any, a: number) => { const Name = group.name ? 'h4' : 'h3'; return <div class="group tight">
         {group.name && <h3><Icon name={group.icon} size={15} />{group.name}</h3>}
         <div class="rows">
           {group.items.map((m: any, b: number) => <article class:list={['row', !m.url && !m.links && 'off']}>
             <span class="thumb">{m.image ? <img src={m.image.src} width={m.image.w} height={m.image.h} alt="" loading="lazy"> : <Icon name={m.icon || group.icon} size={20} />}</span>
-            <div><h4><ModName mod={m} id={`o${a}-${b}`} /></h4><p>{m.text}</p></div>
+            <div><Name class="mod"><ModName mod={m} id={`o${a}-${b}`} /></Name><p>{m.text}</p></div>
             <Settings mod={m} id={`o${a}-${b}`} />
           </article>)}
         </div>
-      </div>)}
+      </div>; })}
     </section>}
   </div>
   {game.notes.length > 0 && <section class="extra">
