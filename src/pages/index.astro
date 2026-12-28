@@ -1,5 +1,6 @@
 ---
 import site from '../generated/site.json';
+import { colorVars } from '../lib/look-vars';
 import Shell from '../components/Shell.astro';
 import Icon from '../components/Icon.astro';
 import Scene from '../components/Scene.astro';
@@ -9,7 +10,7 @@ const shelf = all.flatMap((s) => s.games.filter((g: any) => g.wide).map((g: any)
 const covers = about.covers as any[];
 const plain = about.tagline.replace(/\*/g, '');
 ---
-<Shell title="Perfect System" description={plain} path="/" style="clean" vars="--ground:#0c0c0e;--tile:#1f1f23;--accent:#e6b319" clear={covers.length > 0}>
+<Shell title="Perfect System" description={plain} path="/" style="clean" vars={colorVars({ ground: '#0c0c0e', tile: '#1f1f23', accent: '#e6b319' }, 'clean', { page: '#ffffff', panel: '#f2f2f5' })} clear={covers.length > 0}>
   <div class="landing">
     <section class:list={['intro', covers.length > 0 && 'opening']}>
       {covers.length > 0 && <div class="scenes" aria-hidden="true">

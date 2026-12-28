@@ -28,6 +28,11 @@ const canonical = Astro.site && new URL(path, Astro.site).href;
 <title>{title}</title>
 <meta name="description" content={description}>
 <meta name="theme-color" content="#0a0a0a">
+<script is:inline>
+  // Before anything is painted: the mode this person chose. The site is dark unless they said otherwise.
+  document.documentElement.classList.add('js');
+  try { if (localStorage.getItem('mode') === 'light') { document.documentElement.classList.add('day'); document.querySelector('meta[name=theme-color]').content = '#fbfbfb'; } } catch {}
+</script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 {(site.fonts as string[]).length > 0 && <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>}
 {(site.fonts as string[]).map((f) => <link rel="stylesheet" href={f}>)}
@@ -46,6 +51,7 @@ const canonical = Astro.site && new URL(path, Astro.site).href;
       <a href="/" aria-current={path === '/' ? 'page' : undefined}>About</a>
       {all.map((s) => <a href={s.guide ? `/${s.slug}/` : link(s, s.games[0])} aria-current={s === series ? 'true' : undefined}>{s.logo ? <span class={s.tone}><img src={s.logo.src} alt={s.name} {...mark(s)}></span> : s.name}</a>)}
     </nav>
+    <button type="button" class="mode" aria-label="Light mode"><Icon name="sun" class="sun" /><Icon name="moon" class="moon" /></button>
   </div>
   {series && <div class="games">
     <nav class="rail strip" aria-label="Games"><div>
@@ -64,6 +70,26 @@ const canonical = Astro.site && new URL(path, Astro.site).href;
 {(site.about as any).footer && <footer><p>{(site.about as any).footer}</p></footer>}
 <script>
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  // Light and dark
+  const root = document.documentElement, toggle = document.querySelector<HTMLButtonElement>('.mode')!;
+  const setMode = (light: boolean) => {
+    root.classList.toggle('day', light);
+    const next = light ? 'Dark mode' : 'Light mode';
+    toggle.setAttribute('aria-label', next);
+    toggle.title = next;
+    document.querySelector<HTMLMetaElement>('meta[name=theme-color]')!.content = light ? '#fbfbfb' : '#0a0a0a';
+  };
+  const chosen = () => { try { return localStorage.getItem('mode') === 'light'; } catch { return root.classList.contains('day'); } };
+  setMode(root.classList.contains('day'));
+  toggle.addEventListener('click', () => {
+    const light = !root.classList.contains('day');
+    try { localStorage.setItem('mode', light ? 'light' : 'dark'); } catch {}
+    if (document.startViewTransition && !calm.matches) document.startViewTransition(() => setMode(light));
+    else setMode(light);
+  });
+  // Other tabs, and pages the browser kept from before, follow along
+  addEventListener('storage', (e) => { if (e.key === 'mode') setMode(chosen()); });
+  addEventListener('pageshow', (e) => { if (e.persisted) setMode(chosen()); });
   const center = (box: HTMLElement) => {
     const current = box.querySelector<HTMLElement>('[aria-current]');
     if (current) box.scrollLeft = current.offsetLeft - (box.clientWidth - current.offsetWidth) / 2;

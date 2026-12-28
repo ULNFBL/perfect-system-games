@@ -1,5 +1,5 @@
 ---
-import { lookVars } from '../lib/look-vars';
+import { colorVars, lookVars } from '../lib/look-vars';
 import site from '../generated/site.json';
 import Shell from './Shell.astro';
 import Icon from './Icon.astro';
@@ -25,7 +25,7 @@ const edge = width ?? (edgeColor || opacity !== null ? (paper ? 2 : 1) : 0);
 const edgeAlpha = Math.round((opacity ?? (edgeColor || paper ? 100 : 18)) * 2.55).toString(16).padStart(2, '0');
 const vars = [
   edge > 0 && `--edge:${edge}px;--edge-color:${edgeColor || (paper ? '#8d8c86' : '#ffffff')}${edgeAlpha}`,
-  `--ground:${ground};--tile:${tile};--accent:${accent}`,
+  colorVars({ ground, tile, accent }, series.style),
   lookVars(game.look, series.style),
 ].filter(Boolean).join(';');
 ---
