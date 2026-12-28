@@ -33,7 +33,7 @@ const vars = [
     {game.hero && <div class="under-bar" aria-hidden="true"><img src={game.hero.src} alt=""></div>}
     {game.hero && <img class="wide" src={game.hero.src} width={game.hero.w} height={game.hero.h} alt="" fetchpriority="high">}
     <div class="about">
-      <h1 style={game.logo ? `width:${logoWidth}px` : undefined}>{game.logo ? <img class:list={[game.tone, game.pale && 'pale']} src={game.logo.src} width={game.logo.w} height={game.logo.h} alt={game.title}> : game.title}</h1>
+      <h1 style={game.logo ? `width:${logoWidth}px` : undefined}>{game.logo ? <Fragment><img class:list={[game.tone, game.day?.src && 'by-night', game.day?.shade && 'shade']} src={game.logo.src} width={game.logo.w} height={game.logo.h} alt={game.title}>{game.day?.src && <img class="by-day" src={game.day.src} width={game.day.w} height={game.day.h} alt={game.title}>}</Fragment> : game.title}</h1>
       {game.version && <p class="version"><Icon name="check" />{game.version}</p>}
       {game.intro && <p>{game.intro}</p>}
     </div>

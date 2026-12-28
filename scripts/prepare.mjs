@@ -63,6 +63,32 @@ async function saveLogo(data, options) {
     return save(await sharp(data, { density }).png().toBuffer(), options, 90);
   } catch (e) { warn(`logo skipped: ${e.message}`); return null; }
 }
+// A logo with a light outline would be lost on a white page, so it gets a second version for the light mode: only its
+// whites and light grays turn dark, and its colors stay. Logos with their own glow or shadow keep it and only get a soft shade behind.
+async function dayLogo(data) {
+  if (!data) return null;
+  try {
+    const { data: px, info: { width: w, height: h } } = await sharp(data, /<svg[\s>]/i.test(data.subarray(0, 3000).toString('utf8')) ? { density: 300 } : {})
+      .resize({ width: 760, height: 420, fit: 'inside', withoutEnlargement: true }).ensureAlpha().toColourspace('srgb').raw().toBuffer({ resolveWithObject: true });
+    const alpha = (x, y) => (x < 0 || y < 0 || x >= w || y >= h ? 0 : px[(y * w + x) * 4 + 3]);
+    let outline = 0, light = 0, soft = 0, solid = 0;
+    for (let i = 3; i < px.length; i += 4) { if (px[i] > 12 && px[i] < 200) soft++; else if (px[i] >= 200) solid++; }
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      if (alpha(x, y) < 160 || Math.min(alpha(x - 2, y), alpha(x + 2, y), alpha(x, y - 2), alpha(x, y + 2)) > 60) continue;
+      const i = (y * w + x) * 4;
+      outline++;
+      if (Math.max(px[i], px[i + 1], px[i + 2]) > 120 && Math.max(px[i], px[i + 1], px[i + 2]) - Math.min(px[i], px[i + 1], px[i + 2]) < 90) light++;
+    }
+    if (soft > solid * 0.32) return { shade: true };
+    if (!outline || light / outline < 0.3) return null;
+    for (let i = 0; i < px.length; i += 4) {
+      const max = Math.max(px[i], px[i + 1], px[i + 2]), min = Math.min(px[i], px[i + 1], px[i + 2]);
+      const k = Math.min(1, Math.max(0, (max - min - 40) / 50)), color = k * k * (3 - 2 * k), l = (max + min) / 2, dark = Math.min(l, 255 - l) * 0.8 + 8;
+      for (let c = 0; c < 3; c++) px[i + c] = Math.round(px[i + c] * color + Math.min(255, dark + (px[i + c] - l) * 0.3) * (1 - color));
+    }
+    return await save(await sharp(px, { raw: { width: w, height: h, channels: 4 } }).png().toBuffer(), { width: 760, height: 420, fit: 'inside' }, 90);
+  } catch (e) { warn(`light logo skipped: ${e.message}`); return null; }
+}
 // The bar needs logos that can be read while they are off. Turned to grey, dark reds disappear and shadows stay, so
 // these are drawn in one colour: the brighter the original, the more solid. Both versions share the same tight crop.
 async function barLogo(data, how) {
@@ -165,15 +191,6 @@ const guideFiles = readAll('guides');
 const byOrder = (a, b) => (Number(a.order) || 999) - (Number(b.order) || 999) || a.slug.localeCompare(b.slug);
 
 const games = [];
-// A logo that is mostly white would be lost on a white page
-async function isPale(data) {
-  try {
-    const { data: px } = await sharp(data).resize({ width: 200, height: 200, fit: 'inside' }).ensureAlpha().toColourspace('srgb').raw().toBuffer({ resolveWithObject: true });
-    let seen = 0, light = 0;
-    for (let i = 0; i < px.length; i += 4) if (px[i + 3] > 128) { seen++; if (Math.min(px[i], px[i + 1], px[i + 2]) > 170) light++; }
-    return seen > 0 && light / seen > 0.4;
-  } catch { return false; }
-}
 for (const g of readAll('games').sort(byOrder)) {
   if (!text(g.title) || g.draft === true) continue;
   console.log(g.title);
@@ -188,7 +205,7 @@ for (const g of readAll('games').sort(byOrder)) {
     slug: g.slug, title: text(g.title), series: text(g.series), version: text(g.version), intro: text(g.intro),
     cover: await save(cover, { width: 400, height: 600, fit: 'cover' }), wide: await save(wide, { width: 924, height: 530, fit: 'cover' }, 86),
     hero: await save(hero, { width: 1920 }), logo: await saveLogo(logo, { width: 760, height: 420, fit: 'inside' }), tone: tone(g.logoTone), bar: null, raw: logo,
-    pale: logo ? await isPale(logo) : false, logoWidth: Number(g.logoWidth) || 0, look: g.look, border: g.border,
+    day: tone(g.logoTone) ? null : await dayLogo(logo), logoWidth: Number(g.logoWidth) || 0, look: g.look, border: g.border,
     colors: { ground: hexColor(own.ground) || auto.ground, tile: hexColor(own.tile) || auto.tile, accent: hexColor(own.accent) || auto.accent },
     essentials: await mods(g.essentials, { width: 640, height: 390, fit: 'cover' }),
     optional: await mods(g.optional, { width: 248, height: 144, fit: 'cover' }),
