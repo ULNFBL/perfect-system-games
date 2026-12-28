@@ -165,6 +165,15 @@ const guideFiles = readAll('guides');
 const byOrder = (a, b) => (Number(a.order) || 999) - (Number(b.order) || 999) || a.slug.localeCompare(b.slug);
 
 const games = [];
+// A logo that is mostly white would be lost on a white page
+async function isPale(data) {
+  try {
+    const { data: px } = await sharp(data).resize({ width: 200, height: 200, fit: 'inside' }).ensureAlpha().toColourspace('srgb').raw().toBuffer({ resolveWithObject: true });
+    let seen = 0, light = 0;
+    for (let i = 0; i < px.length; i += 4) if (px[i + 3] > 128) { seen++; if (Math.min(px[i], px[i + 1], px[i + 2]) > 170) light++; }
+    return seen > 0 && light / seen > 0.4;
+  } catch { return false; }
+}
 for (const g of readAll('games').sort(byOrder)) {
   if (!text(g.title) || g.draft === true) continue;
   console.log(g.title);
@@ -179,7 +188,7 @@ for (const g of readAll('games').sort(byOrder)) {
     slug: g.slug, title: text(g.title), series: text(g.series), version: text(g.version), intro: text(g.intro),
     cover: await save(cover, { width: 400, height: 600, fit: 'cover' }), wide: await save(wide, { width: 924, height: 530, fit: 'cover' }, 86),
     hero: await save(hero, { width: 1920 }), logo: await saveLogo(logo, { width: 760, height: 420, fit: 'inside' }), tone: tone(g.logoTone), bar: null, raw: logo,
-    logoWidth: Number(g.logoWidth) || 0, look: g.look, border: g.border,
+    pale: logo ? await isPale(logo) : false, logoWidth: Number(g.logoWidth) || 0, look: g.look, border: g.border,
     colors: { ground: hexColor(own.ground) || auto.ground, tile: hexColor(own.tile) || auto.tile, accent: hexColor(own.accent) || auto.accent },
     essentials: await mods(g.essentials, { width: 640, height: 390, fit: 'cover' }),
     optional: await mods(g.optional, { width: 248, height: 144, fit: 'cover' }),

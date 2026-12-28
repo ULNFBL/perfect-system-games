@@ -1,5 +1,5 @@
 ---
-import { colorVars, lookVars } from '../lib/look-vars';
+import { accentVars, lookVars } from '../lib/look-vars';
 import site from '../generated/site.json';
 import Shell from './Shell.astro';
 import Icon from './Icon.astro';
@@ -16,7 +16,6 @@ const ratio = (l: any) => l.w / l.h;
 const logoWidth = game.logo && (game.logoWidth || Math.min(340, Math.round(Math.sqrt(35700 * ratio(game.logo)))));
 const title = `${game.title} | Perfect System`;
 const description = game.intro || `Recommended mods and settings for ${game.title}.`;
-const { ground, tile, accent } = game.colors;
 const { font } = game.look;
 // No border unless the form asks for one. What it leaves empty comes from the style.
 const paper = series.style === 'typewriter';
@@ -25,7 +24,7 @@ const edge = width ?? (edgeColor || opacity !== null ? (paper ? 2 : 1) : 0);
 const edgeAlpha = Math.round((opacity ?? (edgeColor || paper ? 100 : 18)) * 2.55).toString(16).padStart(2, '0');
 const vars = [
   edge > 0 && `--edge:${edge}px;--edge-color:${edgeColor || (paper ? '#8d8c86' : '#ffffff')}${edgeAlpha}`,
-  colorVars({ ground, tile, accent }, series.style),
+  accentVars(game.colors.accent, series.style),
   lookVars(game.look, series.style),
 ].filter(Boolean).join(';');
 ---
@@ -34,7 +33,7 @@ const vars = [
     {game.hero && <div class="under-bar" aria-hidden="true"><img src={game.hero.src} alt=""></div>}
     {game.hero && <img class="wide" src={game.hero.src} width={game.hero.w} height={game.hero.h} alt="" fetchpriority="high">}
     <div class="about">
-      <h1 style={game.logo ? `width:${logoWidth}px` : undefined}>{game.logo ? <img class={game.tone} src={game.logo.src} width={game.logo.w} height={game.logo.h} alt={game.title}> : game.title}</h1>
+      <h1 style={game.logo ? `width:${logoWidth}px` : undefined}>{game.logo ? <img class:list={[game.tone, game.pale && 'pale']} src={game.logo.src} width={game.logo.w} height={game.logo.h} alt={game.title}> : game.title}</h1>
       {game.version && <p class="version"><Icon name="check" />{game.version}</p>}
       {game.intro && <p>{game.intro}</p>}
     </div>

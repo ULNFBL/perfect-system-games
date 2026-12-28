@@ -572,8 +572,6 @@ content:
         description: "Opcional. Vacíos: se toman de la portada"
         type: object
         fields:
-          - { name: ground, label: Fondo, type: color }
-          - { name: tile, label: Tarjetas, type: color }
           - { name: accent, label: Acento, type: color }
       - { name: look, label: Tipografía propia, component: look, description: "Opcional. Lo que dejes vacío se toma de la saga" }
       - { name: border, label: Borde propio de las tarjetas, component: border, description: "Opcional. Lo que dejes vacío se toma de la saga" }

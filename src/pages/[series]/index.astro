@@ -1,6 +1,6 @@
 ---
 // The guide of a series, for the ones that have it
-import { colorVars, lookVars } from '../../lib/look-vars';
+import { accentVars, lookVars } from '../../lib/look-vars';
 import site from '../../generated/site.json';
 import Shell from '../../components/Shell.astro';
 import Heading from '../../components/Heading.astro';
@@ -15,7 +15,7 @@ export function getStaticPaths() {
 const all = site.series as any[];
 const series = all.find((s) => s.slug === Astro.params.series), g = series.guide, start = g.start;
 ---
-<Shell title={`${g.title} | Perfect System`} description={g.intro || `Where to start with ${series.name}.`} path={`/${series.slug}/`} image={g.sections[0]?.image?.src} style={series.style} vars={`${colorVars(series.games[0].colors, series.style)};${lookVars(series.look, series.style)}`} series={series}>
+<Shell title={`${g.title} | Perfect System`} description={g.intro || `Where to start with ${series.name}.`} path={`/${series.slug}/`} image={g.sections[0]?.image?.src} style={series.style} vars={`${accentVars(series.games[0].colors.accent, series.style)};${lookVars(series.look, series.style)}`} series={series}>
   {series.style === 'typewriter' ? <CaseGuide guide={g} name={series.name} /> : <div class="body guide">
     <section class="guide-top"><h1>{g.title}</h1>{g.intro && <p>{g.intro}</p>}</section>
     {g.sections.map((x: any) => <section class="story">

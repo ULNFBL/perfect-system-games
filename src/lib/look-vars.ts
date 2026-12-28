@@ -1,5 +1,4 @@
-// The colors of a page in both modes. The light ones keep the hue of the cover: a pale tint for the page, white cards,
-// and the accent darkened until it can be read on them.
+// Pages are black or white, and only the accent belongs to the game. On white it is darkened until it can be read.
 type Hsl = [number, number, number];
 const toHsl = (hex: string): Hsl => {
   const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
@@ -14,13 +13,11 @@ const toHex = ([h, s, l]: Hsl) => '#' + [0, 8, 4].map((n) => {
 }).join('');
 const luminance = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
   .map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((t, v, i) => t + v * [0.2126, 0.7152, 0.0722][i], 0);
-export const colorVars = ({ ground, tile, accent }: any, style: string, light: { page?: string; panel?: string } = {}) => {
-  const [h, s] = toHsl(ground);
-  const page = light.page || (style === 'typewriter' ? '#e6e3db' : toHex([h, Math.min(s, 0.5), 0.915]));
-  const panel = light.panel || (style === 'typewriter' ? '#d9d5ca' : '#ffffff');
-  let [ah, as, point] = toHsl(accent);
-  while (point > 0.05 && (luminance(page) + 0.05) / (luminance(toHex([ah, as, point])) + 0.05) < 5) point -= 0.01;
-  return `--ground:${ground};--tile:${tile};--accent:${accent};--page-l:${page};--panel-l:${panel};--point-l:${toHex([ah, as, point])}`;
+export const accentVars = (accent: string, style: string) => {
+  let [h, s, l] = toHsl(accent);
+  const page = luminance(style === 'typewriter' ? '#d9d5ca' : '#f2f2f7');
+  while (l > 0.05 && (page + 0.05) / (luminance(toHex([h, s, l])) + 0.05) < 4.6) l -= 0.01;
+  return `--accent:${accent};--accent-l:${toHex([h, s, l])}`;
 };
 
 // The typography chosen in the form, as style variables

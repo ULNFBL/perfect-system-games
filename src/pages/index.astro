@@ -1,6 +1,6 @@
 ---
 import site from '../generated/site.json';
-import { colorVars } from '../lib/look-vars';
+import { accentVars } from '../lib/look-vars';
 import Shell from '../components/Shell.astro';
 import Icon from '../components/Icon.astro';
 import Scene from '../components/Scene.astro';
@@ -10,7 +10,7 @@ const shelf = all.flatMap((s) => s.games.filter((g: any) => g.wide).map((g: any)
 const covers = about.covers as any[];
 const plain = about.tagline.replace(/\*/g, '');
 ---
-<Shell title="Perfect System" description={plain} path="/" style="clean" vars={colorVars({ ground: '#0c0c0e', tile: '#1f1f23', accent: '#e6b319' }, 'clean', { page: '#ffffff', panel: '#f2f2f5' })} clear={covers.length > 0}>
+<Shell title="Perfect System" description={plain} path="/" style="clean" vars={accentVars('#e6b319', 'clean')} clear={covers.length > 0}>
   <div class="landing">
     <section class:list={['intro', covers.length > 0 && 'opening']}>
       {covers.length > 0 && <div class="scenes" aria-hidden="true">
@@ -24,7 +24,7 @@ const plain = about.tagline.replace(/\*/g, '');
       {covers.length > 1 && <button type="button" class="still" aria-label="Play" hidden><Icon name="play" size={20} class="play" /><Icon name="pause" size={20} class="pause" /></button>}
     </section>
 
-    {shelf.length > 0 && <section class="alt" id="games">
+    {shelf.length > 0 && <section id="games">
       {about.gamesTitle && <h2>{about.gamesTitle}</h2>}
       <Prose text={about.gamesText} />
       <div class="covers"><ul>
@@ -37,7 +37,7 @@ const plain = about.tagline.replace(/\*/g, '');
       </div>
     </section>}
 
-    {about.lists.length > 0 && <section>
+    {about.lists.length > 0 && <section class="alt">
       <div class="pair">
         {about.lists.map((x: any, i: number) => <article class:list={['kind', i > 0 && 'small']}>
           <h2 class="minor">{x.title}</h2>
@@ -50,7 +50,7 @@ const plain = about.tagline.replace(/\*/g, '');
       </div>
     </section>}
 
-    {about.before.items.length > 0 && <section class="alt">
+    {about.before.items.length > 0 && <section>
       <h2>{about.before.title}</h2>
       <div class="needs">
         {about.before.items.map((x: any) => <article>
@@ -62,7 +62,7 @@ const plain = about.tagline.replace(/\*/g, '');
       </div>
     </section>}
 
-    {about.questions.length > 0 && <section>
+    {about.questions.length > 0 && <section class="alt">
       <h2>{about.questionsTitle}</h2>
       <div class="asks">
         {about.questions.map((q: any, i: number) => <details open={i === 0}>

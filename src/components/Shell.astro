@@ -27,11 +27,11 @@ const canonical = Astro.site && new URL(path, Astro.site).href;
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{title}</title>
 <meta name="description" content={description}>
-<meta name="theme-color" content="#0a0a0a">
+<meta name="theme-color" content="#000000">
 <script is:inline>
   // Before anything is painted: the mode this person chose. The site is dark unless they said otherwise.
   document.documentElement.classList.add('js');
-  try { if (localStorage.getItem('mode') === 'light') { document.documentElement.classList.add('day'); document.querySelector('meta[name=theme-color]').content = '#fbfbfb'; } } catch {}
+  try { if (localStorage.getItem('mode') === 'light') { document.documentElement.classList.add('day'); document.querySelector('meta[name=theme-color]').content = '#ffffff'; } } catch {}
 </script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 {(site.fonts as string[]).length > 0 && <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>}
@@ -77,7 +77,7 @@ const canonical = Astro.site && new URL(path, Astro.site).href;
     const next = light ? 'Dark mode' : 'Light mode';
     toggle.setAttribute('aria-label', next);
     toggle.title = next;
-    document.querySelector<HTMLMetaElement>('meta[name=theme-color]')!.content = light ? '#fbfbfb' : '#0a0a0a';
+    document.querySelector<HTMLMetaElement>('meta[name=theme-color]')!.content = light ? '#ffffff' : '#000000';
   };
   const chosen = () => { try { return localStorage.getItem('mode') === 'light'; } catch { return root.classList.contains('day'); } };
   setMode(root.classList.contains('day'));
