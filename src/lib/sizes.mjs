@@ -32,7 +32,7 @@ export const sizes = [
   { group: 'Todos los juegos', url: '/resident-evil/biohazard-4/', items: [
     { id: 'gameText', label: 'Versión y descripción del juego', on: '.hero .about p', pc: 17, phone: 17, line: text },
     { id: 'modText', label: 'Descripción de cada mod', on: '.caption p,.row p', pc: 15, phone: 15, line: small, extra: () => 'min-height:0' },
-    { id: 'groups', label: 'Grupos (Characters, Gameplay Tweaks)', on: '.group h3', pc: 15, phone: 15, line: small },
+    { id: 'groups', label: 'Grupos (Characters, Gameplay Tweaks)', on: '.group>h3', pc: 15, phone: 15, line: small },
     { id: 'notesButton', label: 'Botón Notes', on: '.set', pc: 13, phone: 13 },
     { id: 'notesText', label: 'Texto de las notas', on: '.pop .inside :is(p,dt,dd),.note p', pc: 15, phone: 15, line: small },
     { id: 'gameTitle', label: 'Nombre del juego sin logo', on: '.hero .about h1', pc: 44, phone: 44, url: '/devil-may-cry/devil-may-cry-5/' },
